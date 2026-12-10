@@ -16,6 +16,7 @@ export const site = {
 | ------------------------ | ------------------------------------------------ |
 | `name`, `phone`, `email` | Shown across the site.                           |
 | `address`                | Shown with the contact details.                  |
+| `whatsapp`               | Number of the listing pages' WhatsApp button.    |
 | `url`                    | Base address of the sitemap and social metadata. |
 | `locales`                | Enabled languages, the default first.            |
 | `intlLocale`, `currency` | Number, date, and price formats.                 |
@@ -54,6 +55,3 @@ redirects to the same page without the prefix.
 
 Pages are translated when the site is built. A visitor's browser makes no
 request for translations.
-
-The contact form opens the visitor's mail app with a message to `email`. The
-server stores nothing.

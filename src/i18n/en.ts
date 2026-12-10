@@ -123,6 +123,9 @@ const en = {
     },
     map: "Map of {address}",
     photo: "Photo {number} of {name}",
+    enquireTitle: "Ask about this property",
+    whatsapp: "Write on WhatsApp",
+    whatsappMessage: "Hello, I am interested in {name} (ref. {reference}).",
   },
   blog: {
     heading: "Real estate insights.",
@@ -140,8 +143,14 @@ const en = {
     email: "Email address",
     message: "Your message",
     send: "Send message",
-    sendHint: "Your email app opens with the message ready to send.",
-    subject: "Message from {name}",
+    sending: "Sending…",
+    sent: "Thank you. We received your message and will contact you.",
+    aboutListing: "I would like to know more about ref. {reference}.",
+  },
+  enquiries: {
+    empty: "No enquiries yet.",
+    delete: "Delete",
+    deletePrompt: "Delete the enquiry from {name}?",
   },
   notFound: {
     badge: "Error 404",
@@ -178,6 +187,7 @@ const en = {
     overview: "Overview",
     staff: "Staff",
     listings: "Listings",
+    enquiries: "Enquiries",
     signOut: "Sign out",
     loading: "Loading…",
     hello: "Hello, {name}",
@@ -291,6 +301,9 @@ const en = {
     invalidImages: "Add 1 to 20 photos.",
     referenceTaken: "Another listing has that reference.",
     listingGone: "That listing no longer exists.",
+    invalidPhone: "Enter a phone number.",
+    invalidMessage: "Write a message of up to 2000 characters.",
+    tooManyEnquiries: "You sent several messages. Try again in an hour.",
   } satisfies Record<ErrorCode, string>,
 };
 
