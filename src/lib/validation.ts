@@ -3,6 +3,7 @@ import { isTranslated } from "@/i18n/config";
 import type { ErrorCode } from "@/lib/errors";
 import {
   CATEGORIES,
+  ENERGY_RATINGS,
   FEATURES,
   MAX_DESCRIPTION_LENGTH,
   MAX_IMAGES,
@@ -113,6 +114,12 @@ function descriptions(value: unknown): ListingInput["description"] | null {
   return result;
 }
 
+// Blank means no certificate. Anything else outside the scale is undefined.
+function energyRating(value: unknown) {
+  if (value === "") return null;
+  return oneOf(ENERGY_RATINGS, value) ? value : undefined;
+}
+
 export function parseListing(input: unknown): Parsed<ListingInput> {
   const data = record(input);
   if (!data) return fail("invalidInput");
@@ -149,6 +156,12 @@ export function parseListing(input: unknown): Parsed<ListingInput> {
   const features = subset(FEATURES, data.features);
   if (!categories || !features) return fail("invalidInput");
 
+  const energyConsumption = energyRating(data.energyConsumption);
+  const energyEmissions = energyRating(data.energyEmissions);
+  if (energyConsumption === undefined || energyEmissions === undefined) {
+    return fail("invalidInput");
+  }
+
   const paths = images(data.images);
   if (!paths) return fail("invalidImages");
   const description = descriptions(data.description);
@@ -172,6 +185,8 @@ export function parseListing(input: unknown): Parsed<ListingInput> {
       area,
       categories,
       features,
+      energyConsumption,
+      energyEmissions,
       images: paths,
       description,
     },

@@ -28,6 +28,8 @@ const fields = {
   area: 120,
   categories: ["residential"],
   features: ["pool"],
+  energyConsumption: "C",
+  energyEmissions: "",
   images: ["/images/properties/property1/property1.jpg"],
   description: { es: " Una casa. ", en: "  " },
 };
@@ -49,6 +51,8 @@ describe("listing commands", () => {
     expect(row).toMatchObject({
       slug: "casa-nandu-miraflores",
       currency: "PEN",
+      energyConsumption: "C",
+      energyEmissions: null,
       description: { es: "Una casa." },
     });
   });
@@ -86,6 +90,7 @@ describe("listing commands", () => {
     [{ beds: 1.5 }, "invalidNumber"],
     [{ currency: "soles" }, "invalidCurrency"],
     [{ features: ["helipad"] }, "invalidInput"],
+    [{ energyEmissions: "H" }, "invalidInput"],
     [{ images: [] }, "invalidImages"],
     [{ images: ["//other.example/a.jpg"] }, "invalidImages"],
     [{ images: ["https://other.example/a.jpg"] }, "invalidImages"],

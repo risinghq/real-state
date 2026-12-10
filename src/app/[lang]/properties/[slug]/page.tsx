@@ -14,7 +14,9 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import ContactForm from "@/components/Contact/ContactForm";
-import { fill } from "@/i18n/config";
+import EnergyRating from "@/components/shared/EnergyRating";
+import MapEmbed from "@/components/shared/MapEmbed";
+import { fill, localePath } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { listingBadge, listingLocation, listingPrice } from "@/lib/listing";
 import { getListing, getListings } from "@/lib/listings";
@@ -89,6 +91,11 @@ export default async function PropertyPage({ params }: PropertyProps) {
                 <MapPin size={24} aria-hidden="true" />
                 {location}
               </p>
+              <EnergyRating
+                listing={property}
+                t={t.property}
+                className="text-dark/70 mt-2 text-base dark:text-white/70"
+              />
             </div>
             <dl className="col-span-12 flex divide-x divide-black/10 lg:col-span-4 lg:justify-end dark:divide-white/20">
               {facts.map(({ label, value }) => (
@@ -174,24 +181,18 @@ export default async function PropertyPage({ params }: PropertyProps) {
                   </ul>
                 </div>
               )}
-              <iframe
-                src={`https://www.google.com/maps?q=${encodeURIComponent(location)}&output=embed`}
-                width="1114"
-                height="400"
+              <MapEmbed
+                location={location}
                 title={fill(t.property.map, { address: location })}
-                // Google Maps requires scripts and same-origin access in this
-                // embedded document, so the sandbox must allow both tokens.
-                // oxlint-disable-next-line react/iframe-missing-sandbox
-                sandbox="allow-scripts allow-same-origin allow-popups"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="w-full rounded-2xl"
+                show={t.property.showMap}
+                notice={t.property.mapNotice}
               />
               <div id="enquire" className="mt-10 scroll-mt-32">
                 <h2 className="text-dark mb-6 text-xl font-medium dark:text-white">
                   {t.property.enquireTitle}
                 </h2>
                 <ContactForm
+                  privacyHref={localePath(locale, "/privacy")}
                   t={t.contact}
                   errors={t.errors}
                   reference={reference}

@@ -21,6 +21,20 @@ export const site = {
 | `locales`                | Enabled languages, the default first.            |
 | `intlLocale`, `currency` | Number, date, and price formats.                 |
 | `socials`                | Only the networks with a URL are shown.          |
+| `legal`                  | Company identity in the footer and legal pages.  |
+
+## Legal pages
+
+`/privacy` and `/cookies` describe what the template itself stores and loads.
+Have a lawyer review their text, the `privacy` and `cookies` keys of each
+dictionary, before you publish, and update it when you add a service.
+
+`legal` in `site.config.ts` holds the owner's name, tax ID, agent registration
+number and complaints book address. A blank value is not shown. A blank `owner`
+means `name`. The site links to a complaints book; it does not provide one.
+
+A listing page loads Google Maps only when the visitor asks for the map, so the
+template needs no cookie banner.
 
 ## Content
 

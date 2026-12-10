@@ -1,5 +1,23 @@
 // What a company edits to make this template its own.
+
+type Legal = Record<
+  "owner" | "taxId" | "agentRegistration" | "complaintsBookUrl",
+  string
+>;
+
+// The footer and the privacy notice show these. A blank value is left out.
+const legal: Legal = {
+  // Company or person responsible. Blank means `name`.
+  owner: "",
+  taxId: "",
+  // Number in the official registry of real estate agents, where one exists.
+  agentRegistration: "",
+  // Address of the company's complaints book, where the law asks for one.
+  complaintsBookUrl: "",
+};
+
 export const site = {
+  legal,
   name: "Homely",
   // Public address, used in the sitemap.
   url: "https://example.com",

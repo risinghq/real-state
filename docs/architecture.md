@@ -37,6 +37,7 @@ Paths below follow `/[lang]`, and files live under `src/app/[lang]/`.
 | `/blogs`, `/blogs/[slug]`                                              | `markdown/blogs/<language>` |
 | `/contactus`                                                           | Contact details and form    |
 | `/signin`                                                              | Staff sign-in               |
+| `/privacy`, `/cookies`                                                 | Legal text from `src/i18n`  |
 
 Protected routes and operations require the data-access layer or Better Auth.
 

@@ -13,6 +13,7 @@ import {
 import type { Locale } from "@/i18n/config";
 import type {
   Category,
+  EnergyRating,
   Feature,
   ListingStatus,
   Operation,
@@ -49,6 +50,9 @@ export const listing = pgTable("listing", {
     .$type<Partial<Record<Locale, string>>>()
     .default({})
     .notNull(),
+  // Without a certificate, both stay empty.
+  energyConsumption: text("energy_consumption").$type<EnergyRating>(),
+  energyEmissions: text("energy_emissions").$type<EnergyRating>(),
   // Shown in the large places of the home page.
   featured: boolean("featured").default(false).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),

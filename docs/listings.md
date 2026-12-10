@@ -15,6 +15,7 @@ Admins and agents add and edit listings. Only an admin deletes one.
 | Status      | Available, reserved or closed (shown as sold or rented). |
 | Price       | A whole number.                                          |
 | Currency    | A code such as `PEN`. Blank uses the site's currency.    |
+| Energy      | Consumption and emissions, A to G. Blank is not shown.   |
 | Photos      | One per line, the cover first, 20 at most. See below.    |
 | Description | One text per enabled language. A blank one is not shown. |
 | Featured    | Highlights the listing on the home page.                 |

@@ -23,6 +23,9 @@ export const FEATURES = [
   "furnished",
   "airConditioning",
 ] as const;
+// The letters of an energy performance certificate.
+export const ENERGY_RATINGS = ["A", "B", "C", "D", "E", "F", "G"] as const;
+export type EnergyRating = (typeof ENERGY_RATINGS)[number];
 export type Operation = (typeof OPERATIONS)[number];
 export type ListingStatus = (typeof STATUSES)[number];
 export type Category = (typeof CATEGORIES)[number];

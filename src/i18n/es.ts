@@ -30,6 +30,62 @@ const es: Dictionary = {
     heading: "Cuéntanos qué estás buscando.",
     cta: "Escríbenos",
     rights: "© {year} {name}",
+    privacy: "Privacidad",
+    cookies: "Cookies",
+    legalBadge: "Legal",
+    taxId: "Identificación fiscal {value}",
+    agentRegistration: "Registro de agente inmobiliario {value}",
+    complaintsBook: "Libro de reclamaciones",
+  },
+  privacy: {
+    title: "Aviso de privacidad",
+    intro: "Qué hacemos con los datos que nos das en este sitio.",
+    sections: {
+      controller: {
+        heading: "Quién es responsable",
+        text: "{owner}, {address}. Puedes escribirnos a {email}.",
+      },
+      data: {
+        heading: "Qué datos guardamos",
+        text: "Cuando envías un mensaje guardamos tu nombre, teléfono, correo, mensaje y la propiedad por la que preguntas. También guardamos un código generado a partir de tu dirección de internet, que limita cuántos mensajes puede enviar una persona.",
+      },
+      use: {
+        heading: "Para qué los usamos",
+        text: "Los usamos para responderte y coordinar lo que pides. No los vendemos. Los conservamos hasta que ya no los necesitemos para tu consulta o nos pidas eliminarlos.",
+      },
+      sharing: {
+        heading: "Quién más los trata",
+        text: "Nuestros proveedores de alojamiento y base de datos los guardan por encargo nuestro. Si nos escribes por WhatsApp o cargas el mapa de una propiedad, Meta o Google tratan tus datos según sus propias condiciones.",
+      },
+      rights: {
+        heading: "Tus derechos",
+        text: "Puedes pedir ver, corregir o eliminar tus datos, u oponerte a su uso. Escribe a {email}. También puedes reclamar ante la autoridad de protección de datos de tu país.",
+      },
+    },
+  },
+  cookies: {
+    title: "Cookies",
+    intro: "Qué guarda este sitio en tu dispositivo.",
+    language: {
+      heading: "Idioma",
+      text: "Una cookie llamada NEXT_LOCALE recuerda el idioma que elegiste, durante un año.",
+    },
+    theme: {
+      heading: "Tema claro u oscuro",
+      text: "El almacenamiento local de tu navegador recuerda el tema que elegiste. No se nos envía.",
+    },
+    staff: {
+      heading: "Ingreso del personal",
+      text: "Nuestro personal recibe una cookie que mantiene su sesión. Los visitantes no.",
+    },
+    analytics: {
+      heading: "Estadísticas de visitas",
+      text: "Contamos las visitas y medimos la velocidad de las páginas sin cookies.",
+    },
+    map: {
+      heading: "Mapas",
+      text: "La página de una propiedad muestra un mapa de Google solo cuando lo pides. En ese momento Google guarda sus propias cookies.",
+    },
   },
   common: {
     getInTouch: "Escríbenos",
@@ -134,6 +190,10 @@ const es: Dictionary = {
       airConditioning: "Aire acondicionado",
     },
     map: "Mapa de {address}",
+    showMap: "Ver mapa",
+    mapNotice: "Google Maps guarda sus propias cookies.",
+    energyConsumption: "Consumo de energía {rating}",
+    energyEmissions: "Emisiones {rating}",
     photo: "Foto {number} de {name}",
     enquireTitle: "Consulta por esta propiedad",
     whatsapp: "Escribir por WhatsApp",
@@ -158,6 +218,8 @@ const es: Dictionary = {
     sending: "Enviando…",
     sent: "Gracias. Recibimos tu mensaje y te vamos a contactar.",
     aboutListing: "Quisiera saber más sobre la ref. {reference}.",
+    privacy: "Usamos tus datos para responderte.",
+    privacyLink: "Aviso de privacidad",
   },
   enquiries: {
     empty: "Todavía no hay consultas.",
@@ -273,6 +335,9 @@ const es: Dictionary = {
       office: "Oficina",
     },
     features: "Características",
+    energyConsumption: "Calificación energética: consumo",
+    energyEmissions: "Calificación energética: emisiones",
+    noRating: "Sin indicar",
     images: "Fotos: una dirección por línea, primero la portada (hasta {max})",
     upload: "Subir fotos",
     uploading: "Subiendo…",

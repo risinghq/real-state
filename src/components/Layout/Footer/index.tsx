@@ -20,6 +20,15 @@ export default async function Footer() {
     ],
   ];
   const socials = Object.entries(site.socials).filter(([, url]) => url);
+  const { owner, taxId, agentRegistration, complaintsBookUrl } = site.legal;
+  const legalDetails = [
+    owner,
+    taxId && fill(t.footer.taxId, { value: taxId }),
+    agentRegistration &&
+      fill(t.footer.agentRegistration, { value: agentRegistration }),
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <footer className="bg-dark relative z-10">
@@ -62,7 +71,30 @@ export default async function Footer() {
               year: new Date().getFullYear(),
               name: site.name,
             })}
+            {legalDetails && ` · ${legalDetails}`}
           </p>
+          <Link
+            href={localePath(locale, "/privacy")}
+            className="hover:text-primary text-sm text-white/40"
+          >
+            {t.footer.privacy}
+          </Link>
+          <Link
+            href={localePath(locale, "/cookies")}
+            className="hover:text-primary text-sm text-white/40"
+          >
+            {t.footer.cookies}
+          </Link>
+          {complaintsBookUrl && (
+            <a
+              href={complaintsBookUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-primary text-sm text-white/40"
+            >
+              {t.footer.complaintsBook}
+            </a>
+          )}
           {socials.map(([name, url]) => (
             <a
               key={name}
