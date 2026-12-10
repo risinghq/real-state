@@ -146,6 +146,33 @@ test("a visitor's filters narrow the list and stay in the address", async ({
   ).toHaveCount(0);
 });
 
+test("a visitor's favorites survive a reload", async ({ page }) => {
+  const heart = page.getByRole("button", {
+    name: fill(t.favorites.save, { name: "Elite crest villas" }),
+  });
+  const cards = page.getByRole("article");
+
+  await page.goto(path("/favorites"));
+  await expect(page.getByText(t.favorites.empty)).toBeVisible();
+
+  await page.goto(path("/properties"));
+  await heart.click();
+  await expect(heart).toHaveAttribute("aria-pressed", "true");
+
+  await page.goto(path("/properties/elite-crest-villas"));
+  await expect(
+    page.getByRole("button", { name: t.favorites.add }),
+  ).toHaveAttribute("aria-pressed", "true");
+
+  await page.goto(path("/favorites"));
+  await page.reload();
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toContainText("Elite crest villas");
+
+  await heart.click();
+  await expect(page.getByText(t.favorites.empty)).toBeVisible();
+});
+
 test("Google Maps loads only when the visitor asks for it", async ({
   page,
 }) => {

@@ -34,6 +34,7 @@ Paths below follow `/[lang]`, and files live under `src/app/[lang]/`.
 | `/`                                                                    | `src/components/Home`       |
 | `/properties`, `/properties/[slug]`                                    | `src/lib/listings.ts`       |
 | `/residential-homes`, `/luxury-villa`, `/apartments`, `/office-spaces` | Listings by category        |
+| `/favorites`                                                           | `src/components/Favorites`  |
 | `/blogs`, `/blogs/[slug]`                                              | `markdown/blogs/<language>` |
 | `/contactus`                                                           | Contact details and form    |
 | `/signin`                                                              | Staff sign-in               |

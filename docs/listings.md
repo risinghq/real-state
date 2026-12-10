@@ -26,6 +26,12 @@ the page address.
 The list is ordered newest first, then by reference. The home page shows the
 featured listings in that order, and the first listings when none is featured.
 
+## Favorites
+
+Visitors save listings with the heart button and see them on `/favorites`. The
+list stays in the browser's local storage, so it needs no account and does not
+follow the visitor to another device.
+
 ## Search
 
 Visitors filter `/properties` by text, operation, type, district, bedrooms and
