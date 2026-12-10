@@ -32,9 +32,11 @@ function assertRequired(env: Env) {
   }
 }
 
-// Called when the server starts (see src/instrumentation.ts).
+// Called when the server starts (see src/instrumentation.ts). A Vercel preview
+// serves the public pages without either; signing in still needs both.
 export function assertProductionEnv(env: Env = process.env) {
-  if (!isProduction(env) || isBuild(env)) return;
+  if (!isProduction(env) || isBuild(env) || env.VERCEL_ENV === "preview")
+    return;
   assertRequired(env);
 }
 
