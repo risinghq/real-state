@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "oxlint --deny-warnings && oxfmt --check .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "bun test --timeout 30000",
     "check": "bun run lint && bun run typecheck && bun run test && bun run build",
     "fix": "oxlint --fix && oxfmt .",
@@ -17,12 +17,10 @@
     "db:seed": "bun scripts/seed-admin.ts"
   },
   "dependencies": {
-    "@iconify/react": "^6.0.5",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
     "better-auth": "^1.7.30",
     "clsx": "^2.1.1",
-    "date-fns": "^4.4.0",
     "drizzle-orm": "^0.45.4",
     "embla-carousel-react": "^8.6.0",
     "gray-matter": "^4.0.3",

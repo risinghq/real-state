@@ -21,11 +21,16 @@ await mock.module("next/navigation", () => ({
   redirect: (target: string) => {
     throw new Error(`NEXT_REDIRECT ${target}`);
   },
+  notFound: () => {
+    throw new Error("NEXT_NOT_FOUND");
+  },
 }));
 await mock.module("next/cache", () => ({ revalidatePath() {} }));
+await mock.module("next/root-params", () => ({ lang: async () => "en" }));
 
-const { default: StaffPage } = await import("@/app/dashboard/staff/page");
-const { banStaffAction } = await import("@/app/dashboard/staff/actions");
+const { default: StaffPage } =
+  await import("@/app/[lang]/dashboard/staff/page");
+const { banStaffAction } = await import("@/app/[lang]/dashboard/staff/actions");
 
 const TOTAL = 120;
 
@@ -103,12 +108,15 @@ describe("staff page paging", () => {
   test("it shows the total and links to the neighbouring pages", async () => {
     const first = await render();
     expect(first).toContain(`Page 1 of 3 · ${TOTAL} staff`);
-    expect(hrefs(first)).toContain("/dashboard/staff?page=2");
+    expect(hrefs(first)).toContain("/en/dashboard/staff?page=2");
     expect(first).not.toContain("Previous");
 
     const middle = await render({ page: "2" });
     expect(hrefs(middle)).toEqual(
-      expect.arrayContaining(["/dashboard/staff", "/dashboard/staff?page=3"]),
+      expect.arrayContaining([
+        "/en/dashboard/staff",
+        "/en/dashboard/staff?page=3",
+      ]),
     );
 
     const lastPage = await render({ page: "3" });
@@ -120,8 +128,8 @@ describe("staff page paging", () => {
     const html = await render({ page: "2", q: "ann", tag: ["a", "b"] });
     expect(hrefs(html)).toEqual(
       expect.arrayContaining([
-        "/dashboard/staff?q=ann&tag=a&tag=b",
-        "/dashboard/staff?q=ann&tag=a&tag=b&page=3",
+        "/en/dashboard/staff?q=ann&tag=a&tag=b",
+        "/en/dashboard/staff?q=ann&tag=a&tag=b&page=3",
       ]),
     );
   });
@@ -157,12 +165,12 @@ describe("staff page paging", () => {
     const html = await render({ page: "4" });
     expect(emails(html)).toEqual([]);
     expect(html).toContain("There is no page 4.");
-    expect(hrefs(html)).toContain("/dashboard/staff");
+    expect(hrefs(html)).toContain("/en/dashboard/staff");
     expect(html).not.toContain("Next");
 
     const huge = await render({ page: "99999999999999999999999" });
     expect(emails(huge)).toEqual([]);
-    expect(hrefs(huge)).toContain("/dashboard/staff");
+    expect(hrefs(huge)).toContain("/en/dashboard/staff");
   });
 });
 

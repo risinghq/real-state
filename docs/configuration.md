@@ -20,15 +20,14 @@ created.
 
 ## Environment variables
 
-| Variable                      | Used by                           | Value                                                                                  |
-| ----------------------------- | --------------------------------- | -------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                | Application and database commands | PostgreSQL connection string. Use `sslmode=verify-full` with Neon.                     |
-| `BETTER_AUTH_SECRET`          | Application                       | Secret used by Better Auth in production. Generate one with `openssl rand -base64 32`. |
-| `BETTER_AUTH_URL`             | Application                       | Public site URL, such as `http://localhost:3000` locally.                              |
-| `SEED_ADMIN_EMAIL`            | `db:seed`                         | Email for the first admin.                                                             |
-| `SEED_ADMIN_PASSWORD`         | `db:seed`                         | Password with 12 to 128 characters.                                                    |
-| `SEED_ADMIN_NAME`             | `db:seed`                         | Optional display name. Defaults to `Admin`.                                            |
-| `SITE_NAME` and `AUTHOR_NAME` | Blog metadata                     | Values shown in blog metadata.                                                         |
+| Variable              | Used by                           | Value                                                                                  |
+| --------------------- | --------------------------------- | -------------------------------------------------------------------------------------- |
+| `DATABASE_URL`        | Application and database commands | PostgreSQL connection string. Use `sslmode=verify-full` with Neon.                     |
+| `BETTER_AUTH_SECRET`  | Application                       | Secret used by Better Auth in production. Generate one with `openssl rand -base64 32`. |
+| `BETTER_AUTH_URL`     | Application                       | Public site URL, such as `http://localhost:3000` locally.                              |
+| `SEED_ADMIN_EMAIL`    | `db:seed`                         | Email for the first admin.                                                             |
+| `SEED_ADMIN_PASSWORD` | `db:seed`                         | Password with 12 to 128 characters.                                                    |
+| `SEED_ADMIN_NAME`     | `db:seed`                         | Optional display name. Defaults to `Admin`.                                            |
 
 The required Bun version is pinned in [`mise.toml`](../mise.toml).
 

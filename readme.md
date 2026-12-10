@@ -1,9 +1,9 @@
 # Homely
 
-Homely is a real-estate site for people who browse homes and for staff who
-manage access to the site. It serves public property and blog pages and a
-protected staff dashboard. Property content lives in the source tree; the
-database stores authentication and staff records.
+Homely is a website template for real estate companies that work in Spanish,
+English, or both. It serves public property and blog pages and a protected staff
+dashboard. Listings and posts live in the source tree; the database stores
+authentication and staff records.
 
 ## Get started
 
@@ -26,6 +26,8 @@ then follow the [authentication guide](docs/auth.md#the-first-admin).
 ## Features
 
 - Public pages for properties, property categories, and a Markdown blog.
+- Spanish and English, each with its own URLs.
+- One [configuration file](docs/customization.md) for the company's details.
 - Light and dark themes.
 - A staff dashboard where an admin creates, bans, and resets staff accounts.
 

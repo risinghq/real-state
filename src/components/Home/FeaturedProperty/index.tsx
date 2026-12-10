@@ -1,199 +1,99 @@
-"use client";
-import { Icon } from "@iconify/react";
+import { Bath, BedDouble, MapPin, Maximize } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import * as React from "react";
 
-import { featuredProprty } from "@/app/api/featuredproperty";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  type CarouselApi,
-  useCarouselSelection,
-} from "@/components/ui/carousel";
+import DotCarousel from "@/components/shared/DotCarousel";
+import SectionHeading from "@/components/shared/SectionHeading";
+import { requireProperty } from "@/content/properties";
+import { fill, localePath } from "@/i18n/config";
+import { formatPrice } from "@/i18n/format";
+import { getI18n } from "@/i18n/server";
+import { site } from "@/site.config";
 
-const FeaturedProperty: React.FC = () => {
-  const [api, setApi] = React.useState<CarouselApi | undefined>(undefined);
-  const { selected, count } = useCarouselSelection(api);
+export default async function FeaturedProperty() {
+  const { locale, t } = await getI18n();
+  const { name, address, city, price, beds, baths, area, images, description } =
+    requireProperty(site.featuredProperty);
+  const facts = [
+    { icon: BedDouble, text: `${beds} ${t.common.bedrooms}` },
+    { icon: Bath, text: `${baths} ${t.common.bathrooms}` },
+    { icon: Maximize, text: `${area} m²` },
+  ];
 
   return (
     <section>
-      <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div className="relative">
-            <Carousel
-              aria-label="Featured properties"
-              onApiChange={setApi}
-              opts={{
-                loop: true,
-              }}
-            >
-              <CarouselContent>
-                {featuredProprty.map((item) => (
-                  <CarouselItem key={item.scr}>
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-                      <Image
-                        src={item.scr}
-                        alt={item.alt}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        unoptimized={true}
-                      />
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-            </Carousel>
-            <div className="bg-dark/50 absolute bottom-10 left-2/5 mt-4 flex justify-center gap-2.5 rounded-full px-2.5 py-2.5">
-              {Array.from({ length: count }, (_, dot) => dot).map((dot) => (
-                <button
-                  key={dot}
-                  type="button"
-                  onClick={() => api?.scrollTo(dot)}
-                  className={`h-2.5 w-2.5 rounded-full ${selected === dot ? "bg-white" : "bg-white/50"}`}
-                  aria-label={`Go to slide ${dot + 1}`}
-                />
-              ))}
-            </div>
-          </div>
-          <div className="flex flex-col gap-10">
-            <div>
-              <p className="text-dark/75 flex gap-2 text-base font-semibold dark:text-white/75">
-                <Icon
-                  icon="ph:house-simple-fill"
-                  className="text-primary text-2xl"
-                />
-                Featured property
-              </p>
-              <h2 className="lg:text-52 text-40 text-dark font-medium dark:text-white">
-                Modern luxe villa
-              </h2>
-              <div className="flex items-center gap-2.5">
-                <Icon
-                  icon="ph:map-pin"
-                  width={28}
-                  height={26}
-                  className="text-dark/50 dark:text-white/50"
-                />
-                <p className="text-dark/50 text-base dark:text-white/50">
-                  20 S Aurora Ave, Miami
-                </p>
-              </div>
-            </div>
-            <p className="text-dark/50 text-base dark:text-white/50">
-              Experience luxury living at modern luxe villa, located at 20 S
-              Aurora Ave, Miami. Priced at $1,650,500, this 560 ft² smart home
-              offers 4 bedrooms, 3 bathrooms, and spacious living areas. Enjoy
-              energy efficiency, natural light, security systems, outdoor
-              spaces, and 2 bar areas—perfect for 8+ guests. Built in 2025.
+      <div className="max-w-8xl container mx-auto grid gap-10 px-5 lg:grid-cols-2 2xl:px-0">
+        <div className="relative">
+          <DotCarousel
+            label={t.home.featuredCarousel}
+            slideLabel={t.home.slide}
+            dotsClassName="bg-dark/50 absolute bottom-6 left-1/2 -translate-x-1/2"
+            slides={images.map((image, index) => ({
+              key: image,
+              content: (
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                  <Image
+                    src={image}
+                    alt={fill(t.property.photo, { number: index + 1, name })}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+              ),
+            }))}
+          />
+        </div>
+        <div className="flex flex-col gap-10">
+          <div>
+            <SectionHeading badge={t.home.featuredBadge} title={name} />
+            <p className="text-dark/50 flex items-center gap-2.5 text-base dark:text-white/50">
+              <MapPin size={24} aria-hidden="true" />
+              {address}, {city}
             </p>
-            <div className="grid grid-cols-2 gap-10">
-              <div className="flex items-center gap-4">
-                <div className="bg-dark/5 rounded-md p-2.5 dark:bg-white/5">
-                  <Image
-                    src={"/images/hero/sofa.svg"}
-                    alt="sofa"
-                    width={24}
-                    height={25}
-                    className="block dark:hidden"
-                    unoptimized={true}
-                  />
-                  <Image
-                    src={"/images/hero/dark-sofa.svg"}
-                    alt="sofa"
-                    width={24}
-                    height={19}
-                    className="hidden dark:block"
-                    unoptimized={true}
-                  />
-                </div>
-                <h6 className="">4 Bedrooms</h6>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="bg-dark/5 rounded-md p-2.5 dark:bg-white/5">
-                  <Image
-                    src={"/images/hero/tube.svg"}
-                    alt="tube"
-                    width={24}
-                    height={25}
-                    className="block dark:hidden"
-                    unoptimized={true}
-                  />
-                  <Image
-                    src={"/images/hero/dark-tube.svg"}
-                    alt="tube"
-                    width={24}
-                    height={25}
-                    className="hidden dark:block"
-                    unoptimized={true}
-                  />
-                </div>
-                <h6 className="">3 Bathrooms</h6>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="bg-dark/5 rounded-md p-2.5 dark:bg-white/5">
-                  <Image
-                    src={"/images/hero/parking.svg"}
-                    alt="parking"
-                    width={24}
-                    height={24}
-                    className="block dark:hidden"
-                    unoptimized={true}
-                  />
-                  <Image
-                    src={"/images/hero/dark-parking.svg"}
-                    alt="parking"
-                    width={24}
-                    height={24}
-                    className="hidden dark:block"
-                    unoptimized={true}
-                  />
-                </div>
-                <h6 className="">Parking Space</h6>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="bg-dark/5 rounded-md p-2.5 dark:bg-white/5">
-                  <Image
-                    src={"/images/hero/bar.svg"}
-                    alt="bar"
-                    width={24}
-                    height={24}
-                    className="block dark:hidden"
-                    unoptimized={true}
-                  />
-                  <Image
-                    src={"/images/hero/dark-bar.svg"}
-                    alt="bar"
-                    width={24}
-                    height={24}
-                    className="hidden dark:block"
-                    unoptimized={true}
-                  />
-                </div>
-                <h6 className="">2 Bar areas</h6>
-              </div>
-            </div>
-            <div className="flex gap-10">
-              <Link
-                href="/contactus"
-                className="bg-primary hover:bg-dark rounded-full px-8 py-4 text-white duration-300"
+          </div>
+          <p className="text-dark/50 text-base text-pretty dark:text-white/50">
+            {description?.[locale] ??
+              fill(t.property.defaultDescription, {
+                name,
+                address,
+                city,
+                beds,
+                baths,
+                area,
+              })}
+          </p>
+          <ul className="grid grid-cols-2 gap-10">
+            {facts.map(({ icon: Icon, text }) => (
+              <li
+                key={text}
+                className="text-dark flex items-center gap-4 dark:text-white"
               >
-                Get in touch
-              </Link>
-              <div>
-                <h4 className="text-dark text-3xl font-medium dark:text-white">
-                  $1,650,500
-                </h4>
-                <p className="text-dark/50 text-base">Discounted price</p>
-              </div>
+                <span className="bg-dark/5 rounded-md p-2.5 dark:bg-white/5">
+                  <Icon size={24} aria-hidden="true" />
+                </span>
+                {text}
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap items-center gap-10">
+            <Link
+              href={localePath(locale, "/contactus")}
+              className="bg-primary hover:bg-dark rounded-full px-8 py-4 text-white duration-300"
+            >
+              {t.common.getInTouch}
+            </Link>
+            <div>
+              <p className="text-dark text-3xl font-medium tabular-nums dark:text-white">
+                {formatPrice(locale, price)}
+              </p>
+              <p className="text-dark/50 text-base dark:text-white/50">
+                {t.property.discounted}
+              </p>
             </div>
           </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default FeaturedProperty;
+}

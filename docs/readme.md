@@ -2,11 +2,12 @@
 
 Use the manual in this order.
 
-1. [Configuration](configuration.md) sets local and production environment
+1. [Customization](customization.md) sets the company, languages, and content.
+2. [Configuration](configuration.md) sets local and production environment
    values.
-2. [Deployment](deployment.md) builds, migrates, and starts the production
+3. [Deployment](deployment.md) builds, migrates, and starts the production
    server.
-3. [Authentication](auth.md) explains sign-in, staff access, and the first
+4. [Authentication](auth.md) explains sign-in, staff access, and the first
    admin.
 
 The [architecture page](architecture.md) owns the route, module, and data map.
