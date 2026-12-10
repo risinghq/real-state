@@ -8,6 +8,8 @@ import {
   integer,
   index,
   jsonb,
+  uniqueIndex,
+  primaryKey,
 } from "drizzle-orm/pg-core";
 
 import type { Locale } from "@/i18n/config";
@@ -181,6 +183,40 @@ export const rateLimit = pgTable("rate_limit", {
   count: integer("count").notNull(),
   lastRequest: bigint("last_request", { mode: "number" }).notNull(),
 });
+
+export const savedSearch = pgTable(
+  "saved_search",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    // The filters as the address of the properties page holds them.
+    query: text("query").notNull(),
+    // The language of the alert email.
+    locale: text("locale").$type<Locale>().notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    // Alerts name only listings added after this.
+    notifiedAt: timestamp("notified_at").defaultNow().notNull(),
+  },
+  (table) => [uniqueIndex("saved_search_idx").on(table.userId, table.query)],
+);
+
+export const favorite = pgTable(
+  "favorite",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    listingId: text("listing_id")
+      .notNull()
+      .references(() => listing.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.listingId] })],
+);
 
 export const userRelations = relations(user, ({ many }) => ({
   sessions: many(session),

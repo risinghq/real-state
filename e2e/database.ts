@@ -14,6 +14,7 @@ export const admin = {
 export const adminState = "test-results/admin.json";
 
 export const STAFF = 120;
+export const cronSecret = "end-to-end-cron-secret";
 
 // Leaves the sample listings, one admin and enough agents for three pages of
 // staff.

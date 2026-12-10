@@ -36,6 +36,20 @@
       "when": 1796931554688,
       "tag": "0004_fast_excalibur",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796937285302,
+      "tag": "0005_cultured_storm",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796937548416,
+      "tag": "0006_clumsy_blue_blade",
+      "breakpoints": true
     }
   ]
 }

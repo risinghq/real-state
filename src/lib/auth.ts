@@ -2,11 +2,12 @@ import { APIError, betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { createAuthMiddleware } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
-import { admin } from "better-auth/plugins";
+import { admin, magicLink } from "better-auth/plugins";
 import { adminAc, defaultAc } from "better-auth/plugins/admin/access";
 
 import { db } from "@/db";
 import { readAuthSecret } from "@/lib/env";
+import { LINK_MINUTES, sendSignInLink } from "@/lib/magic-link";
 import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@/lib/roles";
 import { isRecord } from "@/lib/validation";
 
@@ -22,6 +23,10 @@ const userIdOf = (returned: unknown): string | undefined => {
 // An agent has no staff-administration permissions. The dashboard and its own
 // listings are gated by the data access layer, not by this role definition.
 const agentAc = defaultAc.newRole({ user: [], session: [] });
+
+// The role of every account nobody on staff created. src/lib/roles.ts lists the
+// staff roles, and this is not one.
+const visitorAc = defaultAc.newRole({ user: [], session: [] });
 
 // Better Auth's admin role can impersonate users. Nothing here needs it, and it
 // lets an admin act as a staff member with no trace in the dashboard.
@@ -138,9 +143,22 @@ export const createAuth = (
     },
     plugins: [
       admin({
-        roles: { admin: adminRole, agent: agentAc },
-        defaultRole: "agent",
+        roles: { admin: adminRole, agent: agentAc, visitor: visitorAc },
+        defaultRole: "visitor",
         adminRoles: ["admin"],
+      }),
+      magicLink({
+        expiresIn: LINK_MINUTES * 60,
+        storeToken: "hashed",
+        rateLimit: { window: 600, max: 5 },
+        sendMagicLink: async ({ email, url, metadata }, ctx) => {
+          const found =
+            await ctx?.context.internalAdapter.findUserByEmail(email);
+          await sendSignInLink(
+            { email, url, locale: metadata?.locale },
+            found?.user,
+          );
+        },
       }),
       nextCookies(),
     ],

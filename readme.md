@@ -29,7 +29,8 @@ in the [configuration guide](docs/configuration.md), then follow the
 
 - Public pages for properties, property categories, and a Markdown blog.
 - [Search and filters](docs/listings.md#search) with links that can be shared.
-- Favorite listings, saved in the visitor's browser without an account.
+- Favorite listings, saved without an account.
+- [Visitor accounts](docs/visitors.md) with saved searches and email alerts.
 - Spanish and English, each with its own URLs.
 - One [configuration file](docs/customization.md) for the company's details.
 - Light and dark themes.

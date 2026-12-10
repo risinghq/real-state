@@ -30,6 +30,19 @@ created.
 
 The required Bun version is pinned in [`mise.toml`](../mise.toml).
 
+## Email
+
+These turn on [visitor accounts](visitors.md). Without the first two, a
+production site has none.
+
+| Variable         | Value                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------ |
+| `RESEND_API_KEY` | [Resend](https://resend.com) API key with sending access.                                              |
+| `EMAIL_FROM`     | Sender on a domain verified in Resend, such as `Homely <hello@example.com>`.                           |
+| `CRON_SECRET`    | Secret that authorizes the daily alert run. Without it no alerts are sent. Use `openssl rand -hex 32`. |
+
+Links in emails start with `BETTER_AUTH_URL`.
+
 ## Photo storage
 
 `BLOB_READ_WRITE_TOKEN` is optional. It lets staff upload listing photos to a

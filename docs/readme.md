@@ -11,6 +11,7 @@ Use the manual in this order.
    admin.
 5. [Listings](listings.md) explains adding and editing listings.
 6. [Enquiries](enquiries.md) explains visitors' messages and WhatsApp.
+7. [Visitor accounts](visitors.md) explains saved searches and email alerts.
 
 The [architecture page](architecture.md) owns the route, module, and data map.
 [Contributing](../.github/CONTRIBUTING.md) owns the checks for changes.

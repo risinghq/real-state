@@ -6,7 +6,7 @@ import { cache } from "react";
 import { checkAdmin, checkStaff } from "@/lib/access";
 import { auth } from "@/lib/auth";
 
-const getSession = cache(async () =>
+export const getSession = cache(async () =>
   auth.api.getSession({ headers: await headers() }),
 );
 

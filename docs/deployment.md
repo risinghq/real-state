@@ -9,7 +9,8 @@ project. Set the first two for Preview, on a database of its own, when the
 preview serves listings or signed-in pages. Use the preview URL for
 `BETTER_AUTH_URL` when the preview needs auth redirects. A Vercel build runs the
 `vercel-build` script, which applies the committed migrations and then builds.
-See [Configuration](configuration.md) for the environment contract.
+See [Configuration](configuration.md) for the environment contract, including
+the variables for [email](configuration.md#email).
 
 ## Release
 

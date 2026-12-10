@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-import { databaseUrl } from "./e2e/database";
+import { cronSecret, databaseUrl } from "./e2e/database";
+import { mailPort } from "./e2e/mail";
 import { defaultLocale } from "./src/i18n/config";
 
 const port = 3100;
@@ -31,6 +32,10 @@ export default defineConfig({
       DATABASE_URL: databaseUrl,
       BETTER_AUTH_URL: baseURL,
       BETTER_AUTH_SECRET: "end-to-end-tests-only-not-a-real-secret",
+      RESEND_API_KEY: "end-to-end",
+      RESEND_BASE_URL: `http://localhost:${mailPort}`,
+      EMAIL_FROM: "Homely <e2e@example.invalid>",
+      CRON_SECRET: cronSecret,
     },
   },
 });

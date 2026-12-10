@@ -53,11 +53,14 @@ export default function SearchResults({
   t,
   search,
   onChange,
+  actions,
 }: {
   items: SearchItem[];
   t: SearchLabels;
   search: ListingSearch;
   onChange?: (search: ListingSearch) => void;
+  // Shown beside the count while a filter is set.
+  actions?: React.ReactNode;
 }) {
   const results = filterListings(items, search);
   const currency = priceCurrency(
@@ -172,16 +175,19 @@ export default function SearchResults({
           </Field>
         </form>
       </search>
-      <div className="mb-6 flex min-h-6 items-center gap-4 text-black dark:text-white">
+      <div className="mb-6 flex min-h-6 flex-wrap items-center gap-4 text-black dark:text-white">
         <output>{fill(t.results, { count: results.length })}</output>
         {searchQuery(search) && (
-          <button
-            type="button"
-            onClick={() => onChange?.(parseSearch(new URLSearchParams()))}
-            className="text-primary cursor-pointer underline"
-          >
-            {t.clear}
-          </button>
+          <>
+            <button
+              type="button"
+              onClick={() => onChange?.(parseSearch(new URLSearchParams()))}
+              className="text-primary cursor-pointer underline"
+            >
+              {t.clear}
+            </button>
+            {actions}
+          </>
         )}
       </div>
       {results.length === 0 ? (
