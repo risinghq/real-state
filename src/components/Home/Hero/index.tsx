@@ -4,8 +4,8 @@ import Link from "next/link";
 
 import { requireProperty } from "@/content/properties";
 import { localePath } from "@/i18n/config";
-import { formatPrice } from "@/i18n/format";
 import { getI18n } from "@/i18n/server";
+import { listingBadge, listingPrice } from "@/lib/listing";
 import { site } from "@/site.config";
 
 export default async function Hero() {
@@ -63,10 +63,10 @@ export default async function Hero() {
             ))}
             <li className="flex flex-col gap-3 sm:items-center">
               <span className="text-2xl font-medium tabular-nums sm:text-3xl">
-                {formatPrice(locale, property.price)}
+                {listingPrice(locale, t, property)}
               </span>
               <span className="text-sm text-black/50 sm:text-base dark:text-white/50">
-                {t.home.forSale}
+                {listingBadge(t, property)}
               </span>
             </li>
           </ul>

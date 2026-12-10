@@ -44,7 +44,6 @@ const en = {
   },
   home: {
     heroTitle: "Find a home you love",
-    forSale: "For sale",
     categoriesBadge: "Categories",
     categoriesTitle: "Explore the best properties with expert help.",
     categoriesText:
@@ -100,10 +99,15 @@ const en = {
     empty: "There are no properties here yet.",
   },
   property: {
-    discounted: "Asking price",
+    operation: { sale: "For sale", rent: "For rent" },
+    reserved: "Reserved",
+    closed: { sale: "Sold", rent: "Rented" },
+    priceLabel: { sale: "Asking price", rent: "Rent" },
+    monthly: "{price} / month",
+    reference: "Ref. {reference}",
     detailsTitle: "Property details",
     defaultDescription:
-      "{name} is at {address}, {city}. It offers {beds} bedrooms, {baths} bathrooms and {area} m² of living space. Contact us to arrange a visit.",
+      "{name} is at {location}. It offers {beds} bedrooms, {baths} bathrooms and {area} m² of living space. Contact us to arrange a visit.",
     offersTitle: "What this property offers",
     features: {
       pool: "Pool",

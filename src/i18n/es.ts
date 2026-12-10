@@ -42,7 +42,6 @@ const es: Dictionary = {
   },
   home: {
     heroTitle: "Encuentra la casa que te encanta",
-    forSale: "En venta",
     categoriesBadge: "Categorías",
     categoriesTitle: "Explora las mejores propiedades con ayuda experta.",
     categoriesText:
@@ -98,10 +97,15 @@ const es: Dictionary = {
     empty: "Todavía no hay propiedades aquí.",
   },
   property: {
-    discounted: "Precio de venta",
+    operation: { sale: "En venta", rent: "En alquiler" },
+    reserved: "Reservada",
+    closed: { sale: "Vendida", rent: "Alquilada" },
+    priceLabel: { sale: "Precio de venta", rent: "Alquiler" },
+    monthly: "{price} al mes",
+    reference: "Ref. {reference}",
     detailsTitle: "Detalles de la propiedad",
     defaultDescription:
-      "{name} está en {address}, {city}. Tiene {beds} dormitorios, {baths} baños y {area} m² de área. Escríbenos para coordinar una visita.",
+      "{name} está en {location}. Tiene {beds} dormitorios, {baths} baños y {area} m² de área. Escríbenos para coordinar una visita.",
     offersTitle: "Lo que ofrece esta propiedad",
     features: {
       pool: "Piscina",

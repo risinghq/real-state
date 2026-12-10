@@ -2,10 +2,14 @@ import { site } from "@/site.config";
 
 import type { Locale } from "./config";
 
-export function formatPrice(locale: Locale, amount: number): string {
+export function formatPrice(
+  locale: Locale,
+  amount: number,
+  currency: string = site.currency,
+): string {
   return new Intl.NumberFormat(site.intlLocale[locale], {
     style: "currency",
-    currency: site.currency,
+    currency,
     maximumFractionDigits: 0,
   }).format(amount);
 }
