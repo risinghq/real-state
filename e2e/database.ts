@@ -1,0 +1,44 @@
+import { execFileSync } from "node:child_process";
+
+import { Client } from "pg";
+
+// The tests erase accounts, so they never read DATABASE_URL.
+export const databaseUrl =
+  process.env.E2E_DATABASE_URL ??
+  "postgres://postgres:e2e@localhost:5433/postgres";
+
+export const admin = {
+  email: "admin@example.invalid",
+  password: "correct-horse-battery",
+};
+export const adminState = "test-results/admin.json";
+
+export const STAFF = 120;
+
+// Leaves one admin and enough agents for three pages of staff.
+export async function resetStaff() {
+  const client = new Client({ connectionString: databaseUrl });
+  await client.connect();
+  try {
+    await client.query(
+      'TRUNCATE "user", session, account, verification, rate_limit CASCADE',
+    );
+    execFileSync("bun", ["scripts/seed-admin.ts"], {
+      env: {
+        ...process.env,
+        DATABASE_URL: databaseUrl,
+        SEED_ADMIN_EMAIL: admin.email,
+        SEED_ADMIN_PASSWORD: admin.password,
+      },
+    });
+    await client.query(
+      `INSERT INTO "user" (id, name, email, email_verified, role, created_at, updated_at)
+       SELECT 'member-' || n, 'Member ' || n, 'member-' || n || '@example.invalid',
+              true, 'agent', now() + n * interval '1 second', now()
+       FROM generate_series(1, $1::int) AS n`,
+      [STAFF - 1],
+    );
+  } finally {
+    await client.end();
+  }
+}

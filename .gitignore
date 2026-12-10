@@ -4,6 +4,8 @@
 # Build artifacts
 /.next/
 /build
+/test-results/
+/playwright-report/
 
 # Environment variables
 .env*

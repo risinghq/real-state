@@ -33,5 +33,18 @@ bun run fix
 The other scripts include `dev` and the database commands `db:generate`,
 `db:migrate` and `db:seed`.
 
-The tests use the committed migrations and an in-process PGlite database. They
-do not use `DATABASE_URL`, network access, or real secrets.
+The tests in `test/` use the committed migrations and an in-process PGlite
+database. They do not use `DATABASE_URL`, network access, or real secrets.
+
+## End-to-end tests
+
+Pages are async Server Components, so [`e2e/`](../e2e) tests them with
+Playwright against a production build. `bun run e2e` needs a disposable
+PostgreSQL database, because it erases the accounts. This one matches the
+default `E2E_DATABASE_URL`:
+
+```bash
+docker run --rm -d --name e2e-db -p 5433:5432 -e POSTGRES_PASSWORD=e2e postgres:18
+bunx playwright install chromium
+bun run e2e
+```
