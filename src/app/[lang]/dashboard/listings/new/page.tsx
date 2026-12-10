@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { getI18n } from "@/i18n/server";
 import { requireStaff } from "@/lib/dal";
+import { photoUploadsEnabled } from "@/lib/photo-storage";
 
 import ListingForm from "../ListingForm";
 
@@ -22,6 +23,7 @@ export default async function NewListingPage() {
       <ListingForm
         locale={locale}
         canDelete={false}
+        canUpload={photoUploadsEnabled()}
         t={t.editor}
         property={t.property}
         errors={t.errors}

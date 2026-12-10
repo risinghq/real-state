@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getI18n } from "@/i18n/server";
 import { requireStaff } from "@/lib/dal";
 import { getListings } from "@/lib/listings";
+import { photoUploadsEnabled } from "@/lib/photo-storage";
 
 import ListingForm from "../ListingForm";
 
@@ -33,6 +34,7 @@ export default async function EditListingPage({
         listing={listing}
         locale={locale}
         canDelete={session.user.role === "admin"}
+        canUpload={photoUploadsEnabled()}
         t={t.editor}
         property={t.property}
         errors={t.errors}

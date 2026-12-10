@@ -64,6 +64,14 @@ describe("listing commands", () => {
     ]);
   });
 
+  test("takes the address of an uploaded photo", async () => {
+    const images = [
+      "https://abc123.public.blob.vercel-storage.com/listings/photo-x1.jpg",
+    ];
+    expect(await createListing({ ...fields, images })).toEqual({ ok: true });
+    expect(await created()).toMatchObject([{ images }]);
+  });
+
   test("refuses a reference another listing has", async () => {
     await createListing(fields);
     expect(await createListing(fields)).toEqual({
@@ -80,6 +88,7 @@ describe("listing commands", () => {
     [{ features: ["helipad"] }, "invalidInput"],
     [{ images: [] }, "invalidImages"],
     [{ images: ["//other.example/a.jpg"] }, "invalidImages"],
+    [{ images: ["https://other.example/a.jpg"] }, "invalidImages"],
     [{ description: { fr: "Une maison." } }, "invalidDescription"],
   ])("refuses %j", async (change, error) => {
     expect(await createListing({ ...fields, ...change })).toEqual({

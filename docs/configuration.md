@@ -30,6 +30,13 @@ created.
 
 The required Bun version is pinned in [`mise.toml`](../mise.toml).
 
+## Photo storage
+
+`BLOB_READ_WRITE_TOKEN` is optional. It lets staff upload listing photos to a
+public [Vercel Blob](https://vercel.com/docs/vercel-blob) store. Create the
+store under the Vercel project's Storage tab and connect it, which sets the
+variable.
+
 ## Production checks
 
 The server requires `BETTER_AUTH_SECRET` and `DATABASE_URL` when

@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import toast from "react-hot-toast";
 
 import type { Listing } from "@/db/schema";
@@ -14,7 +14,9 @@ import {
   OPERATIONS,
   STATUSES,
 } from "@/lib/listing";
+import { PHOTO_TYPES } from "@/lib/photo";
 import type { CommandResult } from "@/lib/staff-commands";
+import { uploadPhoto } from "@/lib/upload-photo";
 
 import {
   createListingAction,
@@ -68,6 +70,7 @@ export default function ListingForm({
   listing,
   locale,
   canDelete,
+  canUpload,
   t,
   property,
   errors,
@@ -75,12 +78,34 @@ export default function ListingForm({
   listing?: Listing;
   locale: Locale;
   canDelete: boolean;
+  canUpload: boolean;
   t: Dictionary["editor"];
   property: Dictionary["property"];
   errors: Dictionary["errors"];
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const [uploading, setUploading] = useState(false);
+  const images = useRef<HTMLTextAreaElement>(null);
+
+  // Appends the uploaded addresses in the order the files were chosen.
+  const addPhotos = async (input: HTMLInputElement) => {
+    const files = [...(input.files ?? [])];
+    setUploading(true);
+    try {
+      const added = await Promise.all(files.map(uploadPhoto));
+      const area = images.current;
+      if (area) {
+        area.value = [area.value.trim(), ...added].filter(Boolean).join("\n");
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error(t.uploadFailed);
+    } finally {
+      input.value = "";
+      setUploading(false);
+    }
+  };
 
   const perform = (action: () => Promise<CommandResult>, success: string) => {
     startTransition(async () => {
@@ -218,6 +243,7 @@ export default function ListingForm({
       <label className={labelClass}>
         {fill(t.images, { max: MAX_IMAGES })}
         <textarea
+          ref={images}
           className={inputClass}
           name="images"
           rows={4}
@@ -225,6 +251,19 @@ export default function ListingForm({
           required
         />
       </label>
+      {canUpload && (
+        <label className={labelClass}>
+          {uploading ? t.uploading : t.upload}
+          <input
+            type="file"
+            className="file:mr-3 file:cursor-pointer file:rounded-full file:border file:border-current file:bg-transparent file:px-4 file:py-2"
+            accept={Object.keys(PHOTO_TYPES).join(",")}
+            multiple
+            disabled={uploading}
+            onChange={(event) => void addPhotos(event.currentTarget)}
+          />
+        </label>
+      )}
       {locales.map((language) => (
         <label key={language} className={labelClass}>
           {fill(t.description, { language: t.languages[language] })}
@@ -248,7 +287,7 @@ export default function ListingForm({
       <div className="flex flex-wrap gap-4">
         <button
           type="submit"
-          disabled={pending}
+          disabled={pending || uploading}
           className="border-primary bg-primary hover:text-primary cursor-pointer rounded-full border px-6 py-2 text-base text-white transition-colors duration-300 hover:bg-transparent disabled:opacity-60"
         >
           {t.save}

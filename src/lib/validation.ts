@@ -9,6 +9,7 @@ import {
   OPERATIONS,
   STATUSES,
 } from "@/lib/listing";
+import { PHOTO_HOST } from "@/lib/photo";
 import {
   isRole,
   MAX_PASSWORD_LENGTH,
@@ -57,8 +58,13 @@ const MAX_INTEGER = 2_147_483_647;
 const MAX_ROOMS = 100;
 // A file under public/. "//host/x" would load another site's image.
 const LOCAL_PATH = /^\/(?!\/)\S+$/;
-const isLocalPath = (path: string | null): path is string =>
-  path !== null && LOCAL_PATH.test(path);
+function isUploaded(address: string): boolean {
+  if (/\s/.test(address) || !URL.canParse(address)) return false;
+  const { protocol, hostname } = new URL(address);
+  return protocol === "https:" && hostname.endsWith(`.${PHOTO_HOST}`);
+}
+const isPhotoAddress = (path: string | null): path is string =>
+  path !== null && (LOCAL_PATH.test(path) || isUploaded(path));
 
 function integer(value: unknown, min: number, max: number): number | null {
   return typeof value === "number" &&
@@ -88,7 +94,7 @@ function subset<T extends string>(
 function images(value: unknown): ListingInput["images"] | null {
   if (!Array.isArray(value) || value.length > MAX_IMAGES) return null;
   const paths = value.map((item) => text(item, 2048));
-  if (!paths.every(isLocalPath)) return null;
+  if (!paths.every(isPhotoAddress)) return null;
   const [cover, ...rest] = paths;
   return cover === undefined ? null : [cover, ...rest];
 }
