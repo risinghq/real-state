@@ -1,88 +1,53 @@
-import { Icon } from "@iconify/react";
 import Image from "next/image";
 
+import SectionHeading from "@/components/shared/SectionHeading";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { getI18n } from "@/i18n/server";
 
-const FAQ: React.FC = () => {
+export default async function FAQ() {
+  const { t } = await getI18n();
+
   return (
     <section id="faqs">
-      <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div className="mx-auto lg:mx-0">
-            <Image
-              src="/images/faqs/faq-image.png"
-              alt="image"
-              width={680}
-              height={644}
-              className="lg:w-full"
-              unoptimized={true}
-            />
-          </div>
-          <div className="lg:px-12">
-            <p className="text-dark/75 flex gap-2 text-base font-semibold dark:text-white/75">
-              <Icon
-                icon="ph:house-simple-fill"
-                className="text-primary text-2xl"
-              />
-              FAQs
-            </p>
-            <h2 className="lg:text-52 text-40 text-dark leading-[1.2] font-medium dark:text-white">
-              Everything about Homely homes
-            </h2>
-            <p className="text-dark/50 pr-20 dark:text-white/50">
-              We know that buying, selling, or investing in real estate can be
-              overwhelming. Here are some frequently asked questions to help
-              guide you through the process
-            </p>
-            <div className="my-8">
-              <Accordion
-                type="single"
-                defaultValue="item-1"
-                collapsible
-                className="flex w-full flex-col gap-6"
-              >
-                <AccordionItem value="item-1">
-                  <AccordionTrigger>
-                    1. Can I personalize my homely home?
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    Discover a diverse range of premium properties, from
-                    luxurious apartments to spacious villas, tailored to your
-                    needs.
-                  </AccordionContent>
+      <div className="max-w-8xl container mx-auto grid gap-10 px-5 lg:grid-cols-2 2xl:px-0">
+        <div className="mx-auto lg:mx-0">
+          <Image
+            src="/images/faqs/faq-image.png"
+            alt=""
+            width={680}
+            height={644}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="h-auto lg:w-full"
+          />
+        </div>
+        <div className="lg:px-12">
+          <SectionHeading
+            badge={t.home.faqBadge}
+            title={t.home.faqTitle}
+            text={t.home.faqText}
+          />
+          <div className="my-8">
+            <Accordion
+              type="single"
+              defaultValue="item-0"
+              collapsible
+              className="flex w-full flex-col gap-6"
+            >
+              {t.home.faq.map(({ question, answer }, index) => (
+                <AccordionItem key={question} value={`item-${index}`}>
+                  <AccordionTrigger>{question}</AccordionTrigger>
+                  <AccordionContent>{answer}</AccordionContent>
                 </AccordionItem>
-                <AccordionItem value="item-2">
-                  <AccordionTrigger>
-                    2. Where can I find homely homes?
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    Discover a diverse range of premium properties, from
-                    luxurious apartments to spacious villas, tailored to your
-                    needs.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="item-3">
-                  <AccordionTrigger>
-                    3. What steps to buy a homely?
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    Discover a diverse range of premium properties, from
-                    luxurious apartments to spacious villas, tailored to your
-                    needs.
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </div>
+              ))}
+            </Accordion>
           </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default FAQ;
+}

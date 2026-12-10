@@ -1,0 +1,45 @@
+import Link from "next/link";
+
+import SignOutButton from "@/components/Auth/SignOutButton";
+import Toaster from "@/components/shared/Toaster";
+import { localePath } from "@/i18n/config";
+import { getI18n } from "@/i18n/server";
+import { requireStaff } from "@/lib/dal";
+
+const linkClass = "text-dark hover:text-primary text-base dark:text-white";
+
+export default async function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const session = await requireStaff();
+  const { locale, t } = await getI18n();
+
+  return (
+    <section className="pt-44 pb-20">
+      <div className="max-w-8xl container mx-auto px-4">
+        <nav className="mb-10 flex items-center gap-6 border-b border-black/10 pb-4 dark:border-white/20">
+          <Link href={localePath(locale, "/dashboard")} className={linkClass}>
+            {t.dashboard.overview}
+          </Link>
+          {session.user.role === "admin" && (
+            <Link
+              href={localePath(locale, "/dashboard/staff")}
+              className={linkClass}
+            >
+              {t.dashboard.staff}
+            </Link>
+          )}
+          <SignOutButton
+            locale={locale}
+            label={t.dashboard.signOut}
+            className={`${linkClass} ml-auto cursor-pointer`}
+          />
+        </nav>
+        {children}
+      </div>
+      <Toaster />
+    </section>
+  );
+}

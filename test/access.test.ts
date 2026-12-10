@@ -5,6 +5,7 @@ import { pathToRegexp } from "next/dist/compiled/path-to-regexp";
 import { NextRequest } from "next/server";
 
 import * as schema from "@/db/schema";
+import { defaultLocale, localePath, locales } from "@/i18n/config";
 import { checkAdmin, checkStaff } from "@/lib/access";
 import { config, proxy } from "@/proxy";
 
@@ -126,26 +127,81 @@ describe("checkAdmin", () => {
   });
 });
 
-describe("proxy", () => {
-  const matchers = config.matcher.map((pattern) => pathToRegexp(pattern));
-  const matches = (path: string) =>
-    matchers.some((regexp) => regexp.test(path));
+const request = (path: string, headers?: Record<string, string>) =>
+  new NextRequest(`http://localhost:3000${path}`, { headers });
+const target = (response: Response) =>
+  response.headers.get("location")?.replace("http://localhost:3000", "");
+const matchers = config.matcher.map((pattern) => pathToRegexp(pattern));
+// Next's own testing helper breaks AsyncLocalStorage for the other test files.
+const matches = (path: string) => matchers.some((regexp) => regexp.test(path));
 
-  test("matcher covers /dashboard and everything below it", () => {
-    expect(matches("/dashboard")).toBe(true);
-    expect(matches("/dashboard/staff")).toBe(true);
-    expect(matches("/dashboard/staff/anything/deeper")).toBe(true);
-    expect(matches("/")).toBe(false);
-    expect(matches("/signin")).toBe(false);
-    expect(matches("/properties")).toBe(false);
+describe("proxy", () => {
+  test("runs on pages, not on the API, Next.js files or public files", () => {
+    for (const url of ["/", "/signin", "/en/dashboard/staff"]) {
+      expect(matches(url)).toBe(true);
+    }
+    for (const url of ["/api/auth/ok", "/_next/static/a.js", "/icon.png"]) {
+      expect(matches(url)).toBe(false);
+    }
+  });
+
+  // One of these two blocks runs, by the number of languages in site.config.ts.
+  describe.skipIf(locales.length === 1)("with two languages", () => {
+    test.each([
+      [{}, localePath(defaultLocale, "/properties?page=2")],
+      [{ "accept-language": "en-GB,es;q=0.5" }, "/en/properties?page=2"],
+      [{ "accept-language": "es;q=0.4,en;q=0.9" }, "/en/properties?page=2"],
+      [{ "accept-language": "es,en;q=0.5" }, "/es/properties?page=2"],
+      [
+        { "accept-language": "fr" },
+        localePath(defaultLocale, "/properties?page=2"),
+      ],
+      [
+        { "accept-language": "es", cookie: "locale=en" },
+        "/en/properties?page=2",
+      ],
+    ])("sends an unprefixed path with %p to %s", (headers, expected) => {
+      expect(target(proxy(request("/properties?page=2", headers)))).toBe(
+        expected,
+      );
+    });
+
+    test("remembers the language of a page load, not of a prefetch", () => {
+      const load = proxy(request("/en", { "sec-fetch-dest": "document" }));
+      expect(load.headers.get("set-cookie")).toContain("locale=en");
+      const prefetch = proxy(request("/en", { "sec-fetch-dest": "empty" }));
+      expect(prefetch.headers.get("set-cookie")).toBeNull();
+    });
+  });
+
+  describe.skipIf(locales.length > 1)("with one language", () => {
+    test("serves an unprefixed path without a redirect or a cookie", () => {
+      const response = proxy(
+        request("/properties?page=2", { "sec-fetch-dest": "document" }),
+      );
+      expect(response.headers.get("x-middleware-rewrite")).toBe(
+        `http://localhost:3000/${defaultLocale}/properties?page=2`,
+      );
+      expect(target(response)).toBeUndefined();
+      expect(response.headers.get("set-cookie")).toBeNull();
+    });
+
+    test("sends a prefixed path to the unprefixed one", () => {
+      // The disabled language too, so that old links keep working.
+      for (const locale of ["es", "en"]) {
+        expect(target(proxy(request(`/${locale}/properties?page=2`)))).toBe(
+          "/properties?page=2",
+        );
+      }
+    });
   });
 
   test("redirects a request with no session cookie", () => {
     const response = proxy(
-      new NextRequest("http://localhost:3000/dashboard/staff"),
+      request(localePath(defaultLocale, "/dashboard/staff")),
     );
     expect(response.status).toBe(307);
-    expect(new URL(response.headers.get("location")!).pathname).toBe("/signin");
+    expect(target(response)).toBe(localePath(defaultLocale, "/signin"));
   });
 
   test("lets a request with a session cookie through, in both cookie spellings", () => {
@@ -154,8 +210,8 @@ describe("proxy", () => {
       "__Secure-better-auth.session_token",
     ]) {
       const response = proxy(
-        new NextRequest("http://localhost:3000/dashboard", {
-          headers: { cookie: `${name}=abc` },
+        request(localePath(defaultLocale, "/dashboard"), {
+          cookie: `${name}=abc`,
         }),
       );
       expect(response.status).toBe(200);
@@ -165,9 +221,7 @@ describe("proxy", () => {
   test("passes a forged cookie, which is why the pages check the session themselves", async () => {
     const forged = "better-auth.session_token=forged";
     const response = proxy(
-      new NextRequest("http://localhost:3000/dashboard", {
-        headers: { cookie: forged },
-      }),
+      request(localePath(defaultLocale, "/dashboard"), { cookie: forged }),
     );
     expect(response.status).toBe(200);
     expect(checkStaff(await sessionFor(forged))).toEqual(refused("/signin"));

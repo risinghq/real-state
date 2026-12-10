@@ -3,9 +3,8 @@ import { join } from "path";
 
 import matter from "gray-matter";
 
+import type { Locale } from "@/i18n/config";
 import type { Blog } from "@/types/blog";
-
-const postsDirectory = join(process.cwd(), "markdown/blogs");
 
 export type Post = {
   slug: string;
@@ -20,16 +19,27 @@ export type Post = {
   tag: string;
 };
 
-export function getPost(slug: string): Post {
-  const realSlug = slug.replace(/\.mdx$/, "");
+const directory = (locale: Locale) =>
+  join(process.cwd(), "markdown/blogs", locale);
+
+export function getPostSlugs(locale: Locale): string[] {
+  return fs
+    .readdirSync(directory(locale))
+    .map((file) => file.replace(/\.mdx$/, ""));
+}
+
+// A slug comes from the URL, so only a listed file is read.
+export function getPost(locale: Locale, slug: string): Post | null {
+  if (!getPostSlugs(locale).includes(slug)) return null;
+
   const source = fs.readFileSync(
-    join(postsDirectory, `${realSlug}.mdx`),
+    join(directory(locale), `${slug}.mdx`),
     "utf8",
   );
   const { data, content } = matter(source);
   const field = (name: string) => String(data[name] ?? "");
   return {
-    slug: realSlug,
+    slug,
     content,
     title: field("title"),
     excerpt: field("excerpt"),
@@ -42,10 +52,10 @@ export function getPost(slug: string): Post {
   };
 }
 
-export function getBlogs(): Blog[] {
-  return fs
-    .readdirSync(postsDirectory)
-    .map(getPost)
+export function getBlogs(locale: Locale): Blog[] {
+  return getPostSlugs(locale)
+    .map((slug) => getPost(locale, slug))
+    .filter((post) => post !== null)
     .toSorted((firstPost, secondPost) =>
       firstPost.date > secondPost.date ? -1 : 1,
     )

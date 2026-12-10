@@ -1,6 +1,7 @@
 import { APIError } from "better-auth";
 
 import type { Auth } from "@/lib/auth";
+import type { ErrorCode } from "@/lib/errors";
 import {
   parseBan,
   parseCreateStaff,
@@ -9,7 +10,7 @@ import {
   parseUserId,
 } from "@/lib/validation";
 
-export type CommandResult = { ok: true } | { ok: false; error: string };
+export type CommandResult = { ok: true } | { ok: false; error: ErrorCode };
 export type Caller = { headers: Headers; userId: string };
 
 async function run(operation: () => Promise<unknown>): Promise<CommandResult> {
@@ -18,10 +19,12 @@ async function run(operation: () => Promise<unknown>): Promise<CommandResult> {
     return { ok: true };
   } catch (error) {
     if (error instanceof APIError) {
-      return { ok: false, error: error.message || "The request was refused." };
+      const taken =
+        error.body?.code === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL";
+      return { ok: false, error: taken ? "emailTaken" : "refused" };
     }
     console.error("Staff command failed", error);
-    return { ok: false, error: "Something went wrong. Try again." };
+    return { ok: false, error: "failed" };
   }
 }
 
@@ -46,7 +49,7 @@ export async function setStaffRole(
   const parsed = parseSetRole(input);
   if (!parsed.ok) return parsed;
   if (parsed.value.userId === caller.userId) {
-    return { ok: false, error: "You cannot change your own role." };
+    return { ok: false, error: "ownRole" };
   }
 
   return run(() =>
@@ -62,7 +65,7 @@ export async function banStaff(
   const parsed = parseBan(input);
   if (!parsed.ok) return parsed;
   if (parsed.value.userId === caller.userId) {
-    return { ok: false, error: "You cannot ban yourself." };
+    return { ok: false, error: "banSelf" };
   }
 
   return run(() =>
@@ -94,10 +97,7 @@ export async function revokeStaffSessions(
   const parsed = parseUserId(input);
   if (!parsed.ok) return parsed;
   if (parsed.value.userId === caller.userId) {
-    return {
-      ok: false,
-      error: "Sign out instead of revoking your own sessions.",
-    };
+    return { ok: false, error: "ownSessions" };
   }
 
   return run(() =>
@@ -116,10 +116,7 @@ export async function resetStaffPassword(
   const parsed = parseResetPassword(input);
   if (!parsed.ok) return parsed;
   if (parsed.value.userId === caller.userId) {
-    return {
-      ok: false,
-      error: "Change your own password from the change password page.",
-    };
+    return { ok: false, error: "ownPassword" };
   }
 
   return run(() =>

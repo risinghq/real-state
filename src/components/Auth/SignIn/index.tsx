@@ -4,12 +4,20 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 
 import Logo from "@/components/Layout/Header/BrandLogo/Logo";
+import { localePath, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
 import { authClient } from "@/lib/auth-client";
 
 const inputClass =
-  "text-dark focus:border-primary dark:border-border_color dark:focus:border-primary w-full rounded-2xl border border-solid border-black/10 bg-transparent px-5 py-3 text-base transition outline-none placeholder:text-gray-400 focus-visible:shadow-none dark:border-white/20 dark:text-white";
+  "text-dark focus:border-primary dark:border-border_color dark:focus:border-primary w-full rounded-2xl border border-solid border-black/10 bg-transparent px-5 py-3 text-base transition-colors outline-none placeholder:text-gray-400 focus-visible:shadow-none dark:border-white/20 dark:text-white";
 
-const Signin = () => {
+export default function Signin({
+  locale,
+  t,
+}: {
+  locale: Locale;
+  t: Dictionary["signIn"];
+}) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -23,20 +31,17 @@ const Signin = () => {
 
     if (error) {
       setPending(false);
-      toast.error(
-        error.status === 429
-          ? "Too many attempts. Wait a moment and try again."
-          : "Invalid email or password.",
-      );
+      toast.error(error.status === 429 ? t.rateLimited : t.invalid);
       return;
     }
 
-    router.push("/dashboard");
+    router.push(localePath(locale, "/dashboard"));
     router.refresh();
   };
 
   return (
     <>
+      <h1 className="sr-only">{t.title}</h1>
       <div className="mb-10 flex justify-center text-center">
         <Logo />
       </div>
@@ -47,8 +52,8 @@ const Signin = () => {
             type="email"
             name="email"
             autoComplete="username"
-            placeholder="Email"
-            aria-label="Email"
+            placeholder={t.email}
+            aria-label={t.email}
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -60,8 +65,8 @@ const Signin = () => {
             type="password"
             name="password"
             autoComplete="current-password"
-            placeholder="Password"
-            aria-label="Password"
+            placeholder={t.password}
+            aria-label={t.password}
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -72,18 +77,16 @@ const Signin = () => {
           <button
             type="submit"
             disabled={pending}
-            className="border-primary bg-primary hover:text-primary flex w-full cursor-pointer items-center justify-center rounded-2xl border px-5 py-3 text-base text-white transition duration-300 ease-in-out hover:bg-transparent disabled:opacity-60"
+            className="border-primary bg-primary hover:text-primary flex w-full cursor-pointer items-center justify-center rounded-2xl border px-5 py-3 text-base text-white transition-colors duration-300 ease-in-out hover:bg-transparent disabled:opacity-60"
           >
-            {pending ? "Signing in…" : "Sign In"}
+            {pending ? t.submitting : t.submit}
           </button>
         </div>
       </form>
 
       <p className="text-body-secondary mb-5 text-center text-base">
-        Staff only. Ask an admin if you need an account.
+        {t.staffOnly}
       </p>
     </>
   );
-};
-
-export default Signin;
+}

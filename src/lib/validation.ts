@@ -1,3 +1,4 @@
+import type { ErrorCode } from "@/lib/errors";
 import {
   isRole,
   MAX_PASSWORD_LENGTH,
@@ -5,9 +6,11 @@ import {
   type Role,
 } from "@/lib/roles";
 
-export type Parsed<T> = { ok: true; value: T } | { ok: false; error: string };
+export type Parsed<T> =
+  | { ok: true; value: T }
+  | { ok: false; error: ErrorCode };
 
-const fail = (error: string): { ok: false; error: string } => ({
+const fail = (error: ErrorCode): { ok: false; error: ErrorCode } => ({
   ok: false,
   error,
 });
@@ -39,8 +42,6 @@ function password(value: unknown): string | null {
     : null;
 }
 
-const PASSWORD_ERROR = `Password must be ${MIN_PASSWORD_LENGTH} to ${MAX_PASSWORD_LENGTH} characters.`;
-
 export function parseCreateStaff(input: unknown): Parsed<{
   name: string;
   email: string;
@@ -48,18 +49,18 @@ export function parseCreateStaff(input: unknown): Parsed<{
   role: Role;
 }> {
   const data = record(input);
-  if (!data) return fail("Invalid input.");
+  if (!data) return fail("invalidInput");
 
   const name = text(data.name, 100);
-  if (!name) return fail("Enter a name of up to 100 characters.");
+  if (!name) return fail("invalidName");
 
   const email = text(data.email, 254)?.toLowerCase();
-  if (!email || !isValidEmail(email)) return fail("Enter a valid email.");
+  if (!email || !isValidEmail(email)) return fail("invalidEmail");
 
   const pass = password(data.password);
-  if (!pass) return fail(PASSWORD_ERROR);
+  if (!pass) return fail("password");
 
-  if (!isRole(data.role)) return fail("Choose a role.");
+  if (!isRole(data.role)) return fail("chooseRole");
 
   return { ok: true, value: { name, email, password: pass, role: data.role } };
 }
@@ -67,7 +68,7 @@ export function parseCreateStaff(input: unknown): Parsed<{
 export function parseUserId(input: unknown): Parsed<{ userId: string }> {
   const data = record(input);
   const userId = data ? text(data.userId, 64) : null;
-  return userId ? { ok: true, value: { userId } } : fail("Invalid user.");
+  return userId ? { ok: true, value: { userId } } : fail("invalidUser");
 }
 
 export function parseSetRole(
@@ -76,7 +77,7 @@ export function parseSetRole(
   const id = parseUserId(input);
   if (!id.ok) return id;
   const role = record(input)?.role;
-  if (!isRole(role)) return fail("Choose a role.");
+  if (!isRole(role)) return fail("chooseRole");
   return { ok: true, value: { userId: id.value.userId, role } };
 }
 
@@ -89,7 +90,7 @@ export function parseBan(
   if (raw === undefined || raw === "")
     return { ok: true, value: { userId: id.value.userId } };
   const reason = text(raw, 200);
-  if (!reason) return fail("The reason must be up to 200 characters.");
+  if (!reason) return fail("reasonTooLong");
   return { ok: true, value: { userId: id.value.userId, reason } };
 }
 
@@ -99,6 +100,6 @@ export function parseResetPassword(
   const id = parseUserId(input);
   if (!id.ok) return id;
   const pass = password(record(input)?.password);
-  if (!pass) return fail(PASSWORD_ERROR);
+  if (!pass) return fail("password");
   return { ok: true, value: { userId: id.value.userId, password: pass } };
 }

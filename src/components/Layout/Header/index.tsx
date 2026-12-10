@@ -1,261 +1,188 @@
 "use client";
-import { Icon } from "@iconify/react";
+import { Menu, Moon, Phone, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-import { navLinks } from "@/app/api/navlink";
-import { authClient } from "@/lib/auth-client";
-import { isRole } from "@/lib/roles";
+import { locales, localePath, stripLocale, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { site } from "@/site.config";
 
 import NavLink from "./Navigation/NavLink";
 
-const Header: React.FC = () => {
+type Props = {
+  locale: Locale;
+  languageNames: Record<Locale, string>;
+  nav: Dictionary["nav"];
+  t: Dictionary["header"];
+};
+
+export default function Header({ locale, languageNames, nav, t }: Props) {
   const [sticky, setSticky] = useState(false);
-  const [navbarOpen, setNavbarOpen] = useState(false);
-  const { theme, setTheme } = useTheme();
-  const pathname = usePathname();
-  const router = useRouter();
-  // Only decides which links to show. Access is enforced on the server.
-  const { data: session } = authClient.useSession();
-  const isStaff = isRole(session?.user.role);
-
-  const handleSignOut = async () => {
-    await authClient.signOut();
-    setNavbarOpen(false);
-    router.push("/");
-    router.refresh();
-  };
-
-  const sideMenuRef = useRef<HTMLDivElement>(null);
+  const { resolvedTheme, setTheme } = useTheme();
+  const path = stripLocale(usePathname());
+  const pathname = localePath(locale, path);
+  const menu = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setSticky(window.scrollY >= 50);
-    };
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        event.target instanceof Node &&
-        sideMenuRef.current &&
-        !sideMenuRef.current.contains(event.target)
-      ) {
-        setNavbarOpen(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    document.addEventListener("mousedown", handleClickOutside);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
+    const handleScroll = () => setSticky(window.scrollY >= 50);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isHomepage = pathname === "/";
+  const home = localePath(locale, "/");
+  // The home page hero is dark, so the unstuck header is white there.
+  const onHero = pathname === home && !sticky;
+  const closeMenu = () => menu.current?.close();
+
+  const items = [
+    { href: home, label: nav.home },
+    { href: localePath(locale, "/properties"), label: nav.properties },
+    { href: localePath(locale, "/blogs"), label: nav.blog },
+    { href: localePath(locale, "/contactus"), label: nav.contact },
+  ];
 
   return (
     <header
-      className={`fixed z-50 h-24 w-full bg-transparent px-4 py-1 transition-all duration-300 lg:px-0 ${sticky ? "top-3" : "top-0"}`}
+      className={`fixed z-50 h-24 w-full px-4 py-1 transition-[top] duration-300 lg:px-0 ${sticky ? "top-3" : "top-0"}`}
     >
       <nav
-        className={`max-w-8xl container mx-auto flex items-center justify-between py-4 duration-300 ${sticky ? "dark:bg-dark top-5 rounded-full bg-white px-4 shadow-lg " : "top-0 shadow-none"}`}
+        className={`max-w-8xl container mx-auto flex items-center justify-between gap-2 py-4 transition-[background-color,box-shadow] duration-300 ${sticky ? "dark:bg-dark rounded-full bg-white px-4 shadow-lg" : ""}`}
       >
-        <div className="flex w-full items-center justify-between gap-2">
-          <div>
-            <Link href="/">
-              <Image
-                src={"/images/header/dark-logo.svg"}
-                alt="logo"
-                width={140}
-                height={40}
-                unoptimized={true}
-                className={
-                  isHomepage
-                    ? sticky
-                      ? "block dark:hidden"
-                      : "hidden"
-                    : sticky
-                      ? "block dark:hidden"
-                      : "block dark:hidden"
-                }
-              />
-              <Image
-                src={"/images/header/logo.svg"}
-                alt="logo"
-                width={140}
-                height={40}
-                unoptimized={true}
-                className={
-                  isHomepage
-                    ? sticky
-                      ? "hidden dark:block"
-                      : "block"
-                    : sticky
-                      ? "hidden dark:block"
-                      : "hidden dark:block"
-                }
-              />
-            </Link>
-          </div>
-          <div className="flex items-center gap-2 sm:gap-6">
-            <button
-              className="hover:cursor-pointer"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            >
-              <Icon
-                icon={"solar:sun-bold"}
-                width={32}
-                height={32}
-                className={`block dark:hidden ${
-                  isHomepage
-                    ? sticky
-                      ? "text-dark"
-                      : "text-white"
-                    : "text-dark"
-                }`}
-              />
-              <Icon
-                icon={"solar:moon-bold"}
-                width={32}
-                height={32}
-                className="hidden text-white dark:block"
-              />
-            </button>
-            <div className="not-md:hidden">
-              <Link
-                href="#"
-                className={`flex items-center gap-2 border-r pr-6 text-base text-inherit ${
-                  isHomepage
-                    ? sticky
-                      ? "text-dark hover:text-primary border-dark dark:border-white dark:text-white"
-                      : "hover:text-primary text-white"
-                    : "text-dark hover:text-primary"
-                }`}
+        <Link href={home}>
+          <Image
+            src="/images/header/dark-logo.svg"
+            alt={site.name}
+            width={140}
+            height={40}
+            className={onHero ? "hidden" : "dark:hidden"}
+          />
+          <Image
+            src="/images/header/logo.svg"
+            alt={site.name}
+            width={140}
+            height={40}
+            className={onHero ? "block" : "hidden dark:block"}
+          />
+        </Link>
+        <div
+          className={`flex items-center gap-1 sm:gap-4 ${onHero ? "text-white" : "text-dark dark:text-white"}`}
+        >
+          {locales
+            .filter((other) => other !== locale)
+            .map((other) => (
+              // A full load, because the root layout sets the page language.
+              <a
+                key={other}
+                href={localePath(other, path)}
+                hrefLang={other}
+                lang={other}
+                aria-label={languageNames[other]}
+                className="hover:text-primary flex size-11 items-center justify-center font-semibold uppercase"
               >
-                <Icon icon={"ph:phone-bold"} width={24} height={24} />
-                +1-212-456-789
-              </Link>
-            </div>
-            <div>
-              <button
-                onClick={() => setNavbarOpen(!navbarOpen)}
-                className={`flex items-center gap-3 rounded-full border p-2 font-semibold hover:cursor-pointer sm:px-5 sm:py-3 ${
-                  isHomepage
-                    ? sticky
-                      ? "bg-dark dark:text-dark dark:hover:bg-dark hover:text-dark border-dark text-white hover:bg-white dark:border-white dark:bg-white dark:hover:text-white"
-                      : "text-dark dark:text-dark border-white bg-white hover:bg-transparent hover:text-white"
-                    : "bg-dark hover:text-dark dark:text-dark text-white duration-300 hover:bg-transparent dark:bg-white dark:hover:bg-transparent dark:hover:text-white"
-                }`}
-                aria-label="Toggle mobile menu"
-              >
-                <span>
-                  <Icon icon={"ph:list"} width={24} height={24} />
-                </span>
-                <span className="not-sm:hidden">Menu</span>
-              </button>
-            </div>
-          </div>
+                {other}
+              </a>
+            ))}
+          <button
+            type="button"
+            aria-label={t.toggleTheme}
+            className="hover:text-primary flex size-11 cursor-pointer items-center justify-center"
+            onClick={() =>
+              setTheme(resolvedTheme === "dark" ? "light" : "dark")
+            }
+          >
+            <Sun aria-hidden className="size-7 dark:hidden" />
+            <Moon aria-hidden className="hidden size-7 dark:block" />
+          </button>
+          <a
+            href={`tel:${site.phone}`}
+            className="hover:text-primary flex min-h-11 items-center gap-2 border-r border-current pr-4 not-lg:hidden"
+          >
+            <Phone aria-hidden className="size-5" />
+            {site.phone}
+          </a>
+          <button
+            type="button"
+            aria-label={t.openMenu}
+            aria-haspopup="dialog"
+            onClick={() => menu.current?.showModal()}
+            className={`flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-3 rounded-full border font-semibold transition-colors sm:px-5 sm:py-3 ${
+              onHero
+                ? "text-dark border-white bg-white hover:bg-transparent hover:text-white"
+                : "bg-dark border-dark hover:text-dark dark:text-dark text-white hover:bg-transparent dark:border-white dark:bg-white dark:hover:bg-transparent dark:hover:text-white"
+            }`}
+          >
+            <Menu aria-hidden className="size-5" />
+            <span className="not-sm:hidden">{t.menu}</span>
+          </button>
         </div>
       </nav>
 
-      {navbarOpen && (
-        <div className="fixed top-0 left-0 z-40 h-full w-full bg-black/50 transition-opacity duration-300 starting:opacity-0" />
-      )}
-
-      <div
-        ref={sideMenuRef}
-        className={`bg-dark fixed top-0 right-0 h-full w-full max-w-2xl shadow-lg transition-transform duration-300 ${navbarOpen ? "translate-x-0" : "translate-x-full"} no-scrollbar z-50 overflow-auto px-20`}
+      <dialog
+        ref={menu}
+        aria-label={t.menu}
+        // A click on the backdrop or Escape closes it.
+        closedby="any"
+        className="bg-dark no-scrollbar fixed top-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-2xl translate-x-full overflow-auto shadow-lg transition-[translate,overlay,display] transition-discrete duration-300 ease-out backdrop:bg-black/50 open:translate-x-0 motion-reduce:transition-none starting:open:translate-x-full"
       >
-        <div className="flex h-full flex-col justify-between">
-          <div className="">
-            <div className="flex items-center justify-start py-10">
+        <div className="flex min-h-full flex-col justify-between px-8 sm:px-20">
+          <div>
+            <div className="py-10">
               <button
-                onClick={() => setNavbarOpen(false)}
-                aria-label="Close mobile menu"
-                className="rounded-full bg-white p-3 hover:cursor-pointer"
+                type="button"
+                onClick={closeMenu}
+                aria-label={t.closeMenu}
+                className="text-dark cursor-pointer rounded-full bg-white p-3"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    fill="none"
-                    stroke="black"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
+                <X aria-hidden className="size-6" />
               </button>
             </div>
             <nav className="flex flex-col items-start gap-4">
               <ul className="w-full">
-                {navLinks.map((item) => (
+                {items.map((item) => (
                   <NavLink
                     key={item.href}
-                    item={item}
-                    onClick={() => setNavbarOpen(false)}
+                    {...item}
+                    active={
+                      item.href === home
+                        ? pathname === home
+                        : pathname.startsWith(item.href)
+                    }
+                    onClick={closeMenu}
                   />
                 ))}
-                <li className="flex items-center gap-4">
-                  {isStaff ? (
-                    <>
-                      <Link
-                        href="/dashboard"
-                        onClick={() => setNavbarOpen(false)}
-                        className="bg-primary border-primary hover:text-primary mt-3 block w-fit rounded-full border px-8 py-4 text-base leading-4 font-semibold text-white duration-300 hover:bg-transparent"
-                      >
-                        Dashboard
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={handleSignOut}
-                        className="border-primary text-primary hover:bg-primary mt-3 block w-fit cursor-pointer rounded-full border bg-transparent px-8 py-4 text-base leading-4 font-semibold duration-300 hover:text-white"
-                      >
-                        Sign out
-                      </button>
-                    </>
-                  ) : (
-                    <Link
-                      href="/signin"
-                      onClick={() => setNavbarOpen(false)}
-                      className="bg-primary border-primary hover:text-primary mt-3 block w-fit rounded-full border px-8 py-4 text-base leading-4 font-semibold text-white duration-300 hover:bg-transparent"
-                    >
-                      Sign In
-                    </Link>
-                  )}
-                </li>
               </ul>
+              <Link
+                href={localePath(locale, "/dashboard")}
+                prefetch={false}
+                onClick={closeMenu}
+                className="bg-primary border-primary hover:text-primary mt-3 rounded-full border px-8 py-4 font-semibold text-white transition-colors hover:bg-transparent"
+              >
+                {nav.staffArea}
+              </Link>
             </nav>
           </div>
 
-          <div className="my-16 flex flex-col gap-1 text-white">
-            <p className="sm:text-xm text-base font-normal text-white/40">
-              Contact
-            </p>
-            <Link
-              href="#"
-              className="sm:text-xm hover:text-primary text-base font-medium text-inherit"
+          <div className="my-16 flex flex-col items-start gap-1 text-white">
+            <p className="sm:text-xm text-white/40">{t.contact}</p>
+            <a
+              href={`mailto:${site.email}`}
+              className="sm:text-xm hover:text-primary font-medium"
             >
-              hello@homely.com
-            </Link>
-            <Link
-              href="#"
-              className="sm:text-xm hover:text-primary text-base font-medium text-inherit"
+              {site.email}
+            </a>
+            <a
+              href={`tel:${site.phone}`}
+              className="sm:text-xm hover:text-primary font-medium"
             >
-              +1-212-456-7890{" "}
-            </Link>
+              {site.phone}
+            </a>
           </div>
         </div>
-      </div>
+      </dialog>
     </header>
   );
-};
-
-export default Header;
+}

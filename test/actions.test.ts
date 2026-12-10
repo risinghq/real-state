@@ -39,16 +39,20 @@ await mock.module("next/navigation", () => ({
   redirect: (target: string) => {
     throw new Redirect(target);
   },
+  notFound: () => {
+    throw new Error("NEXT_NOT_FOUND");
+  },
 }));
 await mock.module("next/cache", () => ({
   revalidatePath: (path: string) => void revalidated.push(path),
 }));
 
 // Imported after the stubs, so the actions see them.
-const actions = (await import("@/app/dashboard/staff/actions")) as Record<
-  string,
-  (input: unknown) => Promise<unknown>
->;
+const actions =
+  (await import("@/app/[lang]/dashboard/staff/actions")) as Record<
+    string,
+    (input: unknown) => Promise<unknown>
+  >;
 const route = (await import("@/app/api/auth/[...all]/route")) as Record<
   string,
   (request: Request) => Promise<Response>
@@ -260,7 +264,7 @@ describe("server actions, called for real", () => {
 
         expect(await snapshot()).not.toBe(before);
         await cases[name].done(target);
-        expect(revalidated.slice(calls)).toEqual(["/dashboard/staff"]);
+        expect(revalidated.slice(calls)).toEqual(["/[lang]/dashboard/staff"]);
       });
     });
   }
