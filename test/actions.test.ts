@@ -39,6 +39,9 @@ await mock.module("next/navigation", () => ({
   redirect: (target: string) => {
     throw new Redirect(target);
   },
+  notFound: () => {
+    throw new Error("NEXT_NOT_FOUND");
+  },
 }));
 await mock.module("next/cache", () => ({
   revalidatePath: (path: string) => void revalidated.push(path),
