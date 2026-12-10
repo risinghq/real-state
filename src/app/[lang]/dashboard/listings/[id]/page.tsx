@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import { getI18n } from "@/i18n/server";
+import { requireStaff } from "@/lib/dal";
+import { getListings } from "@/lib/listings";
+
+import ListingForm from "../ListingForm";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t.editor.edit };
+}
+
+export default async function EditListingPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const session = await requireStaff();
+  const { locale, t } = await getI18n();
+  const { id } = await params;
+  const listing = (await getListings()).find((item) => item.id === id);
+  if (!listing) notFound();
+
+  return (
+    <div>
+      <h1 className="text-dark mb-8 text-4xl font-semibold dark:text-white">
+        {listing.name}
+      </h1>
+      <ListingForm
+        key={listing.id}
+        listing={listing}
+        locale={locale}
+        canDelete={session.user.role === "admin"}
+        t={t.editor}
+        property={t.property}
+        errors={t.errors}
+      />
+    </div>
+  );
+}

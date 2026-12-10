@@ -46,6 +46,7 @@ await mock.module("next/cache", () => ({
 }));
 
 // Imported after the stubs, so the actions see them.
+const listingActions = await import("@/app/[lang]/dashboard/listings/actions");
 const actions =
   (await import("@/app/[lang]/dashboard/staff/actions")) as Record<
     string,
@@ -308,6 +309,37 @@ describe("server actions, called for real", () => {
       ).toBe("/signin");
     }
     expect(await snapshot()).toBe(before);
+  });
+});
+
+const SAMPLE = "sample-hm-001";
+const sample = () =>
+  database.select().from(schema.listing).where(eq(schema.listing.id, SAMPLE));
+
+describe("listing actions, called for real", () => {
+  test("with no session none of them changes a listing", async () => {
+    const before = await sample();
+    const calls = revalidated.length;
+    const input = { ...before[0], name: "Taken over" };
+    expect(before).toHaveLength(1);
+
+    as(null);
+    for (const action of Object.values(listingActions)) {
+      expect(await refusal(() => action(input))).toBe("/signin");
+    }
+
+    expect(await sample()).toEqual(before);
+    expect(revalidated.length).toBe(calls);
+  });
+
+  test("an agent cannot delete a listing", async () => {
+    const agent = await signedInAs("agent");
+
+    as(agent.cookie);
+    expect(
+      await refusal(() => listingActions.deleteListingAction({ id: SAMPLE })),
+    ).toBe("/dashboard");
+    expect(await sample()).toHaveLength(1);
   });
 });
 

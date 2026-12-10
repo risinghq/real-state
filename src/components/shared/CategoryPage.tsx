@@ -1,5 +1,5 @@
-import type { Category } from "@/db/schema";
 import { getI18n } from "@/i18n/server";
+import type { Category } from "@/lib/listing";
 import { getListings } from "@/lib/listings";
 
 import HeroSub from "./HeroSub";

@@ -1,4 +1,14 @@
+import type { ListingInput } from "@/db/schema";
+import { isTranslated } from "@/i18n/config";
 import type { ErrorCode } from "@/lib/errors";
+import {
+  CATEGORIES,
+  FEATURES,
+  MAX_DESCRIPTION_LENGTH,
+  MAX_IMAGES,
+  OPERATIONS,
+  STATUSES,
+} from "@/lib/listing";
 import {
   isRole,
   MAX_PASSWORD_LENGTH,
@@ -40,6 +50,132 @@ function password(value: unknown): string | null {
     value.length <= MAX_PASSWORD_LENGTH
     ? value
     : null;
+}
+
+// Postgres integer.
+const MAX_INTEGER = 2_147_483_647;
+const MAX_ROOMS = 100;
+// A file under public/. "//host/x" would load another site's image.
+const LOCAL_PATH = /^\/(?!\/)\S+$/;
+const isLocalPath = (path: string | null): path is string =>
+  path !== null && LOCAL_PATH.test(path);
+
+function integer(value: unknown, min: number, max: number): number | null {
+  return typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= min &&
+    value <= max
+    ? value
+    : null;
+}
+
+function oneOf<T extends string>(
+  allowed: readonly T[],
+  value: unknown,
+): value is T {
+  return allowed.some((item) => item === value);
+}
+
+function subset<T extends string>(
+  allowed: readonly T[],
+  value: unknown,
+): T[] | null {
+  if (!Array.isArray(value)) return null;
+  if (!value.every((item) => oneOf(allowed, item))) return null;
+  return allowed.filter((item) => value.includes(item));
+}
+
+function images(value: unknown): ListingInput["images"] | null {
+  if (!Array.isArray(value) || value.length > MAX_IMAGES) return null;
+  const paths = value.map((item) => text(item, 2048));
+  if (!paths.every(isLocalPath)) return null;
+  const [cover, ...rest] = paths;
+  return cover === undefined ? null : [cover, ...rest];
+}
+
+// One text per translated language; blank ones are left out.
+function descriptions(value: unknown): ListingInput["description"] | null {
+  const data = record(value);
+  if (!data) return null;
+  const result: ListingInput["description"] = {};
+  for (const [locale, raw] of Object.entries(data)) {
+    if (!isTranslated(locale) || typeof raw !== "string") return null;
+    const trimmed = raw.trim();
+    if (trimmed.length > MAX_DESCRIPTION_LENGTH) return null;
+    if (trimmed) result[locale] = trimmed;
+  }
+  return result;
+}
+
+export function parseListing(input: unknown): Parsed<ListingInput> {
+  const data = record(input);
+  if (!data) return fail("invalidInput");
+
+  const name = text(data.name, 100);
+  if (!name) return fail("invalidName");
+  const reference = text(data.reference, 40);
+  if (!reference) return fail("invalidReference");
+
+  const { operation, status, featured } = data;
+  if (!oneOf(OPERATIONS, operation) || !oneOf(STATUSES, status)) {
+    return fail("invalidInput");
+  }
+  if (typeof featured !== "boolean") return fail("invalidInput");
+
+  const address = text(data.address, 200);
+  const district = text(data.district, 100);
+  const city = text(data.city, 100);
+  if (!address || !district || !city) return fail("invalidAddress");
+
+  const price = integer(data.price, 1, MAX_INTEGER);
+  const beds = integer(data.beds, 0, MAX_ROOMS);
+  const baths = integer(data.baths, 0, MAX_ROOMS);
+  const area = integer(data.area, 1, MAX_INTEGER);
+  if (price === null || beds === null || baths === null || area === null) {
+    return fail("invalidNumber");
+  }
+
+  if (typeof data.currency !== "string") return fail("invalidCurrency");
+  const currency = data.currency.trim().toUpperCase() || null;
+  if (currency && !/^[A-Z]{3}$/.test(currency)) return fail("invalidCurrency");
+
+  const categories = subset(CATEGORIES, data.categories);
+  const features = subset(FEATURES, data.features);
+  if (!categories || !features) return fail("invalidInput");
+
+  const paths = images(data.images);
+  if (!paths) return fail("invalidImages");
+  const description = descriptions(data.description);
+  if (!description) return fail("invalidDescription");
+
+  return {
+    ok: true,
+    value: {
+      name,
+      reference,
+      operation,
+      status,
+      featured,
+      address,
+      district,
+      city,
+      price,
+      currency,
+      beds,
+      baths,
+      area,
+      categories,
+      features,
+      images: paths,
+      description,
+    },
+  };
+}
+
+export function parseListingId(input: unknown): Parsed<{ id: string }> {
+  const data = record(input);
+  const id = data ? text(data.id, 64) : null;
+  return id ? { ok: true, value: { id } } : fail("listingGone");
 }
 
 export function parseCreateStaff(input: unknown): Parsed<{

@@ -33,17 +33,8 @@ export const site = {
 | Logo         | `public/images/header/logo.svg` and `dark-logo.svg`                 |
 | Brand colour | `--color-primary` in [`globals.css`](../src/app/globals.css)        |
 
-The sample listings, testimonials, and posts are placeholders. A listing page
-shows only the `features` its listing names.
-
-Each listing has a unique `reference`, a `district`, an `operation` (`sale` or
-`rent`) and a `status` (`available`, `reserved` or `closed`, shown as sold or
-rented). A rent's `price` is per month. Set `currency` on a listing priced in
-another currency than the site's, such as `"PEN"`.
-
-The home page highlights listings marked `featured`, in list order, and falls
-back to the first listings. The list is ordered newest first, then by
-`reference`.
+The sample listings, testimonials, and posts are placeholders. Staff add and
+edit [listings](listings.md) in the dashboard.
 
 `en.ts` defines the shape of a dictionary. `bun run typecheck` fails when
 `es.ts` lacks one of its keys.

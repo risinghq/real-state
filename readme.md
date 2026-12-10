@@ -31,7 +31,8 @@ in the [configuration guide](docs/configuration.md), then follow the
 - Spanish and English, each with its own URLs.
 - One [configuration file](docs/customization.md) for the company's details.
 - Light and dark themes.
-- A staff dashboard where an admin creates, bans, and resets staff accounts.
+- A staff dashboard to add and edit [listings](docs/listings.md).
+- Staff accounts that an admin creates, bans, and resets.
 
 ## Documentation
 

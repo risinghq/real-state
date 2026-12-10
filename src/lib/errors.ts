@@ -12,5 +12,13 @@ export type ErrorCode =
   | "ownSessions"
   | "ownPassword"
   | "emailTaken"
+  | "invalidReference"
+  | "invalidAddress"
+  | "invalidNumber"
+  | "invalidCurrency"
+  | "invalidDescription"
+  | "invalidImages"
+  | "referenceTaken"
+  | "listingGone"
   | "refused"
   | "failed";

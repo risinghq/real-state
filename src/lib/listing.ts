@@ -4,6 +4,33 @@ import { fill, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formatPrice } from "@/i18n/format";
 
+export const OPERATIONS = ["sale", "rent"] as const;
+// "closed" means sold or rented, according to the operation.
+export const STATUSES = ["available", "reserved", "closed"] as const;
+export const CATEGORIES = [
+  "residential",
+  "luxury",
+  "apartment",
+  "office",
+] as const;
+export const FEATURES = [
+  "pool",
+  "parking",
+  "garden",
+  "terrace",
+  "security",
+  "elevator",
+  "furnished",
+  "airConditioning",
+] as const;
+export type Operation = (typeof OPERATIONS)[number];
+export type ListingStatus = (typeof STATUSES)[number];
+export type Category = (typeof CATEGORIES)[number];
+export type Feature = (typeof FEATURES)[number];
+
+export const MAX_IMAGES = 20;
+export const MAX_DESCRIPTION_LENGTH = 5000;
+
 // The two listings the home page highlights: featured ones first, else the
 // first in the list. One listing fills both places.
 export function homeListings(listings: Listing[]): {

@@ -1,4 +1,6 @@
+import type { Locale } from "@/i18n/config";
 import type { ErrorCode } from "@/lib/errors";
+import type { Category } from "@/lib/listing";
 import type { Role } from "@/lib/roles";
 
 const en = {
@@ -175,6 +177,7 @@ const en = {
     title: "Dashboard",
     overview: "Overview",
     staff: "Staff",
+    listings: "Listings",
     signOut: "Sign out",
     loading: "Loading…",
     hello: "Hello, {name}",
@@ -219,6 +222,48 @@ const en = {
     next: "Next",
     summary: "Page {page} of {pageCount} · {total} staff",
   },
+  editor: {
+    add: "New listing",
+    edit: "Edit",
+    actions: "Actions",
+    name: "Name",
+    reference: "Reference",
+    operation: "Operation",
+    status: "Status",
+    statuses: {
+      available: "Available",
+      reserved: "Reserved",
+      closed: "Sold or rented",
+    },
+    address: "Address",
+    district: "District",
+    city: "City",
+    price: "Price (per month for a rent)",
+    currency: "Currency code (blank for the site's)",
+    area: "Area (m²)",
+    beds: "Bedrooms",
+    baths: "Bathrooms",
+    categories: "Categories",
+    categoryNames: {
+      residential: "Residential",
+      luxury: "Luxury",
+      apartment: "Apartment",
+      office: "Office",
+    } satisfies Record<Category, string>,
+    features: "Features",
+    images: "Photos: one path per line, the cover first (up to {max})",
+    description: "Description ({language})",
+    languages: { es: "Spanish", en: "English" } satisfies Record<
+      Locale,
+      string
+    >,
+    featured: "Highlight on the home page",
+    save: "Save",
+    saved: "Listing saved.",
+    delete: "Delete",
+    deletePrompt: "Delete {name}? This cannot be undone.",
+    deleted: "Listing deleted.",
+  },
   errors: {
     invalidInput: "Invalid input.",
     invalidName: "Enter a name of up to 100 characters.",
@@ -234,6 +279,15 @@ const en = {
     emailTaken: "That email already has an account.",
     refused: "The request was refused.",
     failed: "Something went wrong. Try again.",
+    invalidReference: "Enter a reference of up to 40 characters.",
+    invalidAddress: "Enter the address, district and city.",
+    invalidNumber:
+      "Price and area must be whole numbers above zero; rooms, 0 to 100.",
+    invalidCurrency: "Use a three-letter currency code, such as USD.",
+    invalidDescription: "Each description can have up to 5000 characters.",
+    invalidImages: "Add 1 to 20 photo paths, each starting with /.",
+    referenceTaken: "Another listing has that reference.",
+    listingGone: "That listing no longer exists.",
   } satisfies Record<ErrorCode, string>,
 };
 

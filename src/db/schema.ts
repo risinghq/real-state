@@ -11,20 +11,12 @@ import {
 } from "drizzle-orm/pg-core";
 
 import type { Locale } from "@/i18n/config";
-
-export type Operation = "sale" | "rent";
-// "closed" means sold or rented, according to the operation.
-export type ListingStatus = "available" | "reserved" | "closed";
-export type Category = "residential" | "luxury" | "apartment" | "office";
-export type Feature =
-  | "pool"
-  | "parking"
-  | "garden"
-  | "terrace"
-  | "security"
-  | "elevator"
-  | "furnished"
-  | "airConditioning";
+import type {
+  Category,
+  Feature,
+  ListingStatus,
+  Operation,
+} from "@/lib/listing";
 
 export const listing = pgTable("listing", {
   id: text("id")
@@ -67,6 +59,12 @@ export const listing = pgTable("listing", {
 });
 
 export type Listing = typeof listing.$inferSelect;
+
+// What staff edit. The database owns the rest.
+export type ListingInput = Omit<
+  Listing,
+  "id" | "slug" | "createdAt" | "updatedAt"
+>;
 
 export const user = pgTable("user", {
   id: text("id").primaryKey(),
