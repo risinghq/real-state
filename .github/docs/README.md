@@ -9,5 +9,5 @@ Use the manual in this order.
 3. [Authentication](auth.md) explains sign-in, staff access, and the first
    admin.
 
-The [architecture page](../architecture.md) owns the route, module, and data
-map. [Contributing](../CONTRIBUTING.md) owns the checks for changes.
+The [architecture page](architecture.md) owns the route, module, and data map.
+[Contributing](../CONTRIBUTING.md) owns the checks for changes.
