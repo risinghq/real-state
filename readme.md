@@ -32,6 +32,8 @@ in the [configuration guide](docs/configuration.md), then follow the
 - Spanish and English, each with its own URLs.
 - One [configuration file](docs/customization.md) for the company's details.
 - Light and dark themes.
+- Privacy and cookie pages, and
+  [legal details](docs/customization.md#legal-pages) for the footer.
 - A staff dashboard to add and edit [listings](docs/listings.md).
 - [Enquiries](docs/enquiries.md) saved to the dashboard, and a WhatsApp button
   on each listing.

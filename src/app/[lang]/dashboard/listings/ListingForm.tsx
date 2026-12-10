@@ -8,6 +8,7 @@ import { fill, localePath, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import {
   CATEGORIES,
+  ENERGY_RATINGS,
   FEATURES,
   MAX_DESCRIPTION_LENGTH,
   MAX_IMAGES,
@@ -52,6 +53,8 @@ function listingFields(form: FormData, listing?: Listing) {
     area: number("area"),
     categories: form.getAll("categories"),
     features: form.getAll("features"),
+    energyConsumption: text("energyConsumption"),
+    energyEmissions: text("energyEmissions"),
     images: text("images")
       .split("\n")
       .map((line) => line.trim())
@@ -232,6 +235,23 @@ export default function ListingForm({
         {field("area", "number")}
         {field("beds", "number")}
         {field("baths", "number")}
+        {(["energyConsumption", "energyEmissions"] as const).map((name) => (
+          <label key={name} className={labelClass}>
+            {t[name]}
+            <select
+              className={inputClass}
+              name={name}
+              defaultValue={listing?.[name] ?? ""}
+            >
+              <option value="">{t.noRating}</option>
+              {ENERGY_RATINGS.map((value) => (
+                <option key={value} value={value}>
+                  {value}
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
       </div>
       {checkboxes(
         "categories",

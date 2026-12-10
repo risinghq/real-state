@@ -2,6 +2,7 @@ import { ArrowRight, Bath, BedDouble, Maximize } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import EnergyRating from "@/components/shared/EnergyRating";
 import type { Listing } from "@/db/schema";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -57,6 +58,11 @@ export default function PropertyCard({
             <p className="text-base font-normal text-black/50 dark:text-white/50">
               {listingLocation(property)}
             </p>
+            <EnergyRating
+              listing={property}
+              t={t.property}
+              className="text-sm text-black/50 dark:text-white/50"
+            />
           </div>
           <div>
             <span className="text-primary bg-primary/10 inline-block rounded-full px-5 py-2 text-base font-normal tabular-nums">

@@ -4,6 +4,7 @@ import Image from "next/image";
 
 import ContactForm from "@/components/Contact/ContactForm";
 import HeroSub from "@/components/shared/HeroSub";
+import { localePath } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { site } from "@/site.config";
 
@@ -13,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage() {
-  const { t } = await getI18n();
+  const { locale, t } = await getI18n();
 
   return (
     <>
@@ -67,7 +68,11 @@ export default async function ContactPage() {
               </div>
             </div>
             <div className="flex-1">
-              <ContactForm t={t.contact} errors={t.errors} />
+              <ContactForm
+                t={t.contact}
+                errors={t.errors}
+                privacyHref={localePath(locale, "/privacy")}
+              />
             </div>
           </div>
         </div>

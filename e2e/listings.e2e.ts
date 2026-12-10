@@ -38,6 +38,9 @@ test.describe("signed in as an admin", () => {
     await field(t.editor.beds).fill("3");
     await field(t.editor.baths).fill("2");
     await page
+      .getByRole("combobox", { name: t.editor.energyConsumption })
+      .selectOption("C");
+    await page
       .getByLabel(fill(t.editor.images, { max: 20 }))
       .fill("/images/properties/property1/property1.jpg");
     await save.click();
@@ -48,6 +51,9 @@ test.describe("signed in as an admin", () => {
     await page.goto(path("/properties"));
     await card.click();
     await expect(price(100_000)).toBeVisible();
+    await expect(
+      page.getByText(fill(t.property.energyConsumption, { rating: "C" })),
+    ).toBeVisible();
 
     await page.goto(path("/dashboard/listings"));
     await page.getByRole("link", { name: `${t.editor.edit} E2E-001` }).click();
@@ -138,6 +144,25 @@ test("a visitor's filters narrow the list and stay in the address", async ({
   await expect(
     cards.filter({ hasText: t.property.operation.sale }),
   ).toHaveCount(0);
+});
+
+test("Google Maps loads only when the visitor asks for it", async ({
+  page,
+}) => {
+  await page.goto(path("/properties/elite-crest-villas"));
+  const map = page.locator('iframe[src*="google.com/maps"]');
+  await expect(
+    page.getByRole("button", { name: t.property.showMap }),
+  ).toBeVisible();
+  await expect(map).toHaveCount(0);
+
+  await page.getByRole("button", { name: t.property.showMap }).click();
+  await expect(map).toHaveCount(1);
+
+  await page.getByRole("link", { name: t.contact.privacyLink }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: t.privacy.title }),
+  ).toBeVisible();
 });
 
 test("an unknown listing is a 404", async ({ page }) => {

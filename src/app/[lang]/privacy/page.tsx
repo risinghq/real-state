@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+
+import TextPage from "@/components/shared/TextPage";
+import { fill } from "@/i18n/config";
+import { getI18n } from "@/i18n/server";
+import { site } from "@/site.config";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t.privacy.title };
+}
+
+export default async function PrivacyPage() {
+  const { t } = await getI18n();
+  const { intro, sections, title } = t.privacy;
+  const values = {
+    owner: site.legal.owner || site.name,
+    address: site.address,
+    email: site.email,
+  };
+
+  return (
+    <TextPage
+      title={title}
+      intro={intro}
+      badge={t.footer.legalBadge}
+      sections={Object.values(sections).map(({ heading, text }) => ({
+        heading,
+        text: fill(text, values),
+      }))}
+    />
+  );
+}

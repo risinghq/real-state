@@ -34,6 +34,62 @@ const en = {
     heading: "Tell us what you are looking for.",
     cta: "Get in touch",
     rights: "© {year} {name}",
+    privacy: "Privacy",
+    cookies: "Cookies",
+    legalBadge: "Legal",
+    taxId: "Tax ID {value}",
+    agentRegistration: "Agent registration {value}",
+    complaintsBook: "Complaints book",
+  },
+  privacy: {
+    title: "Privacy notice",
+    intro: "What we do with the data you give us on this site.",
+    sections: {
+      controller: {
+        heading: "Who is responsible",
+        text: "{owner}, {address}. You can write to us at {email}.",
+      },
+      data: {
+        heading: "What we collect",
+        text: "When you send a message we keep your name, phone number, email address, message and the property you ask about. We also keep a code derived from your internet address, which limits how many messages one visitor can send.",
+      },
+      use: {
+        heading: "Why we use it",
+        text: "We use it to answer you and to arrange what you ask for. We do not sell it. We keep it until we no longer need it for your request or you ask us to delete it.",
+      },
+      sharing: {
+        heading: "Who else handles it",
+        text: "Our hosting and database providers store it on our behalf. If you write to us on WhatsApp, or load the map on a property page, Meta or Google handle your data under their own terms.",
+      },
+      rights: {
+        heading: "Your rights",
+        text: "You can ask to see, correct or delete your data, or object to its use. Write to {email}. You can also complain to the data protection authority of your country.",
+      },
+    },
+  },
+  cookies: {
+    title: "Cookies",
+    intro: "What this site saves on your device.",
+    language: {
+      heading: "Language",
+      text: "A cookie named NEXT_LOCALE remembers the language you chose, for one year.",
+    },
+    theme: {
+      heading: "Light or dark theme",
+      text: "Your browser's local storage remembers the theme you chose. It is not sent to us.",
+    },
+    staff: {
+      heading: "Staff sign-in",
+      text: "Our staff receive a cookie that keeps them signed in. Visitors do not.",
+    },
+    analytics: {
+      heading: "Visit statistics",
+      text: "We count visits and measure page speed without cookies.",
+    },
+    map: {
+      heading: "Maps",
+      text: "A property page shows a Google map only when you ask for it. Google then saves its own cookies.",
+    },
   },
   common: {
     getInTouch: "Get in touch",
@@ -138,6 +194,10 @@ const en = {
       airConditioning: "Air conditioning",
     },
     map: "Map of {address}",
+    showMap: "Show map",
+    mapNotice: "Google Maps saves its own cookies.",
+    energyConsumption: "Energy consumption {rating}",
+    energyEmissions: "Emissions {rating}",
     photo: "Photo {number} of {name}",
     enquireTitle: "Ask about this property",
     whatsapp: "Write on WhatsApp",
@@ -162,6 +222,8 @@ const en = {
     sending: "Sending…",
     sent: "Thank you. We received your message and will contact you.",
     aboutListing: "I would like to know more about ref. {reference}.",
+    privacy: "We use your details to answer you.",
+    privacyLink: "Privacy notice",
   },
   enquiries: {
     empty: "No enquiries yet.",
@@ -277,6 +339,9 @@ const en = {
       office: "Office",
     } satisfies Record<Category, string>,
     features: "Features",
+    energyConsumption: "Energy rating: consumption",
+    energyEmissions: "Energy rating: emissions",
+    noRating: "Not stated",
     images: "Photos: one address per line, the cover first (up to {max})",
     upload: "Upload photos",
     uploading: "Uploading…",

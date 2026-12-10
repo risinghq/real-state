@@ -14,6 +14,8 @@ const pages = [
   "/office-spaces",
   "/blogs",
   "/contactus",
+  "/privacy",
+  "/cookies",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

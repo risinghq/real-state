@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition } from "react";
 
 import { fill } from "@/i18n/config";
@@ -15,9 +16,11 @@ export default function ContactForm({
   t,
   errors,
   reference,
+  privacyHref,
 }: {
   t: Dictionary["contact"];
   errors: Dictionary["errors"];
+  privacyHref: string;
   // The listing the visitor is asking about.
   reference?: string;
 }) {
@@ -104,6 +107,12 @@ export default function ContactForm({
           {fill(errors[result.error], {})}
         </p>
       )}
+      <p className="text-dark/60 text-sm dark:text-white/60">
+        {t.privacy}{" "}
+        <Link href={privacyHref} className="hover:text-primary underline">
+          {t.privacyLink}
+        </Link>
+      </p>
       <button
         type="submit"
         disabled={pending}
