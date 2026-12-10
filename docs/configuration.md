@@ -37,7 +37,7 @@ The server requires `BETTER_AUTH_SECRET` and `DATABASE_URL` when
 `NODE_ENV=production`. `src/instrumentation-node.ts` checks them at startup and
 exits when either is missing.
 
-A Vercel production build checks the same variables in `next.config.ts`. Local
-and preview builds do not require them at build time, but a production server
-does require them at startup. `BETTER_AUTH_URL` is not validated by the startup
-check, so set it to the URL that users will visit.
+A Vercel production build checks the same variables in `next.config.ts`. A
+Vercel preview needs neither to serve the public pages; signing in there needs
+both. `BETTER_AUTH_URL` is not validated, so set it to the URL that users will
+visit.
