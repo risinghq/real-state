@@ -20,5 +20,8 @@ export type ErrorCode =
   | "invalidImages"
   | "referenceTaken"
   | "listingGone"
+  | "invalidPhone"
+  | "invalidMessage"
+  | "tooManyEnquiries"
   | "refused"
   | "failed";

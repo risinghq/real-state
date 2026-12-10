@@ -35,20 +35,23 @@ Paths below follow `/[lang]`, and files live under `src/app/[lang]/`.
 | `/properties`, `/properties/[slug]`                                    | `src/lib/listings.ts`       |
 | `/residential-homes`, `/luxury-villa`, `/apartments`, `/office-spaces` | Listings by category        |
 | `/blogs`, `/blogs/[slug]`                                              | `markdown/blogs/<language>` |
-| `/contactus`                                                           | `src/site.config.ts`        |
+| `/contactus`                                                           | Contact details and form    |
 | `/signin`                                                              | Staff sign-in               |
 
 Protected routes and operations require the data-access layer or Better Auth.
 
-| Route or operation    | Implementation                                                 | Access check                                  |
-| --------------------- | -------------------------------------------------------------- | --------------------------------------------- |
-| `/dashboard`          | `dashboard/page.tsx` and `layout.tsx`                          | `requireStaff()`                              |
-| `/dashboard/listings` | `dashboard/listings/`                                          | `requireStaff()`                              |
-| Listing changes       | `dashboard/listings/actions.ts`, `src/lib/listing-commands.ts` | `requireStaff()`, `requireAdmin()` to delete  |
-| `/dashboard/staff`    | `dashboard/staff/page.tsx`                                     | `requireAdmin()`                              |
-| Staff changes         | `dashboard/staff/actions.ts`, `src/lib/staff-commands.ts`      | `requireAdmin()`, then Better Auth            |
-| `/change-password`    | `change-password/page.tsx`                                     | `requireStaff({ allowPasswordChange: true })` |
-| `/api/auth/*`         | `src/app/api/auth/[...all]/route.ts`                           | Better Auth                                   |
+| Route or operation     | Implementation                                                     | Access check                                  |
+| ---------------------- | ------------------------------------------------------------------ | --------------------------------------------- |
+| `/dashboard`           | `dashboard/page.tsx` and `layout.tsx`                              | `requireStaff()`                              |
+| `/dashboard/listings`  | `dashboard/listings/`                                              | `requireStaff()`                              |
+| Listing changes        | `dashboard/listings/actions.ts`, `src/lib/listing-commands.ts`     | `requireStaff()`, `requireAdmin()` to delete  |
+| `/api/photos`          | `src/app/api/photos/route.ts`                                      | `requireStaff()`                              |
+| `/dashboard/enquiries` | `dashboard/enquiries/`                                             | `requireStaff()`, `requireAdmin()` to delete  |
+| Sending an enquiry     | `src/components/Contact/actions.ts`, `src/lib/enquiry-commands.ts` | Public, limited per address                   |
+| `/dashboard/staff`     | `dashboard/staff/page.tsx`                                         | `requireAdmin()`                              |
+| Staff changes          | `dashboard/staff/actions.ts`, `src/lib/staff-commands.ts`          | `requireAdmin()`, then Better Auth            |
+| `/change-password`     | `change-password/page.tsx`                                         | `requireStaff({ allowPasswordChange: true })` |
+| `/api/auth/*`          | `src/app/api/auth/[...all]/route.ts`                               | Better Auth                                   |
 
 ## Authentication boundary
 
@@ -63,9 +66,10 @@ password rules.
 ## Data ownership
 
 `src/db/index.ts` creates the PostgreSQL pool and passes it to Drizzle.
-`src/db/schema.ts` owns the `listing` table and the Better Auth tables: `user`,
-`session`, `account`, `verification`, and `rate_limit`. The committed SQL in
-`drizzle/`, including the sample listings, is applied by `scripts/migrate.ts`.
+`src/db/schema.ts` owns the `listing` and `enquiry` tables and the Better Auth
+tables: `user`, `session`, `account`, `verification`, and `rate_limit`. The
+committed SQL in `drizzle/`, including the sample listings, is applied by
+`scripts/migrate.ts`.
 
 Testimonials, page text, and blog posts are files in the source tree, outside
 the database boundary. [Customization](customization.md) lists them.
@@ -80,6 +84,8 @@ the database boundary. [Customization](customization.md) lists them.
 | `src/content`                            | Testimonials                                                |
 | `src/lib/listings.ts`                    | The read of listings                                        |
 | `src/lib/listing-commands.ts`            | Validated listing writes called by server actions           |
+| `src/lib/enquiries.ts`                   | The read of enquiries                                       |
+| `src/lib/enquiry-commands.ts`            | Validated, rate-limited enquiry writes                      |
 | `src/lib/auth.ts`                        | Better Auth configuration and hooks                         |
 | `src/lib/access.ts` and `src/lib/dal.ts` | Access decisions, session reads, and redirects              |
 | `src/lib/staff-commands.ts`              | Validated staff operations called by server actions         |

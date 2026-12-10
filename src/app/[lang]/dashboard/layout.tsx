@@ -29,6 +29,12 @@ export default async function DashboardLayout({
           >
             {t.dashboard.listings}
           </Link>
+          <Link
+            href={localePath(locale, "/dashboard/enquiries")}
+            className={linkClass}
+          >
+            {t.dashboard.enquiries}
+          </Link>
           {session.user.role === "admin" && (
             <Link
               href={localePath(locale, "/dashboard/staff")}

@@ -32,6 +32,8 @@ in the [configuration guide](docs/configuration.md), then follow the
 - One [configuration file](docs/customization.md) for the company's details.
 - Light and dark themes.
 - A staff dashboard to add and edit [listings](docs/listings.md).
+- [Enquiries](docs/enquiries.md) saved to the dashboard, and a WhatsApp button
+  on each listing.
 - Staff accounts that an admin creates, bans, and resets.
 
 ## Documentation

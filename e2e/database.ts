@@ -22,6 +22,8 @@ export async function resetDatabase() {
   await client.connect();
   try {
     await client.query("DELETE FROM listing WHERE id NOT LIKE 'sample-%'");
+    // Also clears the hourly limit on enquiries.
+    await client.query("TRUNCATE enquiry");
     await client.query(
       'TRUNCATE "user", session, account, verification, rate_limit CASCADE',
     );

@@ -75,7 +75,35 @@ test("a visitor opens a listing from the properties page", async ({ page }) => {
   await expect(
     page.getByRole("heading", { level: 1, name: /Elite crest villas/i }),
   ).toBeVisible();
-  await expect(page.getByText("HM-008")).toBeVisible();
+  // The enquiry form below names the reference too.
+  await expect(page.getByText(/Ref\. HM-008/)).toBeVisible();
+});
+
+test("a visitor's enquiry about a listing reaches the dashboard", async ({
+  page,
+  browser,
+}) => {
+  await page.goto(path("/properties/elite-crest-villas"));
+  const field = (label: string) => page.getByLabel(label, { exact: true });
+  await field(t.contact.name).fill("Ana Ruiz");
+  await field(t.contact.phone).fill("+51 999 111 222");
+  await field(t.contact.email).fill("ana@example.invalid");
+  await expect(field(t.contact.message)).toHaveValue(/HM-008/);
+  await page.getByRole("button", { name: t.contact.send }).click();
+  await expect(page.getByRole("status")).toHaveText(t.contact.sent);
+
+  const staff = await (
+    await browser.newContext({ storageState: adminState })
+  ).newPage();
+  await staff.goto(path("/dashboard/enquiries"));
+  const enquiry = staff.getByRole("listitem").filter({ hasText: "Ana Ruiz" });
+  await expect(enquiry).toContainText("HM-008");
+
+  staff.once("dialog", (dialog) => void dialog.accept());
+  await enquiry
+    .getByRole("button", { name: `${t.enquiries.delete} Ana Ruiz` })
+    .click();
+  await expect(staff.getByText(t.enquiries.empty)).toBeVisible();
 });
 
 test("an unknown listing is a 404", async ({ page }) => {

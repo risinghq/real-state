@@ -119,6 +119,9 @@ const es: Dictionary = {
     },
     map: "Mapa de {address}",
     photo: "Foto {number} de {name}",
+    enquireTitle: "Consulta por esta propiedad",
+    whatsapp: "Escribir por WhatsApp",
+    whatsappMessage: "Hola, me interesa {name} (ref. {reference}).",
   },
   blog: {
     heading: "Ideas sobre bienes raíces.",
@@ -136,8 +139,14 @@ const es: Dictionary = {
     email: "Correo electrónico",
     message: "Tu mensaje",
     send: "Enviar mensaje",
-    sendHint: "Se abrirá tu aplicación de correo con el mensaje listo.",
-    subject: "Mensaje de {name}",
+    sending: "Enviando…",
+    sent: "Gracias. Recibimos tu mensaje y te vamos a contactar.",
+    aboutListing: "Quisiera saber más sobre la ref. {reference}.",
+  },
+  enquiries: {
+    empty: "Todavía no hay consultas.",
+    delete: "Eliminar",
+    deletePrompt: "¿Eliminar la consulta de {name}?",
   },
   notFound: {
     badge: "Error 404",
@@ -175,6 +184,7 @@ const es: Dictionary = {
     overview: "Resumen",
     staff: "Personal",
     listings: "Propiedades",
+    enquiries: "Consultas",
     signOut: "Cerrar sesión",
     loading: "Cargando…",
     hello: "Hola, {name}",
@@ -285,6 +295,9 @@ const es: Dictionary = {
     invalidImages: "Agrega de 1 a 20 fotos.",
     referenceTaken: "Otra propiedad ya tiene esa referencia.",
     listingGone: "Esa propiedad ya no existe.",
+    invalidPhone: "Escribe un número de teléfono.",
+    invalidMessage: "Escribe un mensaje de hasta 2000 caracteres.",
+    tooManyEnquiries: "Enviaste varios mensajes. Prueba de nuevo en una hora.",
   },
 };
 

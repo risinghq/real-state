@@ -1,4 +1,4 @@
-import type { ListingInput } from "@/db/schema";
+import type { EnquiryInput, ListingInput } from "@/db/schema";
 import { isTranslated } from "@/i18n/config";
 import type { ErrorCode } from "@/lib/errors";
 import {
@@ -176,6 +176,31 @@ export function parseListing(input: unknown): Parsed<ListingInput> {
       description,
     },
   };
+}
+
+const PHONE = /^\+?[\d\s().-]{6,30}$/;
+
+export function parseEnquiry(input: unknown): Parsed<EnquiryInput> {
+  const data = record(input);
+  if (!data) return fail("invalidInput");
+
+  const name = text(data.name, 100);
+  if (!name) return fail("invalidName");
+  const email = text(data.email, 254);
+  if (!email || !isValidEmail(email)) return fail("invalidEmail");
+  const phone = text(data.phone, 30);
+  if (!phone || !PHONE.test(phone)) return fail("invalidPhone");
+  const message = text(data.message, 2000);
+  if (!message) return fail("invalidMessage");
+  const reference = text(data.reference, 40);
+
+  return { ok: true, value: { name, email, phone, message, reference } };
+}
+
+export function parseEnquiryId(input: unknown): Parsed<{ id: string }> {
+  const data = record(input);
+  const id = data ? text(data.id, 64) : null;
+  return id ? { ok: true, value: { id } } : fail("invalidInput");
 }
 
 export function parseListingId(input: unknown): Parsed<{ id: string }> {

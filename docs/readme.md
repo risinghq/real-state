@@ -10,6 +10,7 @@ Use the manual in this order.
 4. [Authentication](auth.md) explains sign-in, staff access, and the first
    admin.
 5. [Listings](listings.md) explains adding and editing listings.
+6. [Enquiries](enquiries.md) explains visitors' messages and WhatsApp.
 
 The [architecture page](architecture.md) owns the route, module, and data map.
 [Contributing](../.github/CONTRIBUTING.md) owns the checks for changes.

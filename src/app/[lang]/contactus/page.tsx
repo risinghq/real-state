@@ -67,7 +67,7 @@ export default async function ContactPage() {
               </div>
             </div>
             <div className="flex-1">
-              <ContactForm t={t.contact} />
+              <ContactForm t={t.contact} errors={t.errors} />
             </div>
           </div>
         </div>

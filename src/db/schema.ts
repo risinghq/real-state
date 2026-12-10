@@ -60,6 +60,33 @@ export const listing = pgTable("listing", {
 
 export type Listing = typeof listing.$inferSelect;
 
+export const enquiry = pgTable(
+  "enquiry",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    phone: text("phone").notNull(),
+    message: text("message").notNull(),
+    // The listing's code, kept as text so it outlives the listing.
+    reference: text("reference"),
+    // A keyed hash of the visitor's address, for the hourly limit.
+    sender: text("sender").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [
+    index("enquiry_sender_idx").on(table.sender, table.createdAt),
+    index("enquiry_created_idx").on(table.createdAt),
+  ],
+);
+
+export type EnquiryInput = Pick<
+  typeof enquiry.$inferSelect,
+  "name" | "email" | "phone" | "message" | "reference"
+>;
+
 // What staff edit. The database owns the rest.
 export type ListingInput = Omit<
   Listing,

@@ -10,6 +10,8 @@ export const site = {
   currency: "USD",
   phone: "+1-212-456-7890",
   email: "hello@homely.com",
+  // Country code and number, digits only. Blank hides the WhatsApp button.
+  whatsapp: "12124567890",
   address: "20 S Aurora Ave, Miami",
   // Only the networks with a URL are shown.
   socials: {

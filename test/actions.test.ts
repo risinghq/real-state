@@ -48,6 +48,9 @@ await mock.module("next/cache", () => ({
 // Imported after the stubs, so the actions see them.
 const photos = await import("@/app/api/photos/route");
 const listingActions = await import("@/app/[lang]/dashboard/listings/actions");
+const { sendEnquiryAction } = await import("@/components/Contact/actions");
+const { deleteEnquiryAction } =
+  await import("@/app/[lang]/dashboard/enquiries/actions");
 const actions =
   (await import("@/app/[lang]/dashboard/staff/actions")) as Record<
     string,
@@ -341,6 +344,87 @@ describe("listing actions, called for real", () => {
       await refusal(() => listingActions.deleteListingAction({ id: SAMPLE })),
     ).toBe("/dashboard");
     expect(await sample()).toHaveLength(1);
+  });
+});
+
+const ENQUIRY = {
+  name: "Ana Ruiz",
+  email: "ana@example.invalid",
+  phone: "+51 999 111 222",
+  message: "Is it still for sale?",
+  reference: "HM-008",
+};
+
+// Each test sends from its own address, so their hourly limits stay apart.
+const from = (address: string) => {
+  request.headers = new Headers({ "x-forwarded-for": address });
+};
+
+const enquiriesFrom = (email: string) =>
+  database.select().from(schema.enquiry).where(eq(schema.enquiry.email, email));
+
+describe("enquiry actions, called for real", () => {
+  test("a visitor's enquiry is stored without their address", async () => {
+    const email = uniqueEmail("enquiry");
+    from("203.0.113.1");
+
+    expect(await sendEnquiryAction({ ...ENQUIRY, email })).toEqual({
+      ok: true,
+    });
+
+    const [row] = await enquiriesFrom(email);
+    expect(row).toMatchObject({ name: "Ana Ruiz", reference: "HM-008" });
+    expect(JSON.stringify(row)).not.toContain("203.0.113.1");
+  });
+
+  test("an invalid or automated enquiry stores nothing", async () => {
+    const email = uniqueEmail("enquiry");
+    const input = { ...ENQUIRY, email };
+    from("203.0.113.2");
+
+    expect(await sendEnquiryAction({ ...input, phone: "call me" })).toEqual({
+      ok: false,
+      error: "invalidPhone",
+    });
+    // A bot is told it worked, so it does not try something else.
+    expect(
+      await sendEnquiryAction({ ...input, website: "https://spam.invalid" }),
+    ).toEqual({ ok: true });
+    expect(await enquiriesFrom(email)).toHaveLength(0);
+  });
+
+  test("one address gets a few enquiries an hour, even all at once", async () => {
+    const email = uniqueEmail("enquiry");
+    from("203.0.113.3");
+
+    const results = await Promise.all(
+      Array.from({ length: 8 }, () => sendEnquiryAction({ ...ENQUIRY, email })),
+    );
+    expect(results.filter((result) => result.ok)).toHaveLength(5);
+    expect(await enquiriesFrom(email)).toHaveLength(5);
+
+    from("203.0.113.4");
+    expect(await sendEnquiryAction({ ...ENQUIRY, email })).toEqual({
+      ok: true,
+    });
+  });
+
+  test("only an admin deletes an enquiry", async () => {
+    const email = uniqueEmail("enquiry");
+    from("203.0.113.5");
+    await sendEnquiryAction({ ...ENQUIRY, email });
+    const form = new FormData();
+    form.set("id", (await enquiriesFrom(email))[0]?.id ?? "");
+
+    as(null);
+    expect(await refusal(() => deleteEnquiryAction(form))).toBe("/signin");
+    as((await signedInAs("agent")).cookie);
+    expect(await refusal(() => deleteEnquiryAction(form))).toBe("/dashboard");
+    expect(await enquiriesFrom(email)).toHaveLength(1);
+
+    as((await signedInAs("admin")).cookie);
+    await deleteEnquiryAction(form);
+    expect(await enquiriesFrom(email)).toHaveLength(0);
   });
 });
 

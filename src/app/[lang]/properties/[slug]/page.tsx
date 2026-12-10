@@ -11,13 +11,14 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { fill, localePath } from "@/i18n/config";
+import ContactForm from "@/components/Contact/ContactForm";
+import { fill } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { listingBadge, listingLocation, listingPrice } from "@/lib/listing";
 import { getListing, getListings } from "@/lib/listings";
+import { site } from "@/site.config";
 
 type PropertyProps = { params: Promise<{ slug: string }> };
 
@@ -186,8 +187,19 @@ export default async function PropertyPage({ params }: PropertyProps) {
                 referrerPolicy="no-referrer-when-downgrade"
                 className="w-full rounded-2xl"
               />
+              <div id="enquire" className="mt-10 scroll-mt-32">
+                <h2 className="text-dark mb-6 text-xl font-medium dark:text-white">
+                  {t.property.enquireTitle}
+                </h2>
+                <ContactForm
+                  t={t.contact}
+                  errors={t.errors}
+                  reference={reference}
+                />
+              </div>
             </div>
-            <div className="col-span-12 lg:col-span-4">
+            {/* On a phone the price and contact buttons come first. */}
+            <div className="order-first col-span-12 lg:order-none lg:col-span-4">
               <div className="bg-primary/10 relative isolate overflow-hidden rounded-2xl p-8">
                 <p className="text-dark text-3xl font-medium tabular-nums dark:text-white">
                   {listingPrice(locale, t, property)}
@@ -195,12 +207,22 @@ export default async function PropertyPage({ params }: PropertyProps) {
                 <p className="text-dark/50 text-sm dark:text-white/50">
                   {t.property.priceLabel[operation]}
                 </p>
-                <Link
-                  href={localePath(locale, "/contactus")}
+                <a
+                  href="#enquire"
                   className="bg-primary hover:bg-dark mt-8 block w-full rounded-full px-8 py-4 text-center text-base text-white duration-300"
                 >
                   {t.common.getInTouch}
-                </Link>
+                </a>
+                {site.whatsapp && (
+                  <a
+                    href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(fill(t.property.whatsappMessage, { name, reference }))}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="border-primary text-primary hover:bg-primary dark:bg-dark mt-4 block w-full rounded-full border bg-white px-8 py-4 text-center text-base duration-300 hover:text-white"
+                  >
+                    {t.property.whatsapp}
+                  </a>
+                )}
                 <Image
                   src="/images/properties/vector.svg"
                   width={200}
