@@ -18,6 +18,42 @@ const es: Dictionary = {
     contact: "Contacto",
     favorites: "Favoritos",
     staffArea: "Acceso del personal",
+    account: "Mi cuenta",
+  },
+  account: {
+    title: "Mi cuenta",
+    description: "Ingresa con tu correo. No necesitas contraseña.",
+    email: "Correo electrónico",
+    send: "Enviarme un enlace de acceso",
+    sending: "Enviando…",
+    sent: "Revisa {email}. Te enviamos un enlace para ingresar.",
+    failed: "No se pudo enviar el enlace. Inténtalo otra vez.",
+    rateLimited: "Demasiados intentos. Espera unos minutos y vuelve a probar.",
+    linkError: "Ese enlace ya no funciona. Pide uno nuevo.",
+    signedInAs: "Ingresaste como {email}.",
+    signOut: "Cerrar sesión",
+    saveSearch: "Guardar esta búsqueda",
+    searchSaved: "Búsqueda guardada.",
+    savedSearches: "Búsquedas guardadas",
+    noSearches: "Filtra las propiedades y guarda la búsqueda para verla aquí.",
+    removeSearch: "Eliminar",
+    searchBeds: "{count} o más dormitorios",
+    searchMax: "hasta {price}",
+  },
+  unsubscribe: {
+    title: "Dejar de recibir correos",
+    description: "Esto elimina tus búsquedas guardadas y sus correos.",
+    confirm: "Dejar de recibir correos",
+    done: "Listo. No recibirás más correos de propiedades.",
+    invalid: "Ese enlace no es válido.",
+  },
+  mail: {
+    alertSubject: "Propiedades nuevas para tus búsquedas en {name}",
+    alertText:
+      "{matches}\n\nPara dejar de recibir estos correos y eliminar tus búsquedas guardadas:\n{unsubscribe}",
+    signInSubject: "Tu enlace de acceso a {name}",
+    signInText:
+      "Abre este enlace para ingresar a {name}:\n\n{url}\n\nSirve una sola vez y vence en {minutes} minutos. Si no lo pediste, ignora este correo.",
   },
   header: {
     menu: "Menú",
@@ -54,9 +90,13 @@ const es: Dictionary = {
         heading: "Para qué los usamos",
         text: "Los usamos para responderte y coordinar lo que pides. No los vendemos. Los conservamos hasta que ya no los necesitemos para tu consulta o nos pidas eliminarlos.",
       },
+      account: {
+        heading: "Cuentas y avisos",
+        text: "Una cuenta guarda tu correo, tus búsquedas guardadas y tus favoritos. Te enviamos por correo las propiedades nuevas que coincidan. Cada correo trae un enlace para dejar de recibirlos y eliminar tus búsquedas. Escribe a {email} para eliminar tu cuenta.",
+      },
       sharing: {
         heading: "Quién más los trata",
-        text: "Nuestros proveedores de alojamiento y base de datos los guardan por encargo nuestro. Si nos escribes por WhatsApp o cargas el mapa de una propiedad, Meta o Google tratan tus datos según sus propias condiciones.",
+        text: "Nuestros proveedores de alojamiento, base de datos y correo los tratan por encargo nuestro. Si nos escribes por WhatsApp o cargas el mapa de una propiedad, Meta o Google tratan tus datos según sus propias condiciones.",
       },
       rights: {
         heading: "Tus derechos",
@@ -77,11 +117,11 @@ const es: Dictionary = {
     },
     favorites: {
       heading: "Favoritos",
-      text: "El almacenamiento local de tu navegador guarda la lista de propiedades que marcas como favoritas. No se nos envía.",
+      text: "El almacenamiento local de tu navegador guarda la lista de propiedades que marcas como favoritas. Si inicias sesión, la lista también se guarda en tu cuenta.",
     },
-    staff: {
-      heading: "Ingreso del personal",
-      text: "Nuestro personal recibe una cookie que mantiene su sesión. Los visitantes no.",
+    signIn: {
+      heading: "Inicio de sesión",
+      text: "Al iniciar sesión se guardan cookies que mantienen tu sesión. Quien no inicia sesión no recibe ninguna.",
     },
     analytics: {
       heading: "Estadísticas de visitas",
@@ -176,7 +216,7 @@ const es: Dictionary = {
   favorites: {
     save: "Guardar {name} en favoritos",
     add: "Guardar en favoritos",
-    description: "Las propiedades que guardaste en este navegador.",
+    description: "Las propiedades que guardaste.",
     empty: "Todavía no guardaste ninguna propiedad.",
   },
   property: {
@@ -391,6 +431,8 @@ const es: Dictionary = {
     invalidPhone: "Escribe un número de teléfono.",
     invalidMessage: "Escribe un mensaje de hasta 2000 caracteres.",
     tooManyEnquiries: "Enviaste varios mensajes. Prueba de nuevo en una hora.",
+    signInRequired: "Primero ingresa a tu cuenta.",
+    tooManySearches: "Elimina una búsqueda guardada antes de agregar otra.",
   },
 };
 

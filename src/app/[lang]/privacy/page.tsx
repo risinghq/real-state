@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import TextPage from "@/components/shared/TextPage";
 import { fill } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
+import { accountsEnabled } from "@/lib/mail";
 import { site } from "@/site.config";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,7 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function PrivacyPage() {
   const { t } = await getI18n();
-  const { intro, sections, title } = t.privacy;
+  const { intro, title } = t.privacy;
+  // A site without visitor accounts keeps nothing about them.
+  const { account, ...common } = t.privacy.sections;
+  const sections = accountsEnabled() ? { ...common, account } : common;
   const values = {
     owner: site.legal.owner || site.name,
     address: site.address,

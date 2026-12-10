@@ -29,8 +29,8 @@ featured listings in that order, and the first listings when none is featured.
 ## Favorites
 
 Visitors save listings with the heart button and see them on `/favorites`. The
-list stays in the browser's local storage, so it needs no account and does not
-follow the visitor to another device.
+list stays in the browser's local storage, so it needs no account. A
+[signed-in visitor](visitors.md#favorites) also keeps it across devices.
 
 ## Search
 

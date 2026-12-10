@@ -1,5 +1,5 @@
 "use client";
-import { Heart, Menu, Moon, Phone, Sun, X } from "lucide-react";
+import { Heart, Menu, Moon, Phone, Sun, User, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,9 +17,17 @@ type Props = {
   languageNames: Record<Locale, string>;
   nav: Dictionary["nav"];
   t: Dictionary["header"];
+  // Whether visitors can have an account here.
+  accounts: boolean;
 };
 
-export default function Header({ locale, languageNames, nav, t }: Props) {
+export default function Header({
+  locale,
+  languageNames,
+  nav,
+  t,
+  accounts,
+}: Props) {
   const [sticky, setSticky] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
   const path = stripLocale(usePathname());
@@ -44,6 +52,9 @@ export default function Header({ locale, languageNames, nav, t }: Props) {
     { href: localePath(locale, "/favorites"), label: nav.favorites },
     { href: localePath(locale, "/blogs"), label: nav.blog },
     { href: localePath(locale, "/contactus"), label: nav.contact },
+    ...(accounts
+      ? [{ href: localePath(locale, "/account"), label: nav.account }]
+      : []),
   ];
 
   return (
@@ -95,6 +106,16 @@ export default function Header({ locale, languageNames, nav, t }: Props) {
           >
             <Heart aria-hidden className="size-6" />
           </Link>
+          {accounts && (
+            <Link
+              href={localePath(locale, "/account")}
+              prefetch={false}
+              aria-label={nav.account}
+              className="hover:text-primary flex size-11 items-center justify-center not-sm:hidden"
+            >
+              <User aria-hidden className="size-6" />
+            </Link>
+          )}
           <button
             type="button"
             aria-label={t.toggleTheme}

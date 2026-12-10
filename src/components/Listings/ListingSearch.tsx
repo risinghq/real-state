@@ -3,6 +3,10 @@
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
+import SaveSearchButton, {
+  type SaveSearchLabels,
+} from "@/components/Account/SaveSearchButton";
+import type { Locale } from "@/i18n/config";
 import {
   parseSearch,
   searchQuery,
@@ -19,9 +23,12 @@ import SearchResults, {
 export default function ListingSearch({
   items,
   t,
+  save,
 }: {
   items: SearchItem[];
   t: SearchLabels;
+  // Absent on a site without visitor accounts.
+  save?: { locale: Locale; t: SaveSearchLabels };
 }) {
   const query = useSearchParams().toString();
   const [seen, setSeen] = useState(query);
@@ -49,7 +56,24 @@ export default function ListingSearch({
     );
   };
 
+  const current = searchQuery(search);
+
   return (
-    <SearchResults items={items} t={t} search={search} onChange={change} />
+    <SearchResults
+      items={items}
+      t={t}
+      search={search}
+      onChange={change}
+      actions={
+        save && (
+          <SaveSearchButton
+            key={current}
+            query={current}
+            locale={save.locale}
+            t={save.t}
+          />
+        )
+      }
+    />
   );
 }

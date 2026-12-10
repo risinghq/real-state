@@ -11,6 +11,7 @@ import Header from "@/components/Layout/Header";
 import { fill, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getI18n } from "@/i18n/server";
+import { accountsEnabled } from "@/lib/mail";
 import { site } from "@/site.config";
 
 const font = Bricolage_Grotesque({ subsets: ["latin"] });
@@ -57,6 +58,7 @@ export default async function RootLayout({
             languageNames={{ es: languageName("es"), en: languageName("en") }}
             nav={t.nav}
             t={t.header}
+            accounts={accountsEnabled()}
           />
           {children}
           <Footer />

@@ -23,5 +23,7 @@ export type ErrorCode =
   | "invalidPhone"
   | "invalidMessage"
   | "tooManyEnquiries"
+  | "signInRequired"
+  | "tooManySearches"
   | "refused"
   | "failed";

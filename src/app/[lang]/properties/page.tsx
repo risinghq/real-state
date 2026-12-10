@@ -8,6 +8,8 @@ import PropertyCard from "@/components/shared/PropertyCard";
 import { getI18n } from "@/i18n/server";
 import { EMPTY_SEARCH, searchFacts } from "@/lib/listing-search";
 import { getListings } from "@/lib/listings";
+import { accountsEnabled } from "@/lib/mail";
+import { categoryLabels } from "@/lib/search-label";
 import { site } from "@/site.config";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,13 +34,11 @@ export default async function PropertiesPage() {
   const labels = {
     ...t.search,
     operations: t.property.operation,
-    categories: {
-      residential: t.nav.residential,
-      luxury: t.nav.luxury,
-      apartment: t.nav.apartments,
-      office: t.nav.offices,
-    },
+    categories: categoryLabels(t),
   };
+  const save = accountsEnabled()
+    ? { locale, t: { account: t.account, errors: t.errors } }
+    : undefined;
 
   return (
     <main>
@@ -58,7 +58,7 @@ export default async function PropertiesPage() {
                 <SearchResults items={items} t={labels} search={EMPTY_SEARCH} />
               }
             >
-              <ListingSearch items={items} t={labels} />
+              <ListingSearch items={items} t={labels} save={save} />
             </Suspense>
           )}
         </div>

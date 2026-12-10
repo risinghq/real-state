@@ -1,7 +1,7 @@
 # Authentication
 
-Homely uses Better Auth with email and password sign-in. Staff accounts live in
-PostgreSQL. Visitors do not create accounts.
+Homely uses Better Auth. Staff sign in with a password. Visitors sign in with an
+[emailed link](visitors.md). All accounts live in PostgreSQL.
 
 ## Sign in
 
@@ -24,12 +24,17 @@ Failed sign-ins use database-backed rate limits. The health endpoint
 
 ## Access
 
-There are two roles:
+There are three roles:
 
-| Role    | Access                         |
-| ------- | ------------------------------ |
-| `admin` | Dashboard and staff management |
-| `agent` | Dashboard                      |
+| Role      | Access                         |
+| --------- | ------------------------------ |
+| `admin`   | Dashboard and staff management |
+| `agent`   | Dashboard                      |
+| `visitor` | `/account`                     |
+
+Adding a staff account removes a visitor account with the same email address. A
+signed-in browser also holds a readable `signed_in` cookie, set by the proxy, so
+that pages can sync [favorites](visitors.md#favorites) without a session read.
 
 `src/lib/dal.ts` reads the current session and applies the decisions in
 `src/lib/access.ts`.
@@ -37,6 +42,7 @@ There are two roles:
 | Situation                                  | Redirect           |
 | ------------------------------------------ | ------------------ |
 | No session, invalid session, or active ban | `/signin`          |
+| Visitor opens a staff page                 | `/account`         |
 | Agent opens an admin page or operation     | `/dashboard`       |
 | Staff account has a temporary password     | `/change-password` |
 

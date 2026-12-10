@@ -11,14 +11,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CookiesPage() {
   const { t } = await getI18n();
-  const { intro, title, language, theme, favorites, staff, analytics, map } =
+  const { intro, title, language, theme, favorites, signIn, analytics, map } =
     t.cookies;
   // A site with one language sets no language cookie.
   const sections = [
     ...(locales.length > 1 ? [language] : []),
     theme,
     favorites,
-    staff,
+    signIn,
     analytics,
     map,
   ];

@@ -10,6 +10,7 @@ import {
   locales,
   preferredLocale,
 } from "@/i18n/config";
+import { SIGNED_IN_COOKIE } from "@/lib/signed-in";
 
 // An optimistic redirect for visitors with no session cookie. It does not prove
 // the session is valid. Pages and actions check with src/lib/dal.ts.
@@ -36,7 +37,23 @@ function oneLanguage(request: NextRequest) {
   );
 }
 
+// Tells the browser's scripts whether there is a session cookie.
+function markSignedIn(request: NextRequest, response: NextResponse) {
+  const session = Boolean(getSessionCookie(request));
+  if (session === request.cookies.has(SIGNED_IN_COOKIE)) return response;
+  if (session) {
+    response.cookies.set(SIGNED_IN_COOKIE, "1", { sameSite: "lax" });
+  } else {
+    response.cookies.delete(SIGNED_IN_COOKIE);
+  }
+  return response;
+}
+
 export function proxy(request: NextRequest) {
+  return markSignedIn(request, route(request));
+}
+
+function route(request: NextRequest) {
   if (locales.length === 1) return oneLanguage(request);
 
   const { pathname, search } = request.nextUrl;

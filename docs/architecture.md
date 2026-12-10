@@ -38,6 +38,8 @@ Paths below follow `/[lang]`, and files live under `src/app/[lang]/`.
 | `/blogs`, `/blogs/[slug]`                                              | `markdown/blogs/<language>` |
 | `/contactus`                                                           | Contact details and form    |
 | `/signin`                                                              | Staff sign-in               |
+| `/account`                                                             | Visitor sign-in and account |
+| `/unsubscribe`                                                         | Stops email alerts          |
 | `/privacy`, `/cookies`                                                 | Legal text from `src/i18n`  |
 
 Protected routes and operations require the data-access layer or Better Auth.
@@ -54,6 +56,10 @@ Protected routes and operations require the data-access layer or Better Auth.
 | Staff changes          | `dashboard/staff/actions.ts`, `src/lib/staff-commands.ts`          | `requireAdmin()`, then Better Auth            |
 | `/change-password`     | `change-password/page.tsx`                                         | `requireStaff({ allowPasswordChange: true })` |
 | `/api/auth/*`          | `src/app/api/auth/[...all]/route.ts`                               | Better Auth                                   |
+| Saved searches         | `src/components/Account/actions.ts`, `src/lib/saved-searches.ts`   | Signed-in user                                |
+| Favorites sync         | `src/components/Favorites/actions.ts`, `src/lib/favorites.ts`      | Signed-in user                                |
+| `/api/alerts/send`     | `src/lib/alerts.ts`                                                | `CRON_SECRET` bearer token                    |
+| Unsubscribe            | `/api/alerts/unsubscribe`, `/unsubscribe`                          | Signed link                                   |
 
 ## Authentication boundary
 
@@ -68,10 +74,10 @@ password rules.
 ## Data ownership
 
 `src/db/index.ts` creates the PostgreSQL pool and passes it to Drizzle.
-`src/db/schema.ts` owns the `listing` and `enquiry` tables and the Better Auth
-tables: `user`, `session`, `account`, `verification`, and `rate_limit`. The
-committed SQL in `drizzle/`, including the sample listings, is applied by
-`scripts/migrate.ts`.
+`src/db/schema.ts` owns the `listing`, `enquiry`, `saved_search` and `favorite`
+tables and the Better Auth tables: `user`, `session`, `account`, `verification`,
+and `rate_limit`. The committed SQL in `drizzle/`, including the sample
+listings, is applied by `scripts/migrate.ts`.
 
 Testimonials, page text, and blog posts are files in the source tree, outside
 the database boundary. [Customization](customization.md) lists them.
@@ -92,6 +98,10 @@ the database boundary. [Customization](customization.md) lists them.
 | `src/lib/auth.ts`                        | Better Auth configuration and hooks                         |
 | `src/lib/access.ts` and `src/lib/dal.ts` | Access decisions, session reads, and redirects              |
 | `src/lib/staff-commands.ts`              | Validated staff operations called by server actions         |
+| `src/lib/saved-searches.ts`              | A visitor's saved searches                                  |
+| `src/lib/favorites.ts`                   | A signed-in visitor's favorites                             |
+| `src/lib/alerts.ts`                      | The daily alert emails and unsubscribe links                |
+| `src/lib/mail.ts`                        | Sending through Resend                                      |
 | `src/db`                                 | Drizzle connection and database schema                      |
 | `scripts`                                | Explicit migration and first-admin commands                 |
 | `test`                                   | Authentication, access, action, seed, and environment tests |

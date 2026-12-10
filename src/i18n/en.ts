@@ -22,6 +22,42 @@ const en = {
     contact: "Contact",
     favorites: "Favorites",
     staffArea: "Staff area",
+    account: "My account",
+  },
+  account: {
+    title: "My account",
+    description: "Sign in with your email. There is no password.",
+    email: "Email address",
+    send: "Email me a sign-in link",
+    sending: "Sending…",
+    sent: "Check {email}. We sent a link that signs you in.",
+    failed: "The link could not be sent. Try again.",
+    rateLimited: "Too many attempts. Wait a few minutes and try again.",
+    linkError: "That link no longer works. Ask for a new one.",
+    signedInAs: "Signed in as {email}.",
+    signOut: "Sign out",
+    saveSearch: "Save this search",
+    searchSaved: "Search saved.",
+    savedSearches: "Saved searches",
+    noSearches: "Filter the properties and save the search to see it here.",
+    removeSearch: "Delete",
+    searchBeds: "{count} or more bedrooms",
+    searchMax: "up to {price}",
+  },
+  unsubscribe: {
+    title: "Stop the emails",
+    description: "This deletes your saved searches and ends their emails.",
+    confirm: "Stop the emails",
+    done: "Done. You will get no more property emails.",
+    invalid: "That link is not valid.",
+  },
+  mail: {
+    alertSubject: "New properties for your searches at {name}",
+    alertText:
+      "{matches}\n\nStop these emails and delete your saved searches:\n{unsubscribe}",
+    signInSubject: "Your sign-in link for {name}",
+    signInText:
+      "Open this link to sign in to {name}:\n\n{url}\n\nIt works once and expires in {minutes} minutes. If you did not ask for it, ignore this email.",
   },
   header: {
     menu: "Menu",
@@ -58,9 +94,13 @@ const en = {
         heading: "Why we use it",
         text: "We use it to answer you and to arrange what you ask for. We do not sell it. We keep it until we no longer need it for your request or you ask us to delete it.",
       },
+      account: {
+        heading: "Accounts and alerts",
+        text: "An account keeps your email address, your saved searches and your favorites. We email you new properties that match them. Every email has a link that stops them and deletes your searches. Write to {email} to delete your account.",
+      },
       sharing: {
         heading: "Who else handles it",
-        text: "Our hosting and database providers store it on our behalf. If you write to us on WhatsApp, or load the map on a property page, Meta or Google handle your data under their own terms.",
+        text: "Our hosting, database and email providers handle it on our behalf. If you write to us on WhatsApp, or load the map on a property page, Meta or Google handle your data under their own terms.",
       },
       rights: {
         heading: "Your rights",
@@ -81,11 +121,11 @@ const en = {
     },
     favorites: {
       heading: "Favorites",
-      text: "Your browser's local storage keeps the list of properties you save as favorites. It is not sent to us.",
+      text: "Your browser's local storage keeps the list of properties you save as favorites. If you sign in, the list is also kept in your account.",
     },
-    staff: {
-      heading: "Staff sign-in",
-      text: "Our staff receive a cookie that keeps them signed in. Visitors do not.",
+    signIn: {
+      heading: "Signing in",
+      text: "Signing in saves cookies that keep you signed in. Visitors who do not sign in get none.",
     },
     analytics: {
       heading: "Visit statistics",
@@ -180,7 +220,7 @@ const en = {
   favorites: {
     save: "Save {name} to favorites",
     add: "Save to favorites",
-    description: "The properties you saved in this browser.",
+    description: "The properties you saved.",
     empty: "You have not saved any property yet.",
   },
   property: {
@@ -397,6 +437,8 @@ const en = {
     invalidPhone: "Enter a phone number.",
     invalidMessage: "Write a message of up to 2000 characters.",
     tooManyEnquiries: "You sent several messages. Try again in an hour.",
+    signInRequired: "Sign in first.",
+    tooManySearches: "Delete a saved search before you add another.",
   } satisfies Record<ErrorCode, string>,
 };
 

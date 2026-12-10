@@ -1,9 +1,10 @@
 import { describe, expect, test } from "bun:test";
 
-import { asc, eq } from "drizzle-orm";
+import { asc, eq, inArray } from "drizzle-orm";
 
 import { pageHref, parsePage } from "@/app/[lang]/dashboard/staff/paging";
 import * as schema from "@/db/schema";
+import { ROLES } from "@/lib/roles";
 import { listStaffPage } from "@/lib/staff-list";
 
 import { createUserDirectly, database } from "./harness";
@@ -36,6 +37,7 @@ test("members created at the same instant are neither skipped nor repeated acros
   const everyone = await database
     .select()
     .from(schema.user)
+    .where(inArray(schema.user.role, [...ROLES]))
     .orderBy(asc(schema.user.id));
   const same = new Date();
 

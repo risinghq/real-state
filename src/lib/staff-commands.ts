@@ -2,6 +2,7 @@ import { APIError } from "better-auth";
 
 import type { Auth } from "@/lib/auth";
 import type { ErrorCode } from "@/lib/errors";
+import { isRole } from "@/lib/roles";
 import {
   parseBan,
   parseCreateStaff,
@@ -36,9 +37,21 @@ export async function createStaff(
   const parsed = parseCreateStaff(input);
   if (!parsed.ok) return parsed;
 
-  return run(() =>
-    auth.api.createUser({ headers: caller.headers, body: parsed.value }),
-  );
+  return run(async () => {
+    // A visitor account on this address would make it "taken", and the staff
+    // list does not show visitors. The staff account replaces it.
+    const context = await auth.$context;
+    const found = await context.internalAdapter.findUserByEmail(
+      parsed.value.email,
+    );
+    if (found && !("role" in found.user && isRole(found.user.role))) {
+      await auth.api.removeUser({
+        headers: caller.headers,
+        body: { userId: found.user.id },
+      });
+    }
+    await auth.api.createUser({ headers: caller.headers, body: parsed.value });
+  });
 }
 
 export async function setStaffRole(
