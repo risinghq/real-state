@@ -102,31 +102,19 @@ const en = {
   property: {
     discounted: "Asking price",
     detailsTitle: "Property details",
-    highlights: [
-      {
-        title: "Property details",
-        text: "One of the few homes in the area with a private pool.",
-      },
-      {
-        title: "Smart home access",
-        text: "Check yourself in with a modern keypad system.",
-      },
-      {
-        title: "Energy efficient",
-        text: "Built with sustainable and smart home features.",
-      },
-    ],
     defaultDescription:
       "{name} is at {address}, {city}. It offers {beds} bedrooms, {baths} bathrooms and {area} m² of living space. Contact us to arrange a visit.",
     offersTitle: "What this property offers",
-    offers: [
-      "Smart home integration",
-      "Spacious living areas",
-      "Energy efficiency",
-      "Natural light",
-      "Security systems",
-      "Outdoor spaces",
-    ],
+    features: {
+      pool: "Pool",
+      parking: "Parking",
+      garden: "Garden",
+      terrace: "Terrace",
+      security: "Security",
+      elevator: "Elevator",
+      furnished: "Furnished",
+      airConditioning: "Air conditioning",
+    },
     map: "Map of {address}",
     photo: "Photo {number} of {name}",
   },

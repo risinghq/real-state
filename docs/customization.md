@@ -34,7 +34,8 @@ export const site = {
 | Logo         | `public/images/header/logo.svg` and `dark-logo.svg`                 |
 | Brand colour | `--color-primary` in [`globals.css`](../src/app/globals.css)        |
 
-The sample listings, testimonials, and posts are placeholders.
+The sample listings, testimonials, and posts are placeholders. A listing page
+shows only the `features` its listing names.
 
 `en.ts` defines the shape of a dictionary. `bun run typecheck` fails when
 `es.ts` lacks one of its keys.

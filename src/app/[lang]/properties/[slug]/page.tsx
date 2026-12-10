@@ -1,11 +1,13 @@
 import {
-  Aperture,
-  Cctv,
-  ChartPie,
-  CloudSun,
+  AirVent,
+  ArrowUpDown,
+  Car,
   MapPin,
+  ShieldCheck,
+  Sofa,
   Sun,
-  Tv,
+  Trees,
+  Waves,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -19,13 +21,16 @@ import { getI18n } from "@/i18n/server";
 
 type PropertyProps = { params: Promise<{ slug: string }> };
 
-// Order matches t.property.highlights and t.property.offers.
-const highlightIcons = [
-  "property-details",
-  "smart-home-access",
-  "energyefficient",
-];
-const offerIcons = [Aperture, ChartPie, Tv, Sun, Cctv, CloudSun];
+const featureIcons = {
+  pool: Waves,
+  parking: Car,
+  garden: Trees,
+  terrace: Sun,
+  security: ShieldCheck,
+  elevator: ArrowUpDown,
+  furnished: Sofa,
+  airConditioning: AirVent,
+};
 
 export function generateStaticParams() {
   return properties.map(({ slug }) => ({ slug }));
@@ -135,60 +140,34 @@ export default async function PropertyPage({ params }: PropertyProps) {
               <h2 className="text-dark text-xl font-medium dark:text-white">
                 {t.property.detailsTitle}
               </h2>
-              <ul className="border-dark/10 my-8 flex flex-col gap-8 border-y py-8 dark:border-white/20">
-                {t.property.highlights.map(({ title, text }, index) => (
-                  <li key={title} className="flex items-center gap-6">
-                    <Image
-                      src={`/images/SVGs/${highlightIcons[index]}.svg`}
-                      alt=""
-                      width={32}
-                      height={32}
-                      className="size-8 dark:hidden"
-                    />
-                    <Image
-                      src={`/images/SVGs/${highlightIcons[index]}-white.svg`}
-                      alt=""
-                      width={32}
-                      height={32}
-                      className="hidden size-8 dark:block"
-                    />
-                    <div>
-                      <h3 className="text-dark text-xm dark:text-white">
-                        {title}
-                      </h3>
-                      <p className="text-dark/50 text-base dark:text-white/50">
-                        {text}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <p className="text-dark text-xm max-w-[65ch] text-pretty dark:text-white">
+              <p className="text-dark text-xm my-8 max-w-[65ch] text-pretty dark:text-white">
                 {description}
               </p>
-              <div className="border-dark/5 mt-8 border-t py-8 dark:border-white/15">
-                <h2 className="text-dark text-xl font-medium dark:text-white">
-                  {t.property.offersTitle}
-                </h2>
-                <ul className="mt-5 grid grid-cols-2 gap-6 sm:grid-cols-3">
-                  {t.property.offers.map((offer, index) => {
-                    const Icon = offerIcons[index] ?? Aperture;
-                    return (
-                      <li
-                        key={offer}
-                        className="text-dark flex items-center gap-2.5 text-base dark:text-white"
-                      >
-                        <Icon
-                          size={24}
-                          className="shrink-0"
-                          aria-hidden="true"
-                        />
-                        {offer}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
+              {property.features && (
+                <div className="border-dark/5 mb-8 border-t pt-8 dark:border-white/15">
+                  <h2 className="text-dark text-xl font-medium dark:text-white">
+                    {t.property.offersTitle}
+                  </h2>
+                  <ul className="mt-5 grid grid-cols-2 gap-6 sm:grid-cols-3">
+                    {property.features.map((feature) => {
+                      const Icon = featureIcons[feature];
+                      return (
+                        <li
+                          key={feature}
+                          className="text-dark flex items-center gap-2.5 text-base dark:text-white"
+                        >
+                          <Icon
+                            size={24}
+                            className="shrink-0"
+                            aria-hidden="true"
+                          />
+                          {t.property.features[feature]}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
               <iframe
                 src={`https://www.google.com/maps?q=${encodeURIComponent(location)}&output=embed`}
                 width="1114"
