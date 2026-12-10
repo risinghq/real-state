@@ -20,6 +20,7 @@ const en = {
     offices: "Office spaces",
     blog: "Blog",
     contact: "Contact",
+    favorites: "Favorites",
     staffArea: "Staff area",
   },
   header: {
@@ -77,6 +78,10 @@ const en = {
     theme: {
       heading: "Light or dark theme",
       text: "Your browser's local storage remembers the theme you chose. It is not sent to us.",
+    },
+    favorites: {
+      heading: "Favorites",
+      text: "Your browser's local storage keeps the list of properties you save as favorites. It is not sent to us.",
     },
     staff: {
       heading: "Staff sign-in",
@@ -171,6 +176,12 @@ const en = {
     results: "Results: {count}",
     clear: "Clear filters",
     none: "No properties match your search.",
+  },
+  favorites: {
+    save: "Save {name} to favorites",
+    add: "Save to favorites",
+    description: "The properties you saved in this browser.",
+    empty: "You have not saved any property yet.",
   },
   property: {
     operation: { sale: "For sale", rent: "For rent" },

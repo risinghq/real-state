@@ -2,9 +2,10 @@ import { ArrowRight, Bath, BedDouble, Maximize } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import FavoriteButton from "@/components/Favorites/FavoriteButton";
 import EnergyRating from "@/components/shared/EnergyRating";
 import type { Listing } from "@/db/schema";
-import { localePath, type Locale } from "@/i18n/config";
+import { fill, localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { listingBadge, listingLocation, listingPrice } from "@/lib/listing";
 
@@ -45,10 +46,15 @@ export default function PropertyCard({
             className="aspect-[22/15] w-full rounded-t-2xl object-cover duration-300 group-hover:brightness-75 motion-safe:transition-[scale,filter] motion-safe:group-hover:scale-105"
           />
         </Link>
-        <div className="pointer-events-none absolute top-6 right-6 hidden rounded-full bg-white p-4 group-hover:block">
+        <div className="pointer-events-none absolute top-6 right-20 hidden rounded-full bg-white p-2.5 group-hover:block">
           <ArrowRight size={24} className="text-black" aria-hidden="true" />
         </div>
       </div>
+      <FavoriteButton
+        slug={slug}
+        label={fill(t.favorites.save, { name })}
+        className="text-dark absolute top-6 right-6 z-10 size-11 bg-white"
+      />
       <div className="p-6">
         <div className="mobile:flex-row mobile:gap-0 mb-6 flex flex-col justify-between gap-5">
           <div>

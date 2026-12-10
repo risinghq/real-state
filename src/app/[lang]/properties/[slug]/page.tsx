@@ -14,6 +14,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import ContactForm from "@/components/Contact/ContactForm";
+import FavoriteButton from "@/components/Favorites/FavoriteButton";
 import EnergyRating from "@/components/shared/EnergyRating";
 import MapEmbed from "@/components/shared/MapEmbed";
 import { fill, localePath } from "@/i18n/config";
@@ -148,7 +149,7 @@ export default async function PropertyPage({ params }: PropertyProps) {
               </div>
             ))}
           </div>
-          <div className="mt-10 grid grid-cols-12 gap-8">
+          <div className="mt-10 grid grid-cols-12 gap-y-8 lg:gap-x-8">
             <div className="col-span-12 lg:col-span-8">
               <h2 className="text-dark text-xl font-medium dark:text-white">
                 {t.property.detailsTitle}
@@ -224,6 +225,11 @@ export default async function PropertyPage({ params }: PropertyProps) {
                     {t.property.whatsapp}
                   </a>
                 )}
+                <FavoriteButton
+                  slug={property.slug}
+                  text={t.favorites.add}
+                  className="text-dark mt-4 w-full px-8 py-3 text-base dark:text-white"
+                />
                 <Image
                   src="/images/properties/vector.svg"
                   width={200}

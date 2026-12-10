@@ -16,6 +16,7 @@ const es: Dictionary = {
     offices: "Oficinas",
     blog: "Blog",
     contact: "Contacto",
+    favorites: "Favoritos",
     staffArea: "Acceso del personal",
   },
   header: {
@@ -73,6 +74,10 @@ const es: Dictionary = {
     theme: {
       heading: "Tema claro u oscuro",
       text: "El almacenamiento local de tu navegador recuerda el tema que elegiste. No se nos envía.",
+    },
+    favorites: {
+      heading: "Favoritos",
+      text: "El almacenamiento local de tu navegador guarda la lista de propiedades que marcas como favoritas. No se nos envía.",
     },
     staff: {
       heading: "Ingreso del personal",
@@ -167,6 +172,12 @@ const es: Dictionary = {
     results: "Resultados: {count}",
     clear: "Quitar filtros",
     none: "Ninguna propiedad coincide con tu búsqueda.",
+  },
+  favorites: {
+    save: "Guardar {name} en favoritos",
+    add: "Guardar en favoritos",
+    description: "Las propiedades que guardaste en este navegador.",
+    empty: "Todavía no guardaste ninguna propiedad.",
   },
   property: {
     operation: { sale: "En venta", rent: "En alquiler" },

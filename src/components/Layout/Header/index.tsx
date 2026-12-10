@@ -1,5 +1,5 @@
 "use client";
-import { Menu, Moon, Phone, Sun, X } from "lucide-react";
+import { Heart, Menu, Moon, Phone, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
 import Link from "next/link";
@@ -41,6 +41,7 @@ export default function Header({ locale, languageNames, nav, t }: Props) {
   const items = [
     { href: home, label: nav.home },
     { href: localePath(locale, "/properties"), label: nav.properties },
+    { href: localePath(locale, "/favorites"), label: nav.favorites },
     { href: localePath(locale, "/blogs"), label: nav.blog },
     { href: localePath(locale, "/contactus"), label: nav.contact },
   ];
@@ -86,6 +87,14 @@ export default function Header({ locale, languageNames, nav, t }: Props) {
                 {other}
               </a>
             ))}
+          {/* A phone has no room for it; the menu links there too. */}
+          <Link
+            href={localePath(locale, "/favorites")}
+            aria-label={nav.favorites}
+            className="hover:text-primary flex size-11 items-center justify-center not-sm:hidden"
+          >
+            <Heart aria-hidden className="size-6" />
+          </Link>
           <button
             type="button"
             aria-label={t.toggleTheme}
