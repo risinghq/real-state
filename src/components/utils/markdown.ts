@@ -10,7 +10,6 @@ export type Post = {
   slug: string;
   content: string;
   title: string;
-  excerpt: string;
   date: Date;
   coverImage: string;
   author: string;
@@ -18,6 +17,8 @@ export type Post = {
   detail: string;
   tag: string;
 };
+
+const wordsPerMinute = 200;
 
 const directory = (locale: Locale) =>
   join(process.cwd(), "markdown/blogs", locale);
@@ -42,7 +43,6 @@ export function getPost(locale: Locale, slug: string): Post | null {
     slug,
     content,
     title: field("title"),
-    excerpt: field("excerpt"),
     date: data.date instanceof Date ? data.date : new Date(field("date")),
     coverImage: field("coverImage"),
     author: field("author"),
@@ -50,6 +50,11 @@ export function getPost(locale: Locale, slug: string): Post | null {
     detail: field("detail"),
     tag: field("tag"),
   };
+}
+
+export function getReadingMinutes(content: string): number {
+  const words = content.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / wordsPerMinute));
 }
 
 export function getBlogs(locale: Locale): Blog[] {
@@ -60,12 +65,22 @@ export function getBlogs(locale: Locale): Blog[] {
       firstPost.date > secondPost.date ? -1 : 1,
     )
     .map((post) => ({
-      title: post.title,
-      date: post.date.toISOString(),
-      excerpt: post.excerpt,
-      coverImage: post.coverImage,
       slug: post.slug,
-      detail: post.detail,
+      title: post.title,
+      coverImage: post.coverImage,
+      date: post.date.toISOString(),
       tag: post.tag,
+      detail: post.detail,
     }));
+}
+
+// Posts with the same tag come first, then the newest of the rest.
+export function getRelatedBlogs(locale: Locale, post: Post): Blog[] {
+  return getBlogs(locale)
+    .filter((blog) => blog.slug !== post.slug)
+    .toSorted(
+      (first, second) =>
+        Number(second.tag === post.tag) - Number(first.tag === post.tag),
+    )
+    .slice(0, 3);
 }

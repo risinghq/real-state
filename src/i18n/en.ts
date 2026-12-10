@@ -217,7 +217,8 @@ const en = {
   blog: {
     heading: "Real estate insights.",
     back: "Go back",
-    cover: "Cover of {title}",
+    readingTime: "{minutes} min read",
+    related: "Keep reading",
   },
   contact: {
     badge: "Contact us",

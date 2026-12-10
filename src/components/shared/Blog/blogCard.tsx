@@ -5,9 +5,25 @@ import { localePath, type Locale } from "@/i18n/config";
 import { formatDate } from "@/i18n/format";
 import type { Blog } from "@/types/blog";
 
-export function getBlogHref(locale: Locale, slug: string | undefined) {
-  return localePath(locale, `/blogs/${encodeURIComponent(slug ?? "")}`);
+export function getBlogHref(locale: Locale, slug: string) {
+  return localePath(locale, `/blogs/${encodeURIComponent(slug)}`);
 }
+
+export function BlogMeta({ blog, locale }: { blog: Blog; locale: Locale }) {
+  return (
+    <p className="text-dark/60 flex items-center gap-2 text-sm dark:text-white/60">
+      <span className="text-primary font-semibold">{blog.tag}</span>
+      <span aria-hidden="true">·</span>
+      <time dateTime={blog.date}>{formatDate(locale, blog.date)}</time>
+    </p>
+  );
+}
+
+const cover =
+  "aspect-[3/2] w-full object-cover duration-300 motion-safe:transition-transform motion-safe:group-hover:scale-105";
+const heading =
+  "text-dark group-hover:text-primary font-semibold text-balance dark:text-white";
+const summary = "text-dark/60 text-base text-pretty dark:text-white/60";
 
 export default function BlogCard({
   blog,
@@ -18,35 +34,58 @@ export default function BlogCard({
   locale: Locale;
   eager?: boolean;
 }) {
-  const { title, coverImage, date, slug, tag } = blog;
   return (
-    <Link href={getBlogHref(locale, slug)} className="group block">
+    <Link href={getBlogHref(locale, blog.slug)} className="group block">
       <div className="overflow-hidden rounded-2xl">
         <Image
-          src={coverImage ?? ""}
+          src={blog.coverImage}
           alt=""
           width={440}
-          height={380}
+          height={293}
           loading={eager ? "eager" : "lazy"}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="aspect-[190/163] w-full object-cover duration-300 motion-safe:transition-transform motion-safe:group-hover:scale-105"
+          className={cover}
         />
       </div>
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <h3 className="text-dark group-hover:text-primary mt-2 text-xl font-medium dark:text-white">
-            {title}
-          </h3>
-          <time
-            dateTime={date}
-            className="text-dark/50 text-base leading-loose font-medium dark:text-white/50"
-          >
-            {formatDate(locale, date)}
-          </time>
-        </div>
-        <p className="bg-dark/5 text-dark rounded-full px-5 py-2.5 text-sm font-semibold dark:bg-white/15 dark:text-white">
-          {tag}
-        </p>
+      <div className="mt-4 flex flex-col gap-2">
+        <BlogMeta blog={blog} locale={locale} />
+        <h3 className={`${heading} text-xl leading-snug`}>{blog.title}</h3>
+        <p className={`${summary} line-clamp-2`}>{blog.detail}</p>
+      </div>
+    </Link>
+  );
+}
+
+// The newest post, shown wide at the top of the blog.
+export function FeaturedBlogCard({
+  blog,
+  locale,
+}: {
+  blog: Blog;
+  locale: Locale;
+}) {
+  return (
+    <Link
+      href={getBlogHref(locale, blog.slug)}
+      className="group grid items-center gap-6 lg:grid-cols-5 lg:gap-12"
+    >
+      <div className="overflow-hidden rounded-2xl lg:col-span-3">
+        <Image
+          src={blog.coverImage}
+          alt=""
+          width={800}
+          height={533}
+          preload
+          sizes="(max-width: 1024px) 100vw, 60vw"
+          className={cover}
+        />
+      </div>
+      <div className="flex flex-col gap-3 lg:col-span-2">
+        <BlogMeta blog={blog} locale={locale} />
+        <h2 className={`${heading} lg:text-40 text-2xl leading-tight`}>
+          {blog.title}
+        </h2>
+        <p className={summary}>{blog.detail}</p>
       </div>
     </Link>
   );
