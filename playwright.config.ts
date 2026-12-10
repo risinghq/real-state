@@ -24,7 +24,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `bun run db:migrate && bun run build && bun run start --port ${port}`,
+    command: `bun run db:migrate && bun e2e/reset.ts && bun run build &&bun run start --port ${port}`,
     url: baseURL,
     timeout: 180_000,
     env: {

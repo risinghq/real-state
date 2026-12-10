@@ -1,6 +1,70 @@
 import { expect, test } from "@playwright/test";
 
-import { defaultLocale, localePath } from "../src/i18n/config";
+import { defaultLocale, fill, localePath } from "../src/i18n/config";
+import en from "../src/i18n/en";
+import es from "../src/i18n/es";
+import { formatPrice } from "../src/i18n/format";
+import { adminState } from "./database";
+
+const t = { en, es }[defaultLocale];
+const path = (to: string) => localePath(defaultLocale, to);
+
+test.describe("signed in as an admin", () => {
+  test.use({ storageState: adminState });
+
+  test("a saved listing reaches the prerendered public pages", async ({
+    page,
+  }) => {
+    const name = "Casa del Parque";
+    const publicPath = path("/properties/casa-del-parque");
+    const card = page.getByRole("link", { name });
+    const price = (amount: number) =>
+      page.getByText(formatPrice(defaultLocale, amount)).first();
+    const save = page.getByRole("button", { name: t.editor.save });
+
+    await page.goto(path("/properties"));
+    await expect(card).toHaveCount(0);
+
+    await page.goto(path("/dashboard/listings"));
+    await page.getByRole("link", { name: t.editor.add }).click();
+    const field = (label: string) => page.getByLabel(label, { exact: true });
+    await field(t.editor.name).fill(name);
+    await field(t.editor.reference).fill("E2E-001");
+    await field(t.editor.address).fill("Calle Uno 1");
+    await field(t.editor.district).fill("Miraflores");
+    await field(t.editor.city).fill("Lima");
+    await field(t.editor.price).fill("100000");
+    await field(t.editor.area).fill("120");
+    await field(t.editor.beds).fill("3");
+    await field(t.editor.baths).fill("2");
+    await page
+      .getByLabel(fill(t.editor.images, { max: 20 }))
+      .fill("/images/properties/property1/property1.jpg");
+    await save.click();
+    await expect(
+      page.getByRole("cell", { name: "E2E-001", exact: true }),
+    ).toBeVisible();
+
+    await page.goto(path("/properties"));
+    await card.click();
+    await expect(price(100_000)).toBeVisible();
+
+    await page.goto(path("/dashboard/listings"));
+    await page.getByRole("link", { name: `${t.editor.edit} E2E-001` }).click();
+    await field(t.editor.price).fill("125000");
+    await save.click();
+    await expect(page).toHaveURL(/\/dashboard\/listings$/);
+    await page.goto(publicPath);
+    await expect(price(125_000)).toBeVisible();
+
+    await page.goto(path("/dashboard/listings"));
+    await page.getByRole("link", { name: `${t.editor.edit} E2E-001` }).click();
+    page.once("dialog", (dialog) => void dialog.accept());
+    await page.getByRole("button", { name: t.editor.delete }).click();
+    await expect(page).toHaveURL(/\/dashboard\/listings$/);
+    expect((await page.goto(publicPath))?.status()).toBe(404);
+  });
+});
 
 // The sample listing HM-008 comes from the migrations.
 test("a visitor opens a listing from the properties page", async ({ page }) => {

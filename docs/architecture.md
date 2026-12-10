@@ -23,6 +23,7 @@ before rendering or changing staff data.
 
 Public pages are prerendered at build time, from the listings in the database at
 that moment. A build with no `DATABASE_URL` prerenders a site with no listings.
+A listing saved in the dashboard revalidates every page and the sitemap.
 
 ## Routes
 
@@ -39,13 +40,15 @@ Paths below follow `/[lang]`, and files live under `src/app/[lang]/`.
 
 Protected routes and operations require the data-access layer or Better Auth.
 
-| Route or operation | Implementation                                            | Access check                                  |
-| ------------------ | --------------------------------------------------------- | --------------------------------------------- |
-| `/dashboard`       | `dashboard/page.tsx` and `layout.tsx`                     | `requireStaff()`                              |
-| `/dashboard/staff` | `dashboard/staff/page.tsx`                                | `requireAdmin()`                              |
-| Staff changes      | `dashboard/staff/actions.ts`, `src/lib/staff-commands.ts` | `requireAdmin()`, then Better Auth            |
-| `/change-password` | `change-password/page.tsx`                                | `requireStaff({ allowPasswordChange: true })` |
-| `/api/auth/*`      | `src/app/api/auth/[...all]/route.ts`                      | Better Auth                                   |
+| Route or operation    | Implementation                                                 | Access check                                  |
+| --------------------- | -------------------------------------------------------------- | --------------------------------------------- |
+| `/dashboard`          | `dashboard/page.tsx` and `layout.tsx`                          | `requireStaff()`                              |
+| `/dashboard/listings` | `dashboard/listings/`                                          | `requireStaff()`                              |
+| Listing changes       | `dashboard/listings/actions.ts`, `src/lib/listing-commands.ts` | `requireStaff()`, `requireAdmin()` to delete  |
+| `/dashboard/staff`    | `dashboard/staff/page.tsx`                                     | `requireAdmin()`                              |
+| Staff changes         | `dashboard/staff/actions.ts`, `src/lib/staff-commands.ts`      | `requireAdmin()`, then Better Auth            |
+| `/change-password`    | `change-password/page.tsx`                                     | `requireStaff({ allowPasswordChange: true })` |
+| `/api/auth/*`         | `src/app/api/auth/[...all]/route.ts`                           | Better Auth                                   |
 
 ## Authentication boundary
 
@@ -76,6 +79,7 @@ the database boundary. [Customization](customization.md) lists them.
 | `src/i18n`                               | Languages, dictionaries, and formats                        |
 | `src/content`                            | Testimonials                                                |
 | `src/lib/listings.ts`                    | The read of listings                                        |
+| `src/lib/listing-commands.ts`            | Validated listing writes called by server actions           |
 | `src/lib/auth.ts`                        | Better Auth configuration and hooks                         |
 | `src/lib/access.ts` and `src/lib/dal.ts` | Access decisions, session reads, and redirects              |
 | `src/lib/staff-commands.ts`              | Validated staff operations called by server actions         |

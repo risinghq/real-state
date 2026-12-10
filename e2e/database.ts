@@ -15,11 +15,13 @@ export const adminState = "test-results/admin.json";
 
 export const STAFF = 120;
 
-// Leaves one admin and enough agents for three pages of staff.
-export async function resetStaff() {
+// Leaves the sample listings, one admin and enough agents for three pages of
+// staff.
+export async function resetDatabase() {
   const client = new Client({ connectionString: databaseUrl });
   await client.connect();
   try {
+    await client.query("DELETE FROM listing WHERE id NOT LIKE 'sample-%'");
     await client.query(
       'TRUNCATE "user", session, account, verification, rate_limit CASCADE',
     );
