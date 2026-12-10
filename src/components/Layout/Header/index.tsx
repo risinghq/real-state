@@ -47,7 +47,7 @@ export default function Header({ locale, languageNames, nav, t }: Props) {
 
   return (
     <header
-      className={`fixed z-50 h-24 w-full px-4 py-1 transition-[top] duration-300 lg:px-0 ${sticky ? "top-3" : "top-0"}`}
+      className={`fixed z-50 h-24 w-full px-5 py-1 transition-[top] duration-300 2xl:px-0${sticky ? "top-3" : "top-0"}`}
     >
       <nav
         className={`max-w-8xl container mx-auto flex items-center justify-between gap-2 py-4 transition-[background-color,box-shadow] duration-300 ${sticky ? "dark:bg-dark rounded-full bg-white px-4 shadow-lg" : ""}`}

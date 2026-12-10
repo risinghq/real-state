@@ -25,6 +25,18 @@ the page address.
 The list is ordered newest first, then by reference. The home page shows the
 featured listings in that order, and the first listings when none is featured.
 
+## Search
+
+Visitors filter `/properties` by text, operation, type, district, bedrooms and
+highest price. The text matches the name, address, district, city and reference,
+ignoring accents. The price filter needs an operation whose listings share one
+currency.
+
+The filters are kept in the address, so a link such as
+`/en/properties?operation=rent` opens a filtered list. Filtering runs in the
+browser over the prerendered listings, in
+[`src/lib/listing-search.ts`](../src/lib/listing-search.ts).
+
 ## Photos
 
 "Upload photos" sends JPG, PNG, WebP or AVIF files of up to 15 MB to Vercel Blob
