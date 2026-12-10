@@ -8,8 +8,8 @@ database stores authentication and staff records.
 ## Get started
 
 Install [mise](https://mise.jdx.dev), which provides the tools that
-[`mise.toml`](../mise.toml) pins. Install them and the locked dependencies,
-create the local environment file, and start the development server:
+[`mise.toml`](mise.toml) pins. Install them and the locked dependencies, create
+the local environment file, and start the development server:
 
 ```bash
 mise install
@@ -23,8 +23,14 @@ use sign-in or create the first staff account, configure PostgreSQL and the
 authentication variables in the [configuration guide](docs/configuration.md),
 then follow the [authentication guide](docs/auth.md#the-first-admin).
 
+## Features
+
+- Public pages for properties, property categories, and a Markdown blog.
+- Light and dark themes.
+- A staff dashboard where an admin creates, bans, and resets staff accounts.
+
 ## Documentation
 
 - [Architecture](docs/architecture.md) maps routes, modules, and data ownership.
-- [Manual](docs/README.md) links configuration, deployment, and authentication.
-- [Contributing](CONTRIBUTING.md) lists the checks for changes.
+- [Manual](docs/readme.md) links configuration, deployment, and authentication.
+- [Contributing](.github/CONTRIBUTING.md) lists the checks for changes.

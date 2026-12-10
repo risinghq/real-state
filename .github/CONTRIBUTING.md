@@ -1,8 +1,8 @@
 # Contributing
 
-Read [Architecture](docs/architecture.md) before changing a route,
-authentication boundary, or database table. Use the [manual](docs/README.md) for
-configuration and deployment.
+Read [Architecture](../docs/architecture.md) before changing a route,
+authentication boundary, or database table. Use the [manual](../docs/readme.md)
+for configuration and deployment.
 
 ## Setup
 

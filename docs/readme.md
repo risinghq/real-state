@@ -10,4 +10,4 @@ Use the manual in this order.
    admin.
 
 The [architecture page](architecture.md) owns the route, module, and data map.
-[Contributing](../CONTRIBUTING.md) owns the checks for changes.
+[Contributing](../.github/CONTRIBUTING.md) owns the checks for changes.
