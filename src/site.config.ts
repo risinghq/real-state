@@ -3,9 +3,8 @@ export const site = {
   name: "Homely",
   // Public address, used in the sitemap.
   url: "https://example.com",
-  // Remove a language here to turn it off.
+  // The first language is the default. With only one, URLs have no prefix.
   locales: ["es", "en"],
-  defaultLocale: "es",
   // Number and date formatting for each language.
   intlLocale: { es: "es-US", en: "en-US" },
   currency: "USD",

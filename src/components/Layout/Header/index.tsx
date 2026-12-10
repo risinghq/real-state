@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-import { locales, localePath, type Locale } from "@/i18n/config";
+import { locales, localePath, stripLocale, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { site } from "@/site.config";
 
@@ -22,7 +22,8 @@ type Props = {
 export default function Header({ locale, languageNames, nav, t }: Props) {
   const [sticky, setSticky] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
-  const pathname = usePathname();
+  const path = stripLocale(usePathname());
+  const pathname = localePath(locale, path);
   const menu = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -76,7 +77,7 @@ export default function Header({ locale, languageNames, nav, t }: Props) {
               // A full load, because the root layout sets the page language.
               <a
                 key={other}
-                href={localePath(other, pathname.slice(home.length) || "/")}
+                href={localePath(other, path)}
                 hrefLang={other}
                 lang={other}
                 aria-label={languageNames[other]}

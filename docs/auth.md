@@ -5,7 +5,8 @@ PostgreSQL. Visitors do not create accounts.
 
 ## Sign in
 
-Page paths here follow a language prefix, such as `/es/signin`.
+Page paths here follow a language prefix, such as `/es/signin`. A site with
+[one language](customization.md#languages) has no prefix.
 
 The `/signin` form calls the Better Auth client, which posts to
 `/api/auth/sign-in/email`. `src/app/api/auth/[...all]/route.ts` handles the

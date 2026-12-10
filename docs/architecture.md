@@ -11,7 +11,8 @@ before rendering or changing staff data.
 ```
 
 1. [`src/proxy.ts`](../src/proxy.ts) redirects a path with no language and saves
-   the language of a loaded page in the `locale` cookie.
+   the language of a loaded page in the `locale` cookie. With one language it
+   rewrites the unprefixed path to `app/[lang]` instead.
 2. [`src/app/[lang]/layout.tsx`](../src/app/[lang]/layout.tsx) is the root
    layout. It lists the languages to prerender.
 3. [`src/i18n/server.ts`](../src/i18n/server.ts) reads the language with

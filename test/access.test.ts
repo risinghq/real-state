@@ -5,6 +5,7 @@ import { pathToRegexp } from "next/dist/compiled/path-to-regexp";
 import { NextRequest } from "next/server";
 
 import * as schema from "@/db/schema";
+import { defaultLocale, localePath, locales } from "@/i18n/config";
 import { checkAdmin, checkStaff } from "@/lib/access";
 import { config, proxy } from "@/proxy";
 
@@ -144,29 +145,63 @@ describe("proxy", () => {
     }
   });
 
-  test.each([
-    [{}, "/es/properties?page=2"],
-    [{ "accept-language": "en-GB,es;q=0.5" }, "/en/properties?page=2"],
-    [{ "accept-language": "es;q=0.4,en;q=0.9" }, "/en/properties?page=2"],
-    [{ "accept-language": "fr" }, "/es/properties?page=2"],
-    [{ "accept-language": "es", cookie: "locale=en" }, "/en/properties?page=2"],
-  ])("sends an unprefixed path with %p to %s", (headers, expected) => {
-    expect(target(proxy(request("/properties?page=2", headers)))).toBe(
-      expected,
-    );
+  // One of these two blocks runs, by the number of languages in site.config.ts.
+  describe.skipIf(locales.length === 1)("with two languages", () => {
+    test.each([
+      [{}, localePath(defaultLocale, "/properties?page=2")],
+      [{ "accept-language": "en-GB,es;q=0.5" }, "/en/properties?page=2"],
+      [{ "accept-language": "es;q=0.4,en;q=0.9" }, "/en/properties?page=2"],
+      [{ "accept-language": "es,en;q=0.5" }, "/es/properties?page=2"],
+      [
+        { "accept-language": "fr" },
+        localePath(defaultLocale, "/properties?page=2"),
+      ],
+      [
+        { "accept-language": "es", cookie: "locale=en" },
+        "/en/properties?page=2",
+      ],
+    ])("sends an unprefixed path with %p to %s", (headers, expected) => {
+      expect(target(proxy(request("/properties?page=2", headers)))).toBe(
+        expected,
+      );
+    });
+
+    test("remembers the language of a page load, not of a prefetch", () => {
+      const load = proxy(request("/en", { "sec-fetch-dest": "document" }));
+      expect(load.headers.get("set-cookie")).toContain("locale=en");
+      const prefetch = proxy(request("/en", { "sec-fetch-dest": "empty" }));
+      expect(prefetch.headers.get("set-cookie")).toBeNull();
+    });
   });
 
-  test("remembers the language of a page load, not of a prefetch", () => {
-    const load = proxy(request("/en", { "sec-fetch-dest": "document" }));
-    expect(load.headers.get("set-cookie")).toContain("locale=en");
-    const prefetch = proxy(request("/en", { "sec-fetch-dest": "empty" }));
-    expect(prefetch.headers.get("set-cookie")).toBeNull();
+  describe.skipIf(locales.length > 1)("with one language", () => {
+    test("serves an unprefixed path without a redirect or a cookie", () => {
+      const response = proxy(
+        request("/properties?page=2", { "sec-fetch-dest": "document" }),
+      );
+      expect(response.headers.get("x-middleware-rewrite")).toBe(
+        `http://localhost:3000/${defaultLocale}/properties?page=2`,
+      );
+      expect(target(response)).toBeUndefined();
+      expect(response.headers.get("set-cookie")).toBeNull();
+    });
+
+    test("sends a prefixed path to the unprefixed one", () => {
+      // The disabled language too, so that old links keep working.
+      for (const locale of ["es", "en"]) {
+        expect(target(proxy(request(`/${locale}/properties?page=2`)))).toBe(
+          "/properties?page=2",
+        );
+      }
+    });
   });
 
   test("redirects a request with no session cookie", () => {
-    const response = proxy(request("/en/dashboard/staff"));
+    const response = proxy(
+      request(localePath(defaultLocale, "/dashboard/staff")),
+    );
     expect(response.status).toBe(307);
-    expect(target(response)).toBe("/en/signin");
+    expect(target(response)).toBe(localePath(defaultLocale, "/signin"));
   });
 
   test("lets a request with a session cookie through, in both cookie spellings", () => {
@@ -175,7 +210,9 @@ describe("proxy", () => {
       "__Secure-better-auth.session_token",
     ]) {
       const response = proxy(
-        request("/en/dashboard", { cookie: `${name}=abc` }),
+        request(localePath(defaultLocale, "/dashboard"), {
+          cookie: `${name}=abc`,
+        }),
       );
       expect(response.status).toBe(200);
     }
@@ -183,7 +220,9 @@ describe("proxy", () => {
 
   test("passes a forged cookie, which is why the pages check the session themselves", async () => {
     const forged = "better-auth.session_token=forged";
-    const response = proxy(request("/en/dashboard", { cookie: forged }));
+    const response = proxy(
+      request(localePath(defaultLocale, "/dashboard"), { cookie: forged }),
+    );
     expect(response.status).toBe(200);
     expect(checkStaff(await sessionFor(forged))).toEqual(refused("/signin"));
   });

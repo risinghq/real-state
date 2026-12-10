@@ -4,6 +4,7 @@ import { asc, count, eq, inArray, like, or } from "drizzle-orm";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import * as schema from "@/db/schema";
+import { defaultLocale, fill, localePath } from "@/i18n/config";
 
 import { database, headersFor, signedInAs } from "./harness";
 
@@ -26,13 +27,23 @@ await mock.module("next/navigation", () => ({
   },
 }));
 await mock.module("next/cache", () => ({ revalidatePath() {} }));
-await mock.module("next/root-params", () => ({ lang: async () => "en" }));
+await mock.module("next/root-params", () => ({
+  lang: async () => defaultLocale,
+}));
 
 const { default: StaffPage } =
   await import("@/app/[lang]/dashboard/staff/page");
 const { banStaffAction } = await import("@/app/[lang]/dashboard/staff/actions");
+const { getDictionary } = await import("@/i18n/dictionaries");
 
 const TOTAL = 120;
+
+// The page renders in the site's default language.
+const t = getDictionary(defaultLocale).staff;
+const roleFor = (email: string) => fill(t.roleFor, { email });
+const summary = fill(t.summary, { page: 1, pageCount: 3, total: TOTAL });
+const staffPath = (query = "") =>
+  localePath(defaultLocale, `/dashboard/staff${query}`);
 
 async function render(search: Record<string, string | string[]> = {}) {
   const element = await StaffPage({ searchParams: Promise.resolve(search) });
@@ -40,11 +51,13 @@ async function render(search: Record<string, string | string[]> = {}) {
 }
 
 const emails = (html: string) =>
-  [...html.matchAll(/aria-label="Role for ([^"]+)"/g)].map((m) => m[1]);
+  [...html.matchAll(new RegExp(`aria-label="${roleFor('([^"]+)')}"`, "g"))].map(
+    (m) => m[1],
+  );
 const hrefs = (html: string) =>
   [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&"));
 const rowOf = (html: string, email: string) =>
-  html.split("<tr").find((row) => row.includes(`Role for ${email}`)) ?? "";
+  html.split("<tr").find((row) => row.includes(roleFor(email))) ?? "";
 
 // The database is shared with the other test files, so this file never clears it.
 // It tags the rows it adds with this email domain and deletes only those.
@@ -107,29 +120,26 @@ describe("staff page paging", () => {
 
   test("it shows the total and links to the neighbouring pages", async () => {
     const first = await render();
-    expect(first).toContain(`Page 1 of 3 · ${TOTAL} staff`);
-    expect(hrefs(first)).toContain("/en/dashboard/staff?page=2");
-    expect(first).not.toContain("Previous");
+    expect(first).toContain(summary);
+    expect(hrefs(first)).toContain(staffPath("?page=2"));
+    expect(first).not.toContain(t.previous);
 
     const middle = await render({ page: "2" });
     expect(hrefs(middle)).toEqual(
-      expect.arrayContaining([
-        "/en/dashboard/staff",
-        "/en/dashboard/staff?page=3",
-      ]),
+      expect.arrayContaining([staffPath(), staffPath("?page=3")]),
     );
 
     const lastPage = await render({ page: "3" });
-    expect(lastPage).toContain("Previous");
-    expect(lastPage).not.toContain("Next");
+    expect(lastPage).toContain(t.previous);
+    expect(lastPage).not.toContain(`>${t.next}<`);
   });
 
   test("other search parameters are kept in the paging links", async () => {
     const html = await render({ page: "2", q: "ann", tag: ["a", "b"] });
     expect(hrefs(html)).toEqual(
       expect.arrayContaining([
-        "/en/dashboard/staff?q=ann&tag=a&tag=b",
-        "/en/dashboard/staff?q=ann&tag=a&tag=b&page=3",
+        staffPath("?q=ann&tag=a&tag=b"),
+        staffPath("?q=ann&tag=a&tag=b&page=3"),
       ]),
     );
   });
@@ -144,8 +154,8 @@ describe("staff page paging", () => {
   test("the 120th member is on the last page and can be banned from it", async () => {
     const html = await render({ page: "3" });
     expect(emails(html)).toContain(last.email);
-    expect(rowOf(html, last.email)).toContain(">Ban<");
-    expect(rowOf(html, last.email)).toContain("Active");
+    expect(rowOf(html, last.email)).toContain(`>${t.ban}<`);
+    expect(rowOf(html, last.email)).toContain(t.active);
 
     expect(await banStaffAction({ userId: last.id, reason: "test" })).toEqual({
       ok: true,
@@ -157,20 +167,20 @@ describe("staff page paging", () => {
       .where(eq(schema.user.id, last.id));
     expect(row?.banned).toBe(true);
     const after = rowOf(await render({ page: "3" }), last.email);
-    expect(after).toContain("Banned");
-    expect(after).toContain(">Unban<");
+    expect(after).toContain(t.banned);
+    expect(after).toContain(`>${t.unban}<`);
   });
 
   test("an out-of-range page shows no staff and a link back to page 1", async () => {
     const html = await render({ page: "4" });
     expect(emails(html)).toEqual([]);
-    expect(html).toContain("There is no page 4.");
-    expect(hrefs(html)).toContain("/en/dashboard/staff");
-    expect(html).not.toContain("Next");
+    expect(html).toContain(fill(t.noPage, { page: 4 }));
+    expect(hrefs(html)).toContain(staffPath());
+    expect(html).not.toContain(`>${t.next}<`);
 
     const huge = await render({ page: "99999999999999999999999" });
     expect(emails(huge)).toEqual([]);
-    expect(hrefs(huge)).toContain("/en/dashboard/staff");
+    expect(hrefs(huge)).toContain(staffPath());
   });
 });
 

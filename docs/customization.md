@@ -7,21 +7,20 @@ export const site = {
   name: "Homely",
   url: "https://example.com",
   locales: ["es", "en"],
-  defaultLocale: "es",
   currency: "USD",
   // ...
 };
 ```
 
-| Setting                            | Effect                                                       |
-| ---------------------------------- | ------------------------------------------------------------ |
-| `name`, `phone`, `email`           | Shown across the site.                                       |
-| `address`                          | Shown with the contact details.                              |
-| `url`                              | Base address of the sitemap and social metadata.             |
-| `locales`, `defaultLocale`         | Enabled languages. Remove one from `locales` to turn it off. |
-| `intlLocale`, `currency`           | Number, date, and price formats.                             |
-| `socials`                          | Only the networks with a URL are shown.                      |
-| `heroProperty`, `featuredProperty` | Slugs of the two listings highlighted on the home page.      |
+| Setting                            | Effect                                                  |
+| ---------------------------------- | ------------------------------------------------------- |
+| `name`, `phone`, `email`           | Shown across the site.                                  |
+| `address`                          | Shown with the contact details.                         |
+| `url`                              | Base address of the sitemap and social metadata.        |
+| `locales`                          | Enabled languages, the default first.                   |
+| `intlLocale`, `currency`           | Number, date, and price formats.                        |
+| `socials`                          | Only the networks with a URL are shown.                 |
+| `heroProperty`, `featuredProperty` | Slugs of the two listings highlighted on the home page. |
 
 ## Content
 
@@ -45,8 +44,16 @@ URL, so `markdown/blogs/en/blog_1.mdx` is `/en/blogs/blog_1`.
 
 ## Languages
 
-Every page lives under `/es/` or `/en/`. A URL without a language redirects to
-the visitor's saved choice, then the browser's languages, then `defaultLocale`.
+With two languages, every page lives under `/es/` or `/en/`. A URL without a
+language redirects to the visitor's saved choice, then the browser's languages,
+then the default.
+
+With one language, such as `locales: ["es"]`, URLs have no prefix, the site sets
+no language cookie and shows no language switch. A `/es/` or `/en/` link
+redirects to the same page without the prefix.
+
+Pages are translated when the site is built. A visitor's browser makes no
+request for translations.
 
 The contact form opens the visitor's mail app with a message to `email`. The
 server stores nothing.

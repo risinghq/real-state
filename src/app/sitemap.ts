@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { getPostSlugs } from "@/components/utils/markdown";
 import { properties } from "@/content/properties";
-import { localePath, locales } from "@/i18n/config";
+import { defaultLocale, localePath, locales } from "@/i18n/config";
 import { site } from "@/site.config";
 
 const pages = [
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...pages,
     // Every language has the same posts.
-    ...getPostSlugs(site.defaultLocale).map((slug) => `/blogs/${slug}`),
+    ...getPostSlugs(defaultLocale).map((slug) => `/blogs/${slug}`),
   ];
 
   return paths.flatMap((path) => {

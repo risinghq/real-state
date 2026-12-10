@@ -2,13 +2,43 @@ import { getSessionCookie } from "better-auth/cookies";
 import { type NextRequest, NextResponse } from "next/server";
 
 import {
+  defaultLocale,
   isLocale,
+  isTranslated,
   LOCALE_COOKIE,
   localePath,
+  locales,
   preferredLocale,
 } from "@/i18n/config";
 
+// An optimistic redirect for visitors with no session cookie. It does not prove
+// the session is valid. Pages and actions check with src/lib/dal.ts.
+function signedOut(request: NextRequest, section: string | undefined) {
+  return section === "dashboard" && !getSessionCookie(request);
+}
+
+// URLs carry no language. The pages still live under app/[lang].
+function oneLanguage(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  const [, first] = pathname.split("/");
+
+  // A prefixed link, also one from when the site had more languages.
+  if (isTranslated(first)) {
+    const rest = pathname.slice(first.length + 1) || "/";
+    return NextResponse.redirect(new URL(`${rest}${search}`, request.url));
+  }
+  if (signedOut(request, first)) {
+    return NextResponse.redirect(new URL("/signin", request.url));
+  }
+  const page = pathname === "/" ? "" : pathname;
+  return NextResponse.rewrite(
+    new URL(`/${defaultLocale}${page}${search}`, request.url),
+  );
+}
+
 export function proxy(request: NextRequest) {
+  if (locales.length === 1) return oneLanguage(request);
+
   const { pathname, search } = request.nextUrl;
   const [, first, section] = pathname.split("/");
   const saved = request.cookies.get(LOCALE_COOKIE)?.value;
@@ -23,9 +53,7 @@ export function proxy(request: NextRequest) {
     );
   }
 
-  // An optimistic redirect for visitors with no session cookie. It does not
-  // prove the session is valid. Pages and actions check with src/lib/dal.ts.
-  if (section === "dashboard" && !getSessionCookie(request)) {
+  if (signedOut(request, section)) {
     return NextResponse.redirect(
       new URL(localePath(first, "/signin"), request.url),
     );
