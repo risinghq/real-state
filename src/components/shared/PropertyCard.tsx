@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { Property } from "@/content/properties";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { formatPrice } from "@/i18n/format";
+import { listingBadge, listingLocation, listingPrice } from "@/lib/listing";
 
 export default function PropertyCard({
   property,
@@ -18,8 +18,7 @@ export default function PropertyCard({
   t: Dictionary;
   eager?: boolean;
 }) {
-  const { slug, name, address, city, price, beds, baths, area, images } =
-    property;
+  const { slug, name, beds, baths, area, images } = property;
   const href = localePath(locale, `/properties/${slug}`);
   const facts = [
     { icon: BedDouble, label: t.common.bedrooms, value: beds },
@@ -30,6 +29,9 @@ export default function PropertyCard({
   return (
     <article className="border-dark/10 group hover:shadow-3xl relative rounded-2xl border transition-shadow duration-300 dark:border-white/10 dark:hover:shadow-white/20">
       <div className="overflow-hidden rounded-t-2xl">
+        <p className="text-dark absolute top-6 left-6 z-10 rounded-full bg-white px-4 py-1.5 text-sm font-medium">
+          {listingBadge(t, property)}
+        </p>
         {/* The title below is the accessible link. */}
         <Link href={href} tabIndex={-1} aria-hidden="true" className="block">
           <Image
@@ -53,12 +55,12 @@ export default function PropertyCard({
               <Link href={href}>{name}</Link>
             </h3>
             <p className="text-base font-normal text-black/50 dark:text-white/50">
-              {address}, {city}
+              {listingLocation(property)}
             </p>
           </div>
           <div>
             <span className="text-primary bg-primary/10 inline-block rounded-full px-5 py-2 text-base font-normal tabular-nums">
-              {formatPrice(locale, price)}
+              {listingPrice(locale, t, property)}
             </span>
           </div>
         </div>

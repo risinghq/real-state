@@ -6,14 +6,15 @@ import DotCarousel from "@/components/shared/DotCarousel";
 import SectionHeading from "@/components/shared/SectionHeading";
 import { requireProperty } from "@/content/properties";
 import { fill, localePath } from "@/i18n/config";
-import { formatPrice } from "@/i18n/format";
 import { getI18n } from "@/i18n/server";
+import { listingLocation, listingPrice } from "@/lib/listing";
 import { site } from "@/site.config";
 
 export default async function FeaturedProperty() {
   const { locale, t } = await getI18n();
-  const { name, address, city, price, beds, baths, area, images, description } =
-    requireProperty(site.featuredProperty);
+  const property = requireProperty(site.featuredProperty);
+  const { name, beds, baths, area, images, description, operation } = property;
+  const location = listingLocation(property);
   const facts = [
     { icon: BedDouble, text: `${beds} ${t.common.bedrooms}` },
     { icon: Bath, text: `${baths} ${t.common.bathrooms}` },
@@ -49,15 +50,14 @@ export default async function FeaturedProperty() {
             <SectionHeading badge={t.home.featuredBadge} title={name} />
             <p className="text-dark/50 flex items-center gap-2.5 text-base dark:text-white/50">
               <MapPin size={24} aria-hidden="true" />
-              {address}, {city}
+              {location}
             </p>
           </div>
           <p className="text-dark/50 text-base text-pretty dark:text-white/50">
             {description?.[locale] ??
               fill(t.property.defaultDescription, {
                 name,
-                address,
-                city,
+                location,
                 beds,
                 baths,
                 area,
@@ -85,10 +85,10 @@ export default async function FeaturedProperty() {
             </Link>
             <div>
               <p className="text-dark text-3xl font-medium tabular-nums dark:text-white">
-                {formatPrice(locale, price)}
+                {listingPrice(locale, t, property)}
               </p>
               <p className="text-dark/50 text-base dark:text-white/50">
-                {t.property.discounted}
+                {t.property.priceLabel[operation]}
               </p>
             </div>
           </div>

@@ -37,6 +37,11 @@ export const site = {
 The sample listings, testimonials, and posts are placeholders. A listing page
 shows only the `features` its listing names.
 
+Each listing has a unique `reference`, a `district`, an `operation` (`sale` or
+`rent`) and a `status` (`available`, `reserved` or `closed`, shown as sold or
+rented). A rent's `price` is per month. Set `currency` on a listing priced in
+another currency than the site's, such as `"PEN"`.
+
 `en.ts` defines the shape of a dictionary. `bun run typecheck` fails when
 `es.ts` lacks one of its keys.
 

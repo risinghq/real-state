@@ -16,8 +16,8 @@ import { notFound } from "next/navigation";
 
 import { findProperty, properties } from "@/content/properties";
 import { fill, localePath } from "@/i18n/config";
-import { formatPrice } from "@/i18n/format";
 import { getI18n } from "@/i18n/server";
+import { listingBadge, listingLocation, listingPrice } from "@/lib/listing";
 
 type PropertyProps = { params: Promise<{ slug: string }> };
 
@@ -43,7 +43,7 @@ export async function generateMetadata({
   if (!property) return {};
   return {
     title: property.name,
-    description: `${property.address}, ${property.city}`,
+    description: listingLocation(property),
   };
 }
 
@@ -52,14 +52,13 @@ export default async function PropertyPage({ params }: PropertyProps) {
   if (!property) notFound();
 
   const { locale, t } = await getI18n();
-  const { name, address, city, price, beds, baths, area, images } = property;
-  const location = `${address}, ${city}`;
+  const { name, beds, baths, area, images, operation, reference } = property;
+  const location = listingLocation(property);
   const description =
     property.description?.[locale] ??
     fill(t.property.defaultDescription, {
       name,
-      address,
-      city,
+      location,
       beds,
       baths,
       area,
@@ -78,6 +77,10 @@ export default async function PropertyPage({ params }: PropertyProps) {
         <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
           <div className="grid grid-cols-12 items-end gap-6">
             <div className="col-span-12 lg:col-span-8">
+              <p className="text-primary mb-2 text-base font-medium">
+                {listingBadge(t, property)} ·{" "}
+                {fill(t.property.reference, { reference })}
+              </p>
               <h1 className="lg:text-52 text-40 text-dark font-semibold text-balance dark:text-white">
                 {name}
               </h1>
@@ -185,10 +188,10 @@ export default async function PropertyPage({ params }: PropertyProps) {
             <div className="col-span-12 lg:col-span-4">
               <div className="bg-primary/10 relative isolate overflow-hidden rounded-2xl p-8">
                 <p className="text-dark text-3xl font-medium tabular-nums dark:text-white">
-                  {formatPrice(locale, price)}
+                  {listingPrice(locale, t, property)}
                 </p>
                 <p className="text-dark/50 text-sm dark:text-white/50">
-                  {t.property.discounted}
+                  {t.property.priceLabel[operation]}
                 </p>
                 <Link
                   href={localePath(locale, "/contactus")}

@@ -15,11 +15,19 @@ export type Feature =
 
 export type Property = {
   slug: string;
+  // The code a client quotes when asking about the listing. Unique.
+  reference: string;
   name: string;
+  operation: "sale" | "rent";
+  // "closed" means sold or rented, according to the operation.
+  status: "available" | "reserved" | "closed";
   address: string;
+  district: string;
   city: string;
-  // In site.currency.
+  // Per month for a rent.
   price: number;
+  // ISO 4217 code. Without one, site.currency.
+  currency?: string;
   beds: number;
   baths: number;
   // Square metres.
@@ -49,8 +57,12 @@ const cover = (folder: number) =>
 export const properties: Property[] = [
   {
     slug: "serenity-height-villas",
+    reference: "HM-001",
     name: "Serenity height villas",
+    operation: "sale",
+    status: "available",
     address: "15 S Aurora Ave",
+    district: "Brickell",
     city: "Miami",
     price: 570000,
     beds: 4,
@@ -61,8 +73,12 @@ export const properties: Property[] = [
   },
   {
     slug: "mountain-retreat-villa",
+    reference: "HM-002",
     name: "Mountain retreat villa",
+    operation: "sale",
+    status: "available",
     address: "18 S Aurora Ave",
+    district: "Brickell",
     city: "Miami",
     price: 575000,
     beds: 5,
@@ -73,8 +89,12 @@ export const properties: Property[] = [
   },
   {
     slug: "modern-luxe-villa",
+    reference: "HM-003",
     name: "Modern luxe villa",
+    operation: "sale",
+    status: "available",
     address: "20 S Aurora Ave",
+    district: "Brickell",
     city: "Miami",
     price: 580000,
     beds: 3,
@@ -86,8 +106,12 @@ export const properties: Property[] = [
   },
   {
     slug: "royal-orchid-villas",
+    reference: "HM-004",
     name: "Royal orchid villas",
+    operation: "sale",
+    status: "available",
     address: "12 Emerald Heights",
+    district: "Bel Air",
     city: "Los Angeles",
     price: 590000,
     beds: 6,
@@ -99,8 +123,12 @@ export const properties: Property[] = [
   },
   {
     slug: "grand-vista-villas",
+    reference: "HM-005",
     name: "Grand vista villas",
+    operation: "sale",
+    status: "reserved",
     address: "25 Skyline Boulevard",
+    district: "La Jolla",
     city: "San Diego",
     price: 710000,
     beds: 2,
@@ -111,8 +139,12 @@ export const properties: Property[] = [
   },
   {
     slug: "imperial-pearl-villas",
+    reference: "HM-006",
     name: "Imperial pearl villas",
+    operation: "sale",
+    status: "closed",
     address: "18 Sapphire Bay Road",
+    district: "Port Royal",
     city: "Naples",
     price: 630000,
     beds: 4,
@@ -123,10 +155,14 @@ export const properties: Property[] = [
   },
   {
     slug: "opulent-haven-villas",
+    reference: "HM-007",
     name: "Opulent haven villas",
+    operation: "rent",
+    status: "available",
     address: "22 Ocean Breeze Drive",
+    district: "Point Dume",
     city: "Malibu",
-    price: 620000,
+    price: 6200,
     beds: 6,
     baths: 3,
     area: 180,
@@ -135,10 +171,14 @@ export const properties: Property[] = [
   },
   {
     slug: "elite-crest-villas",
+    reference: "HM-008",
     name: "Elite crest villas",
+    operation: "rent",
+    status: "available",
     address: "10 Palm View Lane",
+    district: "Trousdale Estates",
     city: "Beverly Hills",
-    price: 750000,
+    price: 7500,
     beds: 4,
     baths: 3,
     area: 150,
@@ -147,10 +187,14 @@ export const properties: Property[] = [
   },
   {
     slug: "majestic-bay-villas",
+    reference: "HM-009",
     name: "Majestic bay villas",
+    operation: "rent",
+    status: "closed",
     address: "8 Sunset Cove",
+    district: "South Beach",
     city: "Miami Beach",
-    price: 680000,
+    price: 4800,
     beds: 4,
     baths: 2,
     area: 120,
