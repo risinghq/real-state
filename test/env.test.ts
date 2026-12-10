@@ -54,6 +54,12 @@ describe("start-up check", () => {
     ).toThrow("DATABASE_URL");
   });
 
+  test("a Vercel preview starts without them, for its public pages", () => {
+    expect(() =>
+      assertProductionEnv({ NODE_ENV: "production", VERCEL_ENV: "preview" }),
+    ).not.toThrow();
+  });
+
   test("production starts when both are set", () => {
     expect(() =>
       assertProductionEnv({
