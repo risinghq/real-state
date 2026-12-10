@@ -1,6 +1,7 @@
 import type { Listing } from "@/db/schema";
 import { getI18n } from "@/i18n/server";
 
+import CardGrid from "./CardGrid";
 import PropertyCard from "./PropertyCard";
 
 export default async function PropertyGrid({
@@ -17,18 +18,16 @@ export default async function PropertyGrid({
   }
 
   return (
-    <div className="@container">
-      <div className="grid grid-cols-1 gap-10 @2xl:grid-cols-2 @5xl:grid-cols-3">
-        {properties.map((property, index) => (
-          <PropertyCard
-            key={property.slug}
-            property={property}
-            locale={locale}
-            t={t}
-            eager={aboveFold && index < 3}
-          />
-        ))}
-      </div>
-    </div>
+    <CardGrid>
+      {properties.map((property, index) => (
+        <PropertyCard
+          key={property.slug}
+          property={property}
+          locale={locale}
+          t={t}
+          eager={aboveFold && index < 3}
+        />
+      ))}
+    </CardGrid>
   );
 }

@@ -28,6 +28,7 @@ in the [configuration guide](docs/configuration.md), then follow the
 ## Features
 
 - Public pages for properties, property categories, and a Markdown blog.
+- [Search and filters](docs/listings.md#search) with links that can be shared.
 - Spanish and English, each with its own URLs.
 - One [configuration file](docs/customization.md) for the company's details.
 - Light and dark themes.

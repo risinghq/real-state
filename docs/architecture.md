@@ -83,6 +83,7 @@ the database boundary. [Customization](customization.md) lists them.
 | `src/i18n`                               | Languages, dictionaries, and formats                        |
 | `src/content`                            | Testimonials                                                |
 | `src/lib/listings.ts`                    | The read of listings                                        |
+| `src/lib/listing-search.ts`              | The visitor's search filters, run in the browser            |
 | `src/lib/listing-commands.ts`            | Validated listing writes called by server actions           |
 | `src/lib/enquiries.ts`                   | The read of enquiries                                       |
 | `src/lib/enquiry-commands.ts`            | Validated, rate-limited enquiry writes                      |

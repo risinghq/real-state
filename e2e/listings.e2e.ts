@@ -106,6 +106,40 @@ test("a visitor's enquiry about a listing reaches the dashboard", async ({
   await expect(staff.getByText(t.enquiries.empty)).toBeVisible();
 });
 
+test("a visitor's filters narrow the list and stay in the address", async ({
+  page,
+}) => {
+  await page.goto(path("/properties"));
+  const cards = page.getByRole("article");
+  const search = page.getByRole("searchbox", { name: t.search.label });
+  await expect(cards.first()).toBeVisible();
+  const all = await cards.count();
+
+  await search.pressSequentially("hm-008");
+  await expect(cards).toHaveCount(1);
+  await expect(page).toHaveURL(/\?q=hm-008$/);
+
+  // The search survives a visit to the listing and back.
+  await page.getByRole("link", { name: /Elite crest villas/i }).click();
+  await expect(page).toHaveURL(/\/properties\/elite-crest-villas$/);
+  await page.goBack();
+  await expect(search).toHaveValue("hm-008");
+  await expect(cards).toHaveCount(1);
+
+  await page.getByRole("button", { name: t.search.clear }).click();
+  await expect(cards).toHaveCount(all);
+  await expect(page).toHaveURL(/\/properties$/);
+
+  // A shared address opens filtered.
+  await page.goto(path("/properties?operation=rent"));
+  await expect(
+    page.getByRole("combobox", { name: t.search.operation }),
+  ).toHaveValue("rent");
+  await expect(
+    cards.filter({ hasText: t.property.operation.sale }),
+  ).toHaveCount(0);
+});
+
 test("an unknown listing is a 404", async ({ page }) => {
   const response = await page.goto(
     localePath(defaultLocale, "/properties/no-such-listing"),

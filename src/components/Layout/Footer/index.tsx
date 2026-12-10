@@ -23,7 +23,7 @@ export default async function Footer() {
 
   return (
     <footer className="bg-dark relative z-10">
-      <div className="max-w-8xl container mx-auto px-4 sm:px-6 lg:px-0">
+      <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
         <div className="border-b border-white/10 py-16">
           <div className="grid grid-cols-12 gap-y-6 sm:gap-10">
             <div className="col-span-12 md:col-span-7">
