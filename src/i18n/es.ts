@@ -213,7 +213,8 @@ const es: Dictionary = {
   blog: {
     heading: "Ideas sobre bienes raíces.",
     back: "Volver",
-    cover: "Portada de {title}",
+    readingTime: "{minutes} min de lectura",
+    related: "Sigue leyendo",
   },
   contact: {
     badge: "Contáctanos",

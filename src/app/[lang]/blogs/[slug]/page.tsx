@@ -1,12 +1,18 @@
-import { ArrowLeft, Clock } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { getPost, getPostSlugs } from "@/components/utils/markdown";
+import BlogCard from "@/components/shared/Blog/blogCard";
+import {
+  getPost,
+  getPostSlugs,
+  getReadingMinutes,
+  getRelatedBlogs,
+} from "@/components/utils/markdown";
 import markdownToHtml from "@/components/utils/markdownToHtml";
-import { isLocale, localePath } from "@/i18n/config";
+import { fill, isLocale, localePath } from "@/i18n/config";
 import { formatDate } from "@/i18n/format";
 import { getI18n } from "@/i18n/server";
 
@@ -26,7 +32,7 @@ export async function generateMetadata({
   if (!post) return {};
   return {
     title: post.title,
-    description: post.excerpt,
+    description: post.detail,
     authors: [{ name: post.author }],
   };
 }
@@ -37,73 +43,76 @@ export default async function PostPage({ params }: PostProps) {
   if (!post) notFound();
 
   const content = await markdownToHtml(post.content);
+  const date = post.date.toISOString();
 
   return (
     <main>
       <article>
-        <section className="pt-44! pb-0!">
-          <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
-            <Link
-              href={localePath(locale, "/blogs")}
-              className="bg-primary hover:bg-dark flex w-fit items-center gap-3 rounded-full px-4 py-3 text-white duration-300"
-            >
-              <ArrowLeft size={20} aria-hidden="true" />
-              {t.blog.back}
-            </Link>
-            <h1 className="text-dark md:text-52 text-40 pt-7 leading-[1.2] font-semibold text-balance dark:text-white">
-              {post.title}
-            </h1>
-            <p className="text-xm text-dark mt-5 dark:text-white">
-              {post.detail}
-            </p>
-            <div className="mt-12 flex flex-wrap items-center justify-between gap-6">
-              <div className="flex items-center gap-4">
-                <Image
-                  src={post.authorImage}
-                  alt=""
-                  width={48}
-                  height={48}
-                  className="size-12 rounded-full object-cover"
-                />
-                <span className="text-xm text-dark dark:text-white">
-                  {post.author}
-                </span>
-              </div>
-              <div className="flex items-center gap-7">
-                <div className="text-dark flex items-center gap-4 dark:text-white">
-                  <Clock size={20} aria-hidden="true" />
-                  <time
-                    dateTime={post.date.toISOString()}
-                    className="text-base font-medium"
-                  >
-                    {formatDate(locale, post.date.toISOString())}
-                  </time>
-                </div>
-                <p className="bg-dark/5 text-dark rounded-full px-5 py-2.5 text-sm font-semibold dark:bg-white/15 dark:text-white">
-                  {post.tag}
-                </p>
-              </div>
-            </div>
+        <header className="mx-auto max-w-2xl px-5 pt-36 sm:pt-44">
+          <Link
+            href={localePath(locale, "/blogs")}
+            className="text-dark/60 hover:text-primary -my-2 flex w-fit items-center gap-2 py-2 text-sm font-semibold duration-300 dark:text-white/60"
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            {t.blog.back}
+          </Link>
+          <p className="text-primary mt-8 text-sm font-semibold">{post.tag}</p>
+          <h1 className="text-dark mt-2 text-3xl leading-tight font-semibold text-balance sm:text-5xl dark:text-white">
+            {post.title}
+          </h1>
+          <p className="text-dark/60 mt-4 text-lg text-pretty dark:text-white/60">
+            {post.detail}
+          </p>
+          <div className="mt-8 flex items-center gap-3">
             <Image
-              src={post.coverImage}
+              src={post.authorImage}
               alt=""
-              width={1170}
-              height={766}
-              sizes="(max-width: 1400px) 100vw, 1400px"
-              preload
-              className="mt-12 h-auto w-full rounded-3xl object-cover"
+              width={44}
+              height={44}
+              className="size-11 rounded-full object-cover"
             />
+            <div className="text-sm">
+              <p className="text-dark font-semibold dark:text-white">
+                {post.author}
+              </p>
+              <p className="text-dark/60 dark:text-white/60">
+                <time dateTime={date}>{formatDate(locale, date)}</time>
+                {" · "}
+                {fill(t.blog.readingTime, {
+                  minutes: String(getReadingMinutes(post.content)),
+                })}
+              </p>
+            </div>
           </div>
-        </section>
-        <section className="pt-12!">
-          <div className="max-w-8xl container mx-auto flex justify-center px-5">
-            <div
-              className="blog-details markdown xl:pr-10"
-              dangerouslySetInnerHTML={{ __html: content }}
-            />
-          </div>
-        </section>
+        </header>
+        <div className="mx-auto mt-10 max-w-5xl px-5">
+          <Image
+            src={post.coverImage}
+            alt=""
+            width={984}
+            height={554}
+            sizes="(max-width: 1024px) 100vw, 984px"
+            preload
+            className="aspect-[3/2] w-full rounded-2xl object-cover sm:aspect-video"
+          />
+        </div>
+        <div
+          className="blog-details mx-auto mt-10 max-w-2xl px-5 sm:mt-14"
+          dangerouslySetInnerHTML={{ __html: content }}
+        />
       </article>
+      <section className="pb-24">
+        <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
+          <h2 className="text-dark border-dark/10 mb-8 border-t pt-12 text-2xl font-semibold dark:border-white/15 dark:text-white">
+            {t.blog.related}
+          </h2>
+          <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {getRelatedBlogs(locale, post).map((blog) => (
+              <BlogCard key={blog.slug} blog={blog} locale={locale} />
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
