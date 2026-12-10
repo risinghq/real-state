@@ -4,15 +4,16 @@ import Link from "next/link";
 
 import DotCarousel from "@/components/shared/DotCarousel";
 import SectionHeading from "@/components/shared/SectionHeading";
-import { requireProperty } from "@/content/properties";
 import { fill, localePath } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
-import { listingLocation, listingPrice } from "@/lib/listing";
-import { site } from "@/site.config";
+import { homeListings, listingLocation, listingPrice } from "@/lib/listing";
+import { getListings } from "@/lib/listings";
 
 export default async function FeaturedProperty() {
   const { locale, t } = await getI18n();
-  const property = requireProperty(site.featuredProperty);
+  const { featured: property } = homeListings(await getListings());
+  if (!property) return null;
+
   const { name, beds, baths, area, images, description, operation } = property;
   const location = listingLocation(property);
   const facts = [
@@ -54,7 +55,7 @@ export default async function FeaturedProperty() {
             </p>
           </div>
           <p className="text-dark/50 text-base text-pretty dark:text-white/50">
-            {description?.[locale] ??
+            {description[locale] ??
               fill(t.property.defaultDescription, {
                 name,
                 location,

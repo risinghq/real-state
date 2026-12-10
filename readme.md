@@ -2,26 +2,28 @@
 
 Homely is a website template for real estate companies that work in Spanish,
 English, or both. It serves public property and blog pages and a protected staff
-dashboard. Listings and posts live in the source tree; the database stores
-authentication and staff records.
+dashboard. The database stores listings and staff accounts; posts live in the
+source tree.
 
 ## Get started
 
 Install [mise](https://mise.jdx.dev), which provides the tools that
 [`mise.toml`](mise.toml) pins. Install them and the locked dependencies, create
-the local environment file, and start the development server:
+the local environment file. Set `DATABASE_URL` in it to a PostgreSQL database,
+then apply the migrations and start the development server:
 
 ```bash
 mise install
 bun install --frozen-lockfile
 cp .env.example .env.local
+bun run db:migrate
 bun run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to view the public site. To
-use sign-in or create the first staff account, configure PostgreSQL and the
-authentication variables in the [configuration guide](docs/configuration.md),
-then follow the [authentication guide](docs/auth.md#the-first-admin).
+use sign-in or create the first staff account, set the authentication variables
+in the [configuration guide](docs/configuration.md), then follow the
+[authentication guide](docs/auth.md#the-first-admin).
 
 ## Features
 

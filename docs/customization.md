@@ -12,21 +12,20 @@ export const site = {
 };
 ```
 
-| Setting                            | Effect                                                  |
-| ---------------------------------- | ------------------------------------------------------- |
-| `name`, `phone`, `email`           | Shown across the site.                                  |
-| `address`                          | Shown with the contact details.                         |
-| `url`                              | Base address of the sitemap and social metadata.        |
-| `locales`                          | Enabled languages, the default first.                   |
-| `intlLocale`, `currency`           | Number, date, and price formats.                        |
-| `socials`                          | Only the networks with a URL are shown.                 |
-| `heroProperty`, `featuredProperty` | Slugs of the two listings highlighted on the home page. |
+| Setting                  | Effect                                           |
+| ------------------------ | ------------------------------------------------ |
+| `name`, `phone`, `email` | Shown across the site.                           |
+| `address`                | Shown with the contact details.                  |
+| `url`                    | Base address of the sitemap and social metadata. |
+| `locales`                | Enabled languages, the default first.            |
+| `intlLocale`, `currency` | Number, date, and price formats.                 |
+| `socials`                | Only the networks with a URL are shown.          |
 
 ## Content
 
 | Content      | Location                                                            |
 | ------------ | ------------------------------------------------------------------- |
-| Listings     | [`src/content/properties.ts`](../src/content/properties.ts)         |
+| Listings     | The `listing` table, defined in [`schema.ts`](../src/db/schema.ts)  |
 | Testimonials | [`src/content/testimonials.ts`](../src/content/testimonials.ts)     |
 | Page text    | [`src/i18n/es.ts`](../src/i18n/es.ts), [`en.ts`](../src/i18n/en.ts) |
 | Blog posts   | `markdown/blogs/es/`, `markdown/blogs/en/`                          |
@@ -41,6 +40,10 @@ Each listing has a unique `reference`, a `district`, an `operation` (`sale` or
 `rent`) and a `status` (`available`, `reserved` or `closed`, shown as sold or
 rented). A rent's `price` is per month. Set `currency` on a listing priced in
 another currency than the site's, such as `"PEN"`.
+
+The home page highlights listings marked `featured`, in list order, and falls
+back to the first listings. The list is ordered newest first, then by
+`reference`.
 
 `en.ts` defines the shape of a dictionary. `bun run typecheck` fails when
 `es.ts` lacks one of its keys.

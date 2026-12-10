@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
+    "vercel-build": "bun run db:migrate && next build",
     "start": "next start",
     "lint": "oxlint --deny-warnings && oxfmt --check .",
     "typecheck": "next typegen && tsc --noEmit",
