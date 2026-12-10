@@ -1,5 +1,6 @@
-import { properties, type Category } from "@/content/properties";
+import type { Category } from "@/db/schema";
 import { getI18n } from "@/i18n/server";
+import { getListings } from "@/lib/listings";
 
 import HeroSub from "./HeroSub";
 import PropertyGrid from "./PropertyGrid";
@@ -22,6 +23,7 @@ export default async function CategoryPage({
   category: Category;
 }) {
   const { t } = await getI18n();
+  const listings = await getListings();
 
   return (
     <main>
@@ -34,7 +36,7 @@ export default async function CategoryPage({
         <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
           <PropertyGrid
             aboveFold
-            properties={properties.filter((property) =>
+            properties={listings.filter((property) =>
               property.categories.includes(category),
             )}
           />

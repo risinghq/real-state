@@ -2,7 +2,7 @@ import { ArrowRight, Bath, BedDouble, Maximize } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import type { Property } from "@/content/properties";
+import type { Listing } from "@/db/schema";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { listingBadge, listingLocation, listingPrice } from "@/lib/listing";
@@ -13,7 +13,7 @@ export default function PropertyCard({
   t,
   eager = false,
 }: {
-  property: Property;
+  property: Listing;
   locale: Locale;
   t: Dictionary;
   eager?: boolean;

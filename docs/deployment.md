@@ -5,24 +5,21 @@ Homely runs as a Next.js production server with PostgreSQL as its database.
 ## Vercel
 
 Set `DATABASE_URL`, `BETTER_AUTH_SECRET`, and `BETTER_AUTH_URL` in the Vercel
-project. Set the first two for Preview when the preview serves signed-in pages.
-Use the preview URL for `BETTER_AUTH_URL` when the preview needs auth redirects.
+project. Set the first two for Preview, on a database of its own, when the
+preview serves listings or signed-in pages. Use the preview URL for
+`BETTER_AUTH_URL` when the preview needs auth redirects. A Vercel build runs the
+`vercel-build` script, which applies the committed migrations and then builds.
 See [Configuration](configuration.md) for the environment contract.
 
 ## Release
 
-Install the locked dependencies and verify the production build:
+Outside Vercel, install the locked dependencies, apply the committed migrations,
+then build and start. The build reads the listings, so it needs `DATABASE_URL`:
 
 ```bash
 bun install --frozen-lockfile
-bun run build
-```
-
-Apply the committed migrations to the configured database before starting the
-new server:
-
-```bash
 bun run db:migrate
+bun run build
 bun run start
 ```
 

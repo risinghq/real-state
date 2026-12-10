@@ -17,7 +17,4 @@ export const site = {
     Instagram: "",
     X: "",
   },
-  // Property slugs from src/content/properties.ts.
-  heroProperty: "royal-orchid-villas",
-  featuredProperty: "modern-luxe-villa",
 } as const;

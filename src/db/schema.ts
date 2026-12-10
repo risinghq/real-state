@@ -7,7 +7,66 @@ import {
   boolean,
   integer,
   index,
+  jsonb,
 } from "drizzle-orm/pg-core";
+
+import type { Locale } from "@/i18n/config";
+
+export type Operation = "sale" | "rent";
+// "closed" means sold or rented, according to the operation.
+export type ListingStatus = "available" | "reserved" | "closed";
+export type Category = "residential" | "luxury" | "apartment" | "office";
+export type Feature =
+  | "pool"
+  | "parking"
+  | "garden"
+  | "terrace"
+  | "security"
+  | "elevator"
+  | "furnished"
+  | "airConditioning";
+
+export const listing = pgTable("listing", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  slug: text("slug").notNull().unique(),
+  // The code a client quotes when asking about the listing.
+  reference: text("reference").notNull().unique(),
+  name: text("name").notNull(),
+  operation: text("operation").$type<Operation>().notNull(),
+  status: text("status").$type<ListingStatus>().default("available").notNull(),
+  address: text("address").notNull(),
+  district: text("district").notNull(),
+  city: text("city").notNull(),
+  // Per month for a rent.
+  price: integer("price").notNull(),
+  // ISO 4217 code. Without one, site.currency.
+  currency: text("currency"),
+  beds: integer("beds").notNull(),
+  baths: integer("baths").notNull(),
+  // Square metres.
+  area: integer("area").notNull(),
+  // Paths or URLs. The first one is the cover.
+  images: text("images").array().$type<[string, ...string[]]>().notNull(),
+  categories: text("categories").array().$type<Category[]>().notNull(),
+  // The page lists only these, so name only what the property has.
+  features: text("features").array().$type<Feature[]>().default([]).notNull(),
+  // Without one, the page describes the property from its facts.
+  description: jsonb("description")
+    .$type<Partial<Record<Locale, string>>>()
+    .default({})
+    .notNull(),
+  // Shown in the large places of the home page.
+  featured: boolean("featured").default(false).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date())
+    .notNull(),
+});
+
+export type Listing = typeof listing.$inferSelect;
 
 export const user = pgTable("user", {
   id: text("id").primaryKey(),

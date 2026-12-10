@@ -3,6 +3,10 @@ export type Env = Record<string, string | undefined>;
 const isBuild = (env: Env) => env.NEXT_PHASE === "phase-production-build";
 const isProduction = (env: Env) => env.NODE_ENV === "production";
 
+// A build, as in CI, or a Vercel preview with no database shows no listings.
+export const servesWithoutDatabase = (env: Env) =>
+  !env.DATABASE_URL?.trim() && (isBuild(env) || env.VERCEL_ENV === "preview");
+
 // `next build` imports route modules to collect page data, so a production
 // build must not need runtime secrets. The build process never serves
 // requests. The value is random per process, so a server that is started with

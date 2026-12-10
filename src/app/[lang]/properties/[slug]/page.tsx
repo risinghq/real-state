@@ -14,10 +14,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { findProperty, properties } from "@/content/properties";
 import { fill, localePath } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { listingBadge, listingLocation, listingPrice } from "@/lib/listing";
+import { getListing, getListings } from "@/lib/listings";
 
 type PropertyProps = { params: Promise<{ slug: string }> };
 
@@ -32,14 +32,14 @@ const featureIcons = {
   airConditioning: AirVent,
 };
 
-export function generateStaticParams() {
-  return properties.map(({ slug }) => ({ slug }));
+export async function generateStaticParams() {
+  return (await getListings()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PropertyProps): Promise<Metadata> {
-  const property = findProperty((await params).slug);
+  const property = await getListing((await params).slug);
   if (!property) return {};
   return {
     title: property.name,
@@ -48,14 +48,14 @@ export async function generateMetadata({
 }
 
 export default async function PropertyPage({ params }: PropertyProps) {
-  const property = findProperty((await params).slug);
+  const property = await getListing((await params).slug);
   if (!property) notFound();
 
   const { locale, t } = await getI18n();
   const { name, beds, baths, area, images, operation, reference } = property;
   const location = listingLocation(property);
   const description =
-    property.description?.[locale] ??
+    property.description[locale] ??
     fill(t.property.defaultDescription, {
       name,
       location,
@@ -115,16 +115,18 @@ export default async function PropertyPage({ params }: PropertyProps) {
                 className="h-540 w-full rounded-2xl object-cover"
               />
             </div>
-            <div className="relative hidden lg:col-span-4 lg:block">
-              <Image
-                src={images[1]}
-                alt={photo(1)}
-                width={460}
-                height={260}
-                sizes="33vw"
-                className="h-full w-full rounded-2xl object-cover"
-              />
-            </div>
+            {images[1] && (
+              <div className="relative hidden lg:col-span-4 lg:block">
+                <Image
+                  src={images[1]}
+                  alt={photo(1)}
+                  width={460}
+                  height={260}
+                  sizes="33vw"
+                  className="h-full w-full rounded-2xl object-cover"
+                />
+              </div>
+            )}
             {images.slice(2, 4).map((image, index) => (
               <div key={image} className="col-span-6 lg:col-span-2">
                 <Image
@@ -146,7 +148,7 @@ export default async function PropertyPage({ params }: PropertyProps) {
               <p className="text-dark text-xm my-8 max-w-[65ch] text-pretty dark:text-white">
                 {description}
               </p>
-              {property.features && (
+              {property.features.length > 0 && (
                 <div className="border-dark/5 mb-8 border-t pt-8 dark:border-white/15">
                   <h2 className="text-dark text-xl font-medium dark:text-white">
                     {t.property.offersTitle}

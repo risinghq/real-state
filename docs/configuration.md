@@ -11,9 +11,8 @@ Copy the example file before starting the development server:
 cp .env.example .env.local
 ```
 
-The local file is ignored by Git. The public site can start with the example
-values, but sign-in, migrations, and first-admin setup require a reachable
-PostgreSQL database.
+The local file is ignored by Git. Listings, sign-in, migrations, and first-admin
+setup require a reachable PostgreSQL database.
 
 Remove `SEED_ADMIN_PASSWORD` from the environment after the first admin is
 created.
@@ -38,6 +37,6 @@ The server requires `BETTER_AUTH_SECRET` and `DATABASE_URL` when
 exits when either is missing.
 
 A Vercel production build checks the same variables in `next.config.ts`. A
-Vercel preview needs neither to serve the public pages; signing in there needs
-both. `BETTER_AUTH_URL` is not validated, so set it to the URL that users will
-visit.
+Vercel preview needs neither to serve the public pages, which then show no
+listings; signing in there needs both. `BETTER_AUTH_URL` is not validated, so
+set it to the URL that users will visit.

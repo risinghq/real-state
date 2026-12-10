@@ -32,6 +32,9 @@ export const client = new PGlite();
 export const database = drizzle(client, { schema });
 await applyMigrations(client);
 
+// Server modules load under `bun test`, whichever test file runs first.
+await mock.module("server-only", () => ({}));
+
 // The app's own `auth` singleton (src/lib/auth.ts) is built from "@/db". Point
 // that at PGlite, so the real server actions and the real route handler run
 // against this database. No test can reach a pg pool.

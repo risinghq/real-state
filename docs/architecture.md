@@ -17,10 +17,12 @@ before rendering or changing staff data.
    layout. It lists the languages to prerender.
 3. [`src/i18n/server.ts`](../src/i18n/server.ts) reads the language with
    `next/root-params` and returns its dictionary.
-4. The page reads [`src/content/`](../src/content) and renders on the server.
+4. The page reads its listings through
+   [`src/lib/listings.ts`](../src/lib/listings.ts) and renders on the server.
    Client components receive only the strings they show.
 
-Public pages are prerendered at build time.
+Public pages are prerendered at build time, from the listings in the database at
+that moment. A build with no `DATABASE_URL` prerenders a site with no listings.
 
 ## Routes
 
@@ -29,7 +31,7 @@ Paths below follow `/[lang]`, and files live under `src/app/[lang]/`.
 | Route                                                                  | Content                     |
 | ---------------------------------------------------------------------- | --------------------------- |
 | `/`                                                                    | `src/components/Home`       |
-| `/properties`, `/properties/[slug]`                                    | `src/content/properties.ts` |
+| `/properties`, `/properties/[slug]`                                    | `src/lib/listings.ts`       |
 | `/residential-homes`, `/luxury-villa`, `/apartments`, `/office-spaces` | Listings by category        |
 | `/blogs`, `/blogs/[slug]`                                              | `markdown/blogs/<language>` |
 | `/contactus`                                                           | `src/site.config.ts`        |
@@ -58,12 +60,12 @@ password rules.
 ## Data ownership
 
 `src/db/index.ts` creates the PostgreSQL pool and passes it to Drizzle.
-`src/db/schema.ts` owns the Better Auth tables: `user`, `session`, `account`,
-`verification`, and `rate_limit`. The committed SQL in `drizzle/` is applied by
-`scripts/migrate.ts`.
+`src/db/schema.ts` owns the `listing` table and the Better Auth tables: `user`,
+`session`, `account`, `verification`, and `rate_limit`. The committed SQL in
+`drizzle/`, including the sample listings, is applied by `scripts/migrate.ts`.
 
-Listings, testimonials, page text, and blog posts are files in the source tree,
-outside the database boundary. [Customization](customization.md) lists them.
+Testimonials, page text, and blog posts are files in the source tree, outside
+the database boundary. [Customization](customization.md) lists them.
 
 ## Module map
 
@@ -72,7 +74,8 @@ outside the database boundary. [Customization](customization.md) lists them.
 | `src/app`                                | Routes, layouts, pages, server actions, and the auth route  |
 | `src/components`                         | Rendered page and UI components                             |
 | `src/i18n`                               | Languages, dictionaries, and formats                        |
-| `src/content`                            | Listings and testimonials                                   |
+| `src/content`                            | Testimonials                                                |
+| `src/lib/listings.ts`                    | The read of listings                                        |
 | `src/lib/auth.ts`                        | Better Auth configuration and hooks                         |
 | `src/lib/access.ts` and `src/lib/dal.ts` | Access decisions, session reads, and redirects              |
 | `src/lib/staff-commands.ts`              | Validated staff operations called by server actions         |

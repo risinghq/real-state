@@ -1,10 +1,11 @@
 import PropertyGrid from "@/components/shared/PropertyGrid";
 import SectionHeading from "@/components/shared/SectionHeading";
-import { properties } from "@/content/properties";
 import { getI18n } from "@/i18n/server";
+import { getListings } from "@/lib/listings";
 
 export default async function Properties() {
   const { t } = await getI18n();
+  const listings = await getListings();
 
   return (
     <section>
@@ -15,7 +16,7 @@ export default async function Properties() {
           text={t.home.listingText}
           className="mb-16 items-center text-center"
         />
-        <PropertyGrid properties={properties.slice(0, 6)} />
+        <PropertyGrid properties={listings.slice(0, 6)} />
       </div>
     </section>
   );

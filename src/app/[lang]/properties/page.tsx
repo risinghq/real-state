@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 import HeroSub from "@/components/shared/HeroSub";
 import PropertyGrid from "@/components/shared/PropertyGrid";
-import { properties } from "@/content/properties";
 import { getI18n } from "@/i18n/server";
+import { getListings } from "@/lib/listings";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -22,7 +22,7 @@ export default async function PropertiesPage() {
       />
       <section className="pt-0!">
         <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
-          <PropertyGrid properties={properties} aboveFold />
+          <PropertyGrid properties={await getListings()} aboveFold />
         </div>
       </section>
     </main>
