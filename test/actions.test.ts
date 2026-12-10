@@ -16,10 +16,9 @@ import {
 
 // These tests call the real server actions and the real route handler. Only the
 // pieces that need Next's request scope are stubbed, the way Next behaves inside
-// a request: headers() returns the request's headers, redirect() throws, and
-// server-only stops throwing. revalidatePath() throws outside a request, so it
-// is stubbed to record its calls. Better Auth, the data access layer and the
-// database are all real.
+// a request: headers() returns the request's headers and redirect() throws.
+// revalidatePath() throws outside a request, so it is stubbed to record its
+// calls. Better Auth, the data access layer and the database are all real.
 
 const request = { headers: new Headers() };
 const revalidated: string[] = [];
@@ -30,7 +29,6 @@ class Redirect extends Error {
   }
 }
 
-await mock.module("server-only", () => ({}));
 await mock.module("next/headers", () => ({
   headers: async () => request.headers,
   cookies: async () => ({ set() {}, get() {}, getAll: () => [] }),

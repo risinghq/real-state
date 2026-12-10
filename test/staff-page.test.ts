@@ -13,7 +13,6 @@ import { database, headersFor, signedInAs } from "./harness";
 
 const request = { headers: new Headers() };
 
-await mock.module("server-only", () => ({}));
 await mock.module("next/headers", () => ({
   headers: async () => request.headers,
   cookies: async () => ({ set() {}, get() {}, getAll: () => [] }),
