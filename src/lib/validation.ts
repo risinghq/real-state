@@ -58,11 +58,13 @@ const MAX_INTEGER = 2_147_483_647;
 const MAX_ROOMS = 100;
 // A file under public/. "//host/x" would load another site's image.
 const LOCAL_PATH = /^\/(?!\/)\S+$/;
-const UPLOADED = new RegExp(
-  `^https://[a-z0-9]+\\.${PHOTO_HOST.replaceAll(".", "\\.")}/\\S+$`,
-);
+function isUploaded(address: string): boolean {
+  if (/\s/.test(address) || !URL.canParse(address)) return false;
+  const { protocol, hostname } = new URL(address);
+  return protocol === "https:" && hostname.endsWith(`.${PHOTO_HOST}`);
+}
 const isPhotoAddress = (path: string | null): path is string =>
-  path !== null && (LOCAL_PATH.test(path) || UPLOADED.test(path));
+  path !== null && (LOCAL_PATH.test(path) || isUploaded(path));
 
 function integer(value: unknown, min: number, max: number): number | null {
   return typeof value === "number" &&
