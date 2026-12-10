@@ -1,13 +1,13 @@
 # Contributing
 
-Read [Architecture](architecture.md) before changing a route, authentication
-boundary, or database table. Use the [manual](docs/readme.md) for configuration
-and deployment.
+Read [Architecture](../docs/architecture.md) before changing a route,
+authentication boundary, or database table. Use the [manual](../docs/readme.md)
+for configuration and deployment.
 
 ## Setup
 
-[mise](https://mise.jdx.dev) installs the tools that [`mise.toml`](mise.toml)
-pins. The project commands are the scripts in [`package.json`](package.json).
+[mise](https://mise.jdx.dev) installs the tools that [`mise.toml`](../mise.toml)
+pins. The project commands are the scripts in [`package.json`](../package.json).
 Install the tools, then the locked dependencies:
 
 ```bash

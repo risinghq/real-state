@@ -23,8 +23,14 @@ use sign-in or create the first staff account, configure PostgreSQL and the
 authentication variables in the [configuration guide](docs/configuration.md),
 then follow the [authentication guide](docs/auth.md#the-first-admin).
 
+## Features
+
+- Public pages for properties, property categories, and a Markdown blog.
+- Light and dark themes.
+- A staff dashboard where an admin creates, bans, and resets staff accounts.
+
 ## Documentation
 
-- [Architecture](architecture.md) maps routes, modules, and data ownership.
+- [Architecture](docs/architecture.md) maps routes, modules, and data ownership.
 - [Manual](docs/readme.md) links configuration, deployment, and authentication.
-- [Contributing](CONTRIBUTING.md) lists the checks for changes.
+- [Contributing](.github/CONTRIBUTING.md) lists the checks for changes.

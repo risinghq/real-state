@@ -46,8 +46,8 @@ The sign-in request follows this path:
 /signin -> Better Auth client -> /api/auth/sign-in/email -> session in PostgreSQL
 ```
 
-The [authentication manual](docs/auth.md) owns roles, sessions, staff
-operations, and password rules.
+The [authentication manual](auth.md) owns roles, sessions, staff operations, and
+password rules.
 
 ## Data ownership
 
