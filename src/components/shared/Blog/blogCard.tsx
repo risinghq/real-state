@@ -12,9 +12,11 @@ export function getBlogHref(locale: Locale, slug: string | undefined) {
 export default function BlogCard({
   blog,
   locale,
+  eager = false,
 }: {
   blog: Blog;
   locale: Locale;
+  eager?: boolean;
 }) {
   const { title, coverImage, date, slug, tag } = blog;
   return (
@@ -25,6 +27,7 @@ export default function BlogCard({
           alt=""
           width={440}
           height={380}
+          loading={eager ? "eager" : "lazy"}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="aspect-[190/163] w-full object-cover duration-300 motion-safe:transition-transform motion-safe:group-hover:scale-105"
         />

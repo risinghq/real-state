@@ -11,10 +11,12 @@ export default function PropertyCard({
   property,
   locale,
   t,
+  eager = false,
 }: {
   property: Property;
   locale: Locale;
   t: Dictionary;
+  eager?: boolean;
 }) {
   const { slug, name, address, city, price, beds, baths, area, images } =
     property;
@@ -35,6 +37,7 @@ export default function PropertyCard({
             alt=""
             width={440}
             height={300}
+            loading={eager ? "eager" : "lazy"}
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
             className="aspect-[22/15] w-full rounded-t-2xl object-cover duration-300 group-hover:brightness-75 motion-safe:transition-[scale,filter] motion-safe:group-hover:scale-105"
           />

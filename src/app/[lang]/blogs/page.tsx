@@ -22,8 +22,13 @@ export default async function BlogsPage() {
       />
       <section className="pt-0!">
         <div className="max-w-8xl container mx-auto grid grid-cols-1 gap-12 px-5 sm:grid-cols-2 lg:grid-cols-3 2xl:px-0">
-          {getBlogs(locale).map((blog) => (
-            <BlogCard key={blog.slug} blog={blog} locale={locale} />
+          {getBlogs(locale).map((blog, index) => (
+            <BlogCard
+              key={blog.slug}
+              blog={blog}
+              locale={locale}
+              eager={index < 3}
+            />
           ))}
         </div>
       </section>

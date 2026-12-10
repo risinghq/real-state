@@ -22,7 +22,7 @@ export default async function PropertiesPage() {
       />
       <section className="pt-0!">
         <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
-          <PropertyGrid properties={properties} />
+          <PropertyGrid properties={properties} aboveFold />
         </div>
       </section>
     </main>

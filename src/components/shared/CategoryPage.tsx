@@ -33,6 +33,7 @@ export default async function CategoryPage({
       <section className="pt-0!">
         <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
           <PropertyGrid
+            aboveFold
             properties={properties.filter((property) =>
               property.categories.includes(category),
             )}
