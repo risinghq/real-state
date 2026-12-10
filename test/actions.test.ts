@@ -1,5 +1,5 @@
 import { mock } from "bun:test";
-import { describe, expect, test } from "bun:test";
+import { afterAll, beforeEach, describe, expect, test } from "bun:test";
 
 import { eq } from "drizzle-orm";
 
@@ -46,6 +46,7 @@ await mock.module("next/cache", () => ({
 }));
 
 // Imported after the stubs, so the actions see them.
+const photos = await import("@/app/api/photos/route");
 const listingActions = await import("@/app/[lang]/dashboard/listings/actions");
 const actions =
   (await import("@/app/[lang]/dashboard/staff/actions")) as Record<
@@ -340,6 +341,49 @@ describe("listing actions, called for real", () => {
       await refusal(() => listingActions.deleteListingAction({ id: SAMPLE })),
     ).toBe("/dashboard");
     expect(await sample()).toHaveLength(1);
+  });
+});
+
+function askToUpload(pathname: string) {
+  return photos.POST(
+    new Request("http://localhost/api/photos", {
+      method: "POST",
+      body: JSON.stringify({
+        type: "blob.generate-client-token",
+        payload: { pathname, multipart: false, clientPayload: null },
+      }),
+    }),
+  );
+}
+
+describe("the photo upload route, called for real", () => {
+  // Signing is local, so a made-up store token is enough.
+  const saved = process.env.BLOB_READ_WRITE_TOKEN;
+  beforeEach(() => {
+    process.env.BLOB_READ_WRITE_TOKEN = "vercel_blob_rw_store_madeupsecret";
+  });
+  afterAll(() => {
+    process.env.BLOB_READ_WRITE_TOKEN = saved ?? "";
+  });
+
+  test("signs an upload for staff only", async () => {
+    as(null);
+    expect(await refusal(() => askToUpload("listings/photo.jpg"))).toBe(
+      "/signin",
+    );
+
+    as((await signedInAs("agent")).cookie);
+    const response = await askToUpload("listings/photo.jpg");
+    expect(response.status).toBe(200);
+    expect(await response.json()).toHaveProperty("clientToken");
+  });
+
+  test("signs nothing outside the listings folder or with no store", async () => {
+    as((await signedInAs("agent")).cookie);
+    expect((await askToUpload("other/photo.jpg")).status).toBe(400);
+
+    process.env.BLOB_READ_WRITE_TOKEN = "";
+    expect((await askToUpload("listings/photo.jpg")).status).toBe(404);
   });
 });
 
