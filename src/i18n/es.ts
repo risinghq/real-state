@@ -100,31 +100,19 @@ const es: Dictionary = {
   property: {
     discounted: "Precio de venta",
     detailsTitle: "Detalles de la propiedad",
-    highlights: [
-      {
-        title: "Detalles de la propiedad",
-        text: "Una de las pocas casas de la zona con piscina privada.",
-      },
-      {
-        title: "Acceso inteligente",
-        text: "Ingresa con un teclado digital moderno.",
-      },
-      {
-        title: "Ahorro de energía",
-        text: "Construida con funciones sostenibles e inteligentes.",
-      },
-    ],
     defaultDescription:
       "{name} está en {address}, {city}. Tiene {beds} dormitorios, {baths} baños y {area} m² de área. Escríbenos para coordinar una visita.",
     offersTitle: "Lo que ofrece esta propiedad",
-    offers: [
-      "Hogar inteligente",
-      "Ambientes amplios",
-      "Eficiencia energética",
-      "Luz natural",
-      "Sistemas de seguridad",
-      "Áreas al aire libre",
-    ],
+    features: {
+      pool: "Piscina",
+      parking: "Estacionamiento",
+      garden: "Jardín",
+      terrace: "Terraza",
+      security: "Seguridad",
+      elevator: "Ascensor",
+      furnished: "Amoblado",
+      airConditioning: "Aire acondicionado",
+    },
     map: "Mapa de {address}",
     photo: "Foto {number} de {name}",
   },

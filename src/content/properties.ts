@@ -3,6 +3,16 @@ import type { Locale } from "@/i18n/config";
 
 export type Category = "residential" | "luxury" | "apartment" | "office";
 
+export type Feature =
+  | "pool"
+  | "parking"
+  | "garden"
+  | "terrace"
+  | "security"
+  | "elevator"
+  | "furnished"
+  | "airConditioning";
+
 export type Property = {
   slug: string;
   name: string;
@@ -17,6 +27,8 @@ export type Property = {
   // Four photos under public/. The first one is the cover.
   images: [string, string, string, string];
   categories: Category[];
+  // The page lists only these, so name only what the property has.
+  features?: Feature[];
   // Without one, the page describes the property from its facts.
   description?: Partial<Record<Locale, string>>;
 };
@@ -70,6 +82,7 @@ export const properties: Property[] = [
     area: 180,
     images: gallery(3),
     categories: ["residential", "office"],
+    features: ["pool", "parking", "garden", "security"],
   },
   {
     slug: "royal-orchid-villas",
@@ -82,6 +95,7 @@ export const properties: Property[] = [
     area: 200,
     images: gallery(4),
     categories: ["luxury"],
+    features: ["pool", "terrace", "airConditioning"],
   },
   {
     slug: "grand-vista-villas",
