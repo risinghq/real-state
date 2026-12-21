@@ -5,7 +5,7 @@ Start with [`src/site.config.ts`](../src/site.config.ts):
 ```ts
 export const site = {
   name: "Homely",
-  url: "https://example.com",
+  url: "https://your-domain.com",
   locales: ["es", "en"],
   currency: "USD",
   // ...
@@ -17,7 +17,7 @@ export const site = {
 | `name`, `phone`, `email` | Shown across the site.                           |
 | `address`                | Shown with the contact details.                  |
 | `whatsapp`               | Number of the listing pages' WhatsApp button.    |
-| `url`                    | Base address of the sitemap and social metadata. |
+| `url`                    | Public address in the sitemap and link previews. |
 | `locales`                | Enabled languages, the default first.            |
 | `intlLocale`, `currency` | Number, date, and price formats.                 |
 | `socials`                | Only the networks with a URL are shown.          |

@@ -23,7 +23,8 @@ before rendering or changing staff data.
 
 Public pages are prerendered at build time, from the listings in the database at
 that moment. A build with no `DATABASE_URL` prerenders a site with no listings.
-A listing saved in the dashboard revalidates every page and the sitemap.
+A listing saved in the dashboard revalidates every page, the share images and
+the sitemap.
 
 ## Routes
 
@@ -41,6 +42,22 @@ Paths below follow `/[lang]`, and files live under `src/app/[lang]/`.
 | `/account`                                                             | Visitor sign-in and account |
 | `/unsubscribe`                                                         | Stops email alerts          |
 | `/privacy`, `/cookies`                                                 | Legal text from `src/i18n`  |
+
+`/share/<language>/home.jpg` and `/share/<language>/listings/<slug>.jpg` are the
+images a link preview shows. They sit outside `/[lang]`.
+
+## Search engines and link previews
+
+[`src/lib/metadata.ts`](../src/lib/metadata.ts) builds the title, description,
+canonical address, language links and preview tags of every public page. A new
+public page calls `pageMetadata` and joins the list in
+[`src/app/sitemap.ts`](../src/app/sitemap.ts). A private page sets
+`robots: { index: false }` instead.
+
+[`src/lib/listing-share.ts`](../src/lib/listing-share.ts) holds what a listing
+shows outside the site: its structured data, its share image and the version in
+that image's address. Raise `CARD_DESIGN` there when you change the design in
+[`src/lib/share-image.tsx`](../src/lib/share-image.tsx).
 
 Protected routes and operations require the data-access layer or Better Auth.
 

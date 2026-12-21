@@ -1,7 +1,7 @@
 # Listings
 
 Sign in, open `/dashboard/listings`, and choose "New listing". Saving updates
-the public pages and the sitemap.
+the public pages, the sitemap and the image a shared link shows.
 
 Admins and agents add and edit listings. Only an admin deletes one.
 
