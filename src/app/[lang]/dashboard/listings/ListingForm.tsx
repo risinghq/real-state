@@ -44,6 +44,7 @@ function listingFields(form: FormData, listing?: Listing) {
     district: text("district"),
     city: text("city"),
     price: number("price"),
+    fees: text("fees") ? number("fees") : null,
     currency: text("currency"),
     beds: number("beds"),
     baths: number("baths"),
@@ -57,6 +58,8 @@ function listingFields(form: FormData, listing?: Listing) {
       .split("\n")
       .map((line) => line.trim())
       .filter(Boolean),
+    floorPlan: text("floorPlan"),
+    video: text("video"),
     // A language the site does not enable keeps its saved text.
     description: {
       ...listing?.description,
@@ -90,17 +93,17 @@ export default function ListingForm({
   const [pending, startTransition] = useTransition();
   const [uploading, setUploading] = useState(false);
   const images = useRef<HTMLTextAreaElement>(null);
+  const floorPlan = useRef<HTMLInputElement>(null);
 
-  // Appends the uploaded addresses in the order the files were chosen.
-  const addPhotos = async (input: HTMLInputElement) => {
+  // Passes on the addresses in the order the files were chosen.
+  const upload = async (
+    input: HTMLInputElement,
+    save: (addresses: string[]) => void,
+  ) => {
     const files = [...(input.files ?? [])];
     setUploading(true);
     try {
-      const added = await Promise.all(files.map(uploadPhoto));
-      const area = images.current;
-      if (area) {
-        area.value = [area.value.trim(), ...added].filter(Boolean).join("\n");
-      }
+      save(await Promise.all(files.map(uploadPhoto)));
     } catch (error) {
       console.error(error);
       toast.error(t.uploadFailed);
@@ -108,6 +111,16 @@ export default function ListingForm({
       input.value = "";
       setUploading(false);
     }
+  };
+
+  const addPhotos = (added: string[]) => {
+    const area = images.current;
+    if (!area) return;
+    area.value = [area.value.trim(), ...added].filter(Boolean).join("\n");
+  };
+
+  const setFloorPlan = ([address]: string[]) => {
+    if (floorPlan.current && address) floorPlan.current.value = address;
   };
 
   const perform = (action: () => Promise<CommandResult>, success: string) => {
@@ -232,6 +245,16 @@ export default function ListingForm({
             defaultValue={listing?.currency ?? ""}
           />
         </label>
+        <label className={labelClass}>
+          {t.fees}
+          <input
+            className={inputClass}
+            name="fees"
+            type="number"
+            min={1}
+            defaultValue={listing?.fees ?? ""}
+          />
+        </label>
         {field("area", "number")}
         {field("beds", "number")}
         {field("baths", "number")}
@@ -295,10 +318,41 @@ export default function ListingForm({
             accept={Object.keys(PHOTO_TYPES).join(",")}
             multiple
             disabled={uploading}
-            onChange={(event) => void addPhotos(event.currentTarget)}
+            onChange={(event) => void upload(event.currentTarget, addPhotos)}
           />
         </label>
       )}
+      <label className={labelClass}>
+        {t.floorPlan}
+        <input
+          ref={floorPlan}
+          className={inputClass}
+          name="floorPlan"
+          defaultValue={listing?.floorPlan ?? ""}
+        />
+      </label>
+      {canUpload && (
+        <label className={labelClass}>
+          {uploading ? t.uploading : t.uploadFloorPlan}
+          <input
+            type="file"
+            className={fileClass}
+            accept={Object.keys(PHOTO_TYPES).join(",")}
+            disabled={uploading}
+            onChange={(event) => void upload(event.currentTarget, setFloorPlan)}
+          />
+        </label>
+      )}
+      <label className={labelClass}>
+        {t.video}
+        <input
+          className={inputClass}
+          name="video"
+          type="url"
+          maxLength={500}
+          defaultValue={listing?.video ?? ""}
+        />
+      </label>
       {locales.map((language) => (
         <label key={language} className={labelClass}>
           {fill(t.description, { language: t.languages[language] })}

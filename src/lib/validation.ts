@@ -116,6 +116,32 @@ function descriptions(value: unknown): ListingInput["description"] | null {
 }
 
 // Blank means no certificate. Anything else outside the scale is undefined.
+// A blank value is null and a wrong one is undefined.
+function optional<T>(value: unknown, parse: (value: string) => T | undefined) {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  return trimmed ? parse(trimmed) : null;
+}
+
+const webAddress = (value: string) =>
+  value.length <= 500 &&
+  URL.canParse(value) &&
+  new URL(value).protocol === "https:"
+    ? value
+    : undefined;
+
+const DAY = 24 * 60 * 60 * 1000;
+
+// "2027-01-31". Yesterday passes, since it is still today in some time zones.
+function visitDay(value: string) {
+  const time = /^\d{4}-\d{2}-\d{2}$/.test(value) ? Date.parse(value) : NaN;
+  // Date.parse moves 31 February into March.
+  return time > Date.now() - 2 * DAY &&
+    new Date(time).toISOString().startsWith(value)
+    ? value
+    : undefined;
+}
+
 function energyRating(value: unknown) {
   if (value === "") return null;
   return oneOf(ENERGY_RATINGS, value) ? value : undefined;
@@ -149,6 +175,9 @@ export function parseListing(input: unknown): Parsed<ListingInput> {
     return fail("invalidNumber");
   }
 
+  const fees = data.fees === null ? null : integer(data.fees, 1, MAX_INTEGER);
+  if (fees === null && data.fees !== null) return fail("invalidFees");
+
   if (typeof data.currency !== "string") return fail("invalidCurrency");
   const currency = data.currency.trim().toUpperCase() || null;
   if (currency && !/^[A-Z]{3}$/.test(currency)) return fail("invalidCurrency");
@@ -169,6 +198,12 @@ export function parseListing(input: unknown): Parsed<ListingInput> {
 
   const paths = images(data.images);
   if (!paths) return fail("invalidImages");
+  const floorPlan = optional(data.floorPlan, (path) =>
+    isPhotoAddress(path) ? path : undefined,
+  );
+  if (floorPlan === undefined) return fail("invalidPhoto");
+  const video = optional(data.video, webAddress);
+  if (video === undefined) return fail("invalidVideo");
   const description = descriptions(data.description);
   if (!description) return fail("invalidDescription");
 
@@ -184,6 +219,7 @@ export function parseListing(input: unknown): Parsed<ListingInput> {
       district,
       city,
       price,
+      fees,
       currency,
       beds,
       baths,
@@ -194,6 +230,8 @@ export function parseListing(input: unknown): Parsed<ListingInput> {
       energyEmissions,
       agentId,
       images: paths,
+      floorPlan,
+      video,
       description,
     },
   };
@@ -242,12 +280,15 @@ export function parseEnquiry(input: unknown): Parsed<EnquiryInput> {
 
   if (data.kind !== "valuation") {
     const reference = text(data.reference, 40);
+    const visitDate = optional(data.visitDate ?? "", visitDay);
+    if (visitDate === undefined) return fail("invalidVisit");
     return {
       ok: true,
       value: {
         ...sender,
         kind: "question",
         reference,
+        visitDate,
         address: null,
         propertyType: null,
         area: null,
@@ -266,6 +307,7 @@ export function parseEnquiry(input: unknown): Parsed<EnquiryInput> {
       ...sender,
       kind: "valuation",
       reference: null,
+      visitDate: null,
       address,
       propertyType: data.propertyType,
       area,

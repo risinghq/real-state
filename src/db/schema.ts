@@ -5,6 +5,7 @@ import {
   bigint,
   timestamp,
   boolean,
+  date,
   integer,
   index,
   jsonb,
@@ -65,6 +66,8 @@ export const listing = pgTable("listing", {
   city: text("city").notNull(),
   // Per month for a rent.
   price: integer("price").notNull(),
+  // What the owner or tenant also pays each month, in the same currency.
+  fees: integer("fees"),
   // ISO 4217 code. Without one, site.currency.
   currency: text("currency"),
   beds: integer("beds").notNull(),
@@ -84,6 +87,10 @@ export const listing = pgTable("listing", {
   // Without a certificate, both stay empty.
   energyConsumption: text("energy_consumption").$type<EnergyRating>(),
   energyEmissions: text("energy_emissions").$type<EnergyRating>(),
+  // A path or URL of an image, like the photos.
+  floorPlan: text("floor_plan"),
+  // The address of a tour on another site, such as YouTube.
+  video: text("video"),
   // Shown in the large places of the home page.
   featured: boolean("featured").default(false).notNull(),
   // Without one, the page shows the contacts of the site.
@@ -117,6 +124,8 @@ export const enquiry = pgTable(
     area: integer("area"),
     // The listing's code, kept as text so it outlives the listing.
     reference: text("reference"),
+    // The day the visitor would like to see the listing.
+    visitDate: date("visit_date"),
     // A keyed hash of the visitor's address, for the hourly limit.
     sender: text("sender").notNull(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -135,6 +144,7 @@ export type EnquiryInput = Pick<
   | "phone"
   | "message"
   | "reference"
+  | "visitDate"
   | "address"
   | "propertyType"
   | "area"

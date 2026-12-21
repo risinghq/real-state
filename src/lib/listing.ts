@@ -62,6 +62,44 @@ export function listingPrice(
     : amount;
 }
 
+// The price of one square metre. Only a sale is compared this way.
+export function pricePerArea(
+  locale: Locale,
+  t: Dictionary,
+  { operation, price, area, currency }: Listing,
+): string | null {
+  if (operation !== "sale") return null;
+  return fill(t.property.perArea, {
+    price: formatPrice(locale, Math.round(price / area), currency ?? undefined),
+  });
+}
+
+// Up to three homes a visitor could take instead. The same operation is a must;
+// the district and the type weigh more than how close the price is.
+export function similarListings(
+  listing: Listing,
+  listings: Listing[],
+): Listing[] {
+  const score = (other: Listing) =>
+    (other.district === listing.district ? 2 : 0) +
+    (other.categories.some((item) => listing.categories.includes(item))
+      ? 1
+      : 0) +
+    (other.currency === listing.currency
+      ? Math.min(other.price, listing.price) /
+        Math.max(other.price, listing.price)
+      : 0);
+  return listings
+    .filter(
+      ({ slug, operation, status }) =>
+        slug !== listing.slug &&
+        operation === listing.operation &&
+        status === "available",
+    )
+    .toSorted((a, b) => score(b) - score(a))
+    .slice(0, 3);
+}
+
 // What a visitor must know first: that it is gone or held, else sale or rent.
 export function listingBadge(
   t: Dictionary,

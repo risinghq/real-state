@@ -3,6 +3,7 @@ import {
   ArrowUpDown,
   Car,
   MapPin,
+  Play,
   ShieldCheck,
   Sofa,
   Sun,
@@ -21,12 +22,20 @@ import PhotoGallery from "@/components/Listings/PhotoGallery";
 import EnergyRating from "@/components/shared/EnergyRating";
 import JsonLd from "@/components/shared/JsonLd";
 import MapEmbed from "@/components/shared/MapEmbed";
+import PropertyGrid from "@/components/shared/PropertyGrid";
 import { fill, localePath } from "@/i18n/config";
+import { formatPrice } from "@/i18n/format";
 import { getI18n } from "@/i18n/server";
 import { agentPath } from "@/lib/agent-share";
 import { getAgentById } from "@/lib/agents";
 import { whatsappUrl } from "@/lib/contact";
-import { listingBadge, listingLocation, listingPrice } from "@/lib/listing";
+import {
+  listingBadge,
+  listingLocation,
+  listingPrice,
+  pricePerArea,
+  similarListings,
+} from "@/lib/listing";
 import {
   listingDescription,
   listingImageUrl,
@@ -83,6 +92,8 @@ export default async function PropertyPage({ params }: PropertyProps) {
     fill(t.property.whatsappMessage, { name, reference }),
   );
   const description = listingDescription(locale, t, property);
+  const perArea = pricePerArea(locale, t, property);
+  const similar = similarListings(property, await getListings());
   const facts = [
     { label: t.common.bedrooms, value: beds },
     { label: t.common.bathrooms, value: baths },
@@ -159,6 +170,28 @@ export default async function PropertyPage({ params }: PropertyProps) {
                   </ul>
                 </div>
               )}
+              {property.floorPlan && (
+                <div className="mb-8">
+                  <h2 className="text-dark text-xl font-medium dark:text-white">
+                    {t.property.floorPlan}
+                  </h2>
+                  {/* Plans are drawn in black, so they stay on white. */}
+                  <a
+                    href={property.floorPlan}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative mt-5 block aspect-4/3 overflow-hidden rounded-2xl border border-black/10 bg-white"
+                  >
+                    <Image
+                      src={property.floorPlan}
+                      alt={fill(t.property.floorPlanAlt, { name })}
+                      fill
+                      sizes="(min-width: 1024px) 66vw, 100vw"
+                      className="object-contain p-4"
+                    />
+                  </a>
+                </div>
+              )}
               <MapEmbed
                 location={location}
                 title={fill(t.property.map, { address: location })}
@@ -174,6 +207,7 @@ export default async function PropertyPage({ params }: PropertyProps) {
                   t={t.contact}
                   errors={t.errors}
                   reference={reference}
+                  visits={property.status !== "closed"}
                 />
               </div>
             </div>
@@ -184,8 +218,21 @@ export default async function PropertyPage({ params }: PropertyProps) {
                   {listingPrice(locale, t, property)}
                 </p>
                 <p className="text-muted text-sm">
-                  {t.property.priceLabel[operation]}
+                  {[t.property.priceLabel[operation], perArea]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </p>
+                {property.fees && (
+                  <p className="text-dark mt-2 text-base tabular-nums dark:text-white">
+                    {fill(t.property.fees, {
+                      price: formatPrice(
+                        locale,
+                        property.fees,
+                        property.currency ?? undefined,
+                      ),
+                    })}
+                  </p>
+                )}
                 {agent && (
                   <div className="mt-8 flex items-center gap-4">
                     <AgentPhoto agent={agent} size={64} className="size-16" />
@@ -222,6 +269,17 @@ export default async function PropertyPage({ params }: PropertyProps) {
                     {t.property.whatsapp}
                   </a>
                 )}
+                {property.video && (
+                  <a
+                    href={property.video}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-dark mt-4 flex items-center justify-center gap-2.5 px-8 py-3 text-base underline-offset-4 hover:underline dark:text-white"
+                  >
+                    <Play size={20} aria-hidden="true" />
+                    {t.property.video}
+                  </a>
+                )}
                 <FavoriteButton
                   slug={property.slug}
                   text={t.favorites.add}
@@ -237,6 +295,14 @@ export default async function PropertyPage({ params }: PropertyProps) {
               </div>
             </div>
           </div>
+          {similar.length > 0 && (
+            <div className="border-dark/5 mt-16 border-t pt-16 dark:border-white/15">
+              <h2 className="text-dark mb-8 text-3xl font-medium dark:text-white">
+                {t.property.similarTitle}
+              </h2>
+              <PropertyGrid properties={similar} />
+            </div>
+          )}
         </div>
       </section>
     </main>

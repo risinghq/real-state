@@ -64,6 +64,13 @@
       "when": 1797894275919,
       "tag": "0008_outstanding_galactus",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797894979051,
+      "tag": "0009_famous_james_howlett",
+      "breakpoints": true
     }
   ]
 }
