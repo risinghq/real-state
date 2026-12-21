@@ -15,6 +15,7 @@ import { notFound } from "next/navigation";
 
 import ContactForm from "@/components/Contact/ContactForm";
 import FavoriteButton from "@/components/Favorites/FavoriteButton";
+import PhotoGallery from "@/components/Listings/PhotoGallery";
 import EnergyRating from "@/components/shared/EnergyRating";
 import MapEmbed from "@/components/shared/MapEmbed";
 import { fill, localePath } from "@/i18n/config";
@@ -72,8 +73,6 @@ export default async function PropertyPage({ params }: PropertyProps) {
     { label: t.common.bathrooms, value: baths },
     { label: t.common.area, value: `${area} m²` },
   ];
-  const photo = (index: number) =>
-    fill(t.property.photo, { number: index + 1, name });
 
   return (
     <main>
@@ -112,43 +111,7 @@ export default async function PropertyPage({ params }: PropertyProps) {
               ))}
             </dl>
           </div>
-          <div className="mt-8 grid grid-cols-12 gap-4 lg:gap-8">
-            <div className="col-span-12 row-span-2 lg:col-span-8">
-              <Image
-                src={images[0]}
-                alt={photo(0)}
-                width={920}
-                height={540}
-                sizes="(max-width: 1024px) 100vw, 66vw"
-                preload
-                className="h-540 w-full rounded-2xl object-cover"
-              />
-            </div>
-            {images[1] && (
-              <div className="relative hidden lg:col-span-4 lg:block">
-                <Image
-                  src={images[1]}
-                  alt={photo(1)}
-                  width={460}
-                  height={260}
-                  sizes="33vw"
-                  className="h-full w-full rounded-2xl object-cover"
-                />
-              </div>
-            )}
-            {images.slice(2, 4).map((image, index) => (
-              <div key={image} className="col-span-6 lg:col-span-2">
-                <Image
-                  src={image}
-                  alt={photo(index + 2)}
-                  width={220}
-                  height={260}
-                  sizes="(max-width: 1024px) 50vw, 17vw"
-                  className="h-full w-full rounded-2xl object-cover"
-                />
-              </div>
-            ))}
-          </div>
+          <PhotoGallery images={images} name={name} t={t.property.gallery} />
           <div className="mt-10 grid grid-cols-12 gap-y-8 lg:gap-x-8">
             <div className="col-span-12 lg:col-span-8">
               <h2 className="text-dark text-xl font-medium dark:text-white">

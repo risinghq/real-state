@@ -36,7 +36,10 @@ export default async function FeaturedProperty() {
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                   <Image
                     src={image}
-                    alt={fill(t.property.photo, { number: index + 1, name })}
+                    alt={fill(t.property.gallery.photo, {
+                      number: index + 1,
+                      name,
+                    })}
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
