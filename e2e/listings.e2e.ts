@@ -88,6 +88,58 @@ test.describe("signed in as an admin", () => {
     await expect(page).toHaveURL(/\/dashboard\/listings$/);
     expect((await page.goto(publicPath))?.status()).toBe(404);
   });
+
+  test("a new agent appears on the listing they are given", async ({
+    page,
+  }) => {
+    const name = "Rosa Vega";
+    const listing = path("/properties/elite-crest-villas");
+    const save = page.getByRole("button", { name: t.editor.save });
+    const edit = (what: string) =>
+      page.getByRole("link", { name: `${t.editor.edit} ${what}` }).click();
+
+    await page.goto(path("/dashboard/agents"));
+    await page.getByRole("link", { name: t.agentEditor.add }).click();
+    await page.getByLabel(t.editor.name, { exact: true }).fill(name);
+    await page
+      .getByLabel(t.agentEditor.phone, { exact: true })
+      .fill("+51 999 555 666");
+    await page.getByLabel(t.agentEditor.whatsapp).fill("+51 999 555 666");
+    await save.click();
+    await expect(page).toHaveURL(/\/dashboard\/agents$/);
+
+    await page.goto(path("/dashboard/listings"));
+    await edit("HM-008");
+    const agent = page.getByRole("combobox", { name: t.editor.agent });
+    const previous = await agent.inputValue();
+    await agent.selectOption(name);
+    await save.click();
+    await expect(page).toHaveURL(/\/dashboard\/listings$/);
+
+    await page.goto(listing);
+    await expect(
+      page.getByRole("link", { name: t.property.whatsapp }),
+    ).toHaveAttribute("href", /wa\.me\/51999555666/);
+    await page.getByRole("link", { name }).click();
+    await expect(page).toHaveURL(/\/agents\/rosa-vega$/);
+    await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+    await expect(page.getByRole("article")).toHaveCount(1);
+
+    await page.goto(path("/dashboard/agents"));
+    await edit(name);
+    page.once("dialog", (dialog) => void dialog.accept());
+    await page.getByRole("button", { name: t.editor.delete }).click();
+    await expect(page).toHaveURL(/\/dashboard\/agents$/);
+    await page.goto(listing);
+    await expect(page.getByRole("link", { name })).toHaveCount(0);
+
+    // The tests after this one read the sample listing.
+    await page.goto(path("/dashboard/listings"));
+    await edit("HM-008");
+    await agent.selectOption(previous);
+    await save.click();
+    await expect(page).toHaveURL(/\/dashboard\/listings$/);
+  });
 });
 
 // The sample listing HM-008 comes from the migrations.

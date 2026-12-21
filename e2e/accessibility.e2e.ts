@@ -5,6 +5,7 @@ const paths = [
   "/es",
   "/es/properties",
   "/es/properties/elite-crest-villas",
+  "/es/agents/sam-marsh",
   "/es/contactus",
   "/es/sell",
   "/es/blogs",

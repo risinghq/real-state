@@ -32,6 +32,7 @@ const fields = {
   energyEmissions: "",
   images: ["/images/properties/property1/property1.jpg"],
   description: { es: " Una casa. ", en: "  " },
+  agentId: "",
 };
 
 const samples = like(schema.listing.id, "sample-%");
@@ -95,6 +96,7 @@ describe("listing commands", () => {
     [{ images: ["//other.example/a.jpg"] }, "invalidImages"],
     [{ images: ["https://other.example/a.jpg"] }, "invalidImages"],
     [{ description: { fr: "Une maison." } }, "invalidDescription"],
+    [{ agentId: "no-such-agent" }, "agentGone"],
   ])("refuses %j", async (change, error) => {
     expect(await createListing({ ...fields, ...change })).toEqual({
       ok: false,

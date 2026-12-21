@@ -48,6 +48,7 @@ await mock.module("next/cache", () => ({
 // Imported after the stubs, so the actions see them.
 const photos = await import("@/app/api/photos/route");
 const listingActions = await import("@/app/[lang]/dashboard/listings/actions");
+const agentActions = await import("@/app/[lang]/dashboard/agents/actions");
 const { sendEnquiryAction } = await import("@/components/Contact/actions");
 const { deleteEnquiryAction } =
   await import("@/app/[lang]/dashboard/enquiries/actions");
@@ -345,6 +346,25 @@ describe("listing actions, called for real", () => {
     ).toBe("/dashboard");
     expect(await sample()).toHaveLength(1);
   });
+});
+
+const agents = () => database.select().from(schema.agent);
+
+test("only an admin changes who represents the site", async () => {
+  const before = await agents();
+  const input = { ...before[0], name: "Taken over", whatsapp: "", photo: "" };
+  const refusedTo = (target: string) =>
+    Promise.all(
+      Object.values(agentActions).map(async (action) =>
+        expect(await refusal(() => action(input))).toBe(target),
+      ),
+    );
+
+  as(null);
+  await refusedTo("/signin");
+  as((await signedInAs("agent")).cookie);
+  await refusedTo("/dashboard");
+  expect(await agents()).toEqual(before);
 });
 
 const ENQUIRY = {

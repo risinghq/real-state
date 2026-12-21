@@ -23,6 +23,7 @@ export async function resetDatabase() {
   await client.connect();
   try {
     await client.query("DELETE FROM listing WHERE id NOT LIKE 'sample-%'");
+    await client.query("DELETE FROM agent WHERE id NOT LIKE 'sample-%'");
     // Also clears the hourly limit on enquiries.
     await client.query("TRUNCATE enquiry");
     await client.query(
