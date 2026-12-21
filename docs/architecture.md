@@ -38,6 +38,7 @@ Paths below follow `/[lang]`, and files live under `src/app/[lang]/`.
 | `/favorites`                                                           | `src/components/Favorites`  |
 | `/blogs`, `/blogs/[slug]`                                              | `markdown/blogs/<language>` |
 | `/contactus`                                                           | Contact details and form    |
+| `/sell`                                                                | Valuation request form      |
 | `/signin`                                                              | Staff sign-in               |
 | `/account`                                                             | Visitor sign-in and account |
 | `/unsubscribe`                                                         | Stops email alerts          |
