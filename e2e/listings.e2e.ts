@@ -85,6 +85,29 @@ test("a visitor opens a listing from the properties page", async ({ page }) => {
   await expect(page.getByText(/Ref\. HM-008/)).toBeVisible();
 });
 
+test("a visitor looks through every photo with the keyboard", async ({
+  page,
+}) => {
+  await page.goto(path("/properties/elite-crest-villas"));
+  const viewer = page.getByRole("dialog");
+  const position = (number: number) =>
+    viewer.getByText(fill(t.property.gallery.position, { number, count: 4 }));
+  const thirdPhoto = page.getByRole("button", {
+    name: /3 .*Elite crest villas/i,
+  });
+
+  await thirdPhoto.click();
+  await expect(position(3)).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(position(4)).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(position(1)).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  await expect(thirdPhoto).toBeFocused();
+});
+
 test("a visitor's enquiry about a listing reaches the dashboard", async ({
   page,
   browser,
