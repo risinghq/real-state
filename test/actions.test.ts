@@ -413,6 +413,23 @@ describe("enquiry actions, called for real", () => {
     expect(await enquiriesFrom(email)).toHaveLength(0);
   });
 
+  test("a visit is asked for on a real day that has not passed", async () => {
+    from("203.0.113.40");
+    const email = "visit@example.invalid";
+    const visitOn = (visitDate: string) =>
+      sendEnquiryAction({ ...ENQUIRY, email, visitDate });
+    const refused = ["2020-01-01", "2099-02-30", "tomorrow"];
+    expect(await Promise.all(refused.map(visitOn))).toEqual(
+      refused.map(() => ({ ok: false, error: "invalidVisit" })),
+    );
+    expect(await enquiriesFrom(email)).toHaveLength(0);
+
+    expect(await visitOn("2099-03-02")).toMatchObject({ ok: true });
+    expect(await enquiriesFrom(email)).toMatchObject([
+      { kind: "question", visitDate: "2099-03-02" },
+    ]);
+  });
+
   test("a valuation needs the property, and only a question needs a message", async () => {
     from("203.0.113.30");
     const email = "valuation@example.invalid";

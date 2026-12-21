@@ -22,6 +22,7 @@ const fields = {
   district: "Miraflores",
   city: "Lima",
   price: 100_000,
+  fees: null,
   currency: " pen ",
   beds: 3,
   baths: 2,
@@ -31,6 +32,8 @@ const fields = {
   energyConsumption: "C",
   energyEmissions: "",
   images: ["/images/properties/property1/property1.jpg"],
+  floorPlan: " ",
+  video: "",
   description: { es: " Una casa. ", en: "  " },
   agentId: "",
 };
@@ -54,6 +57,8 @@ describe("listing commands", () => {
       currency: "PEN",
       energyConsumption: "C",
       energyEmissions: null,
+      floorPlan: null,
+      video: null,
       description: { es: "Una casa." },
     });
   });
@@ -89,12 +94,16 @@ describe("listing commands", () => {
     [{ name: " " }, "invalidName"],
     [{ price: 0 }, "invalidNumber"],
     [{ beds: 1.5 }, "invalidNumber"],
+    [{ fees: 0 }, "invalidFees"],
     [{ currency: "soles" }, "invalidCurrency"],
     [{ features: ["helipad"] }, "invalidInput"],
     [{ energyEmissions: "H" }, "invalidInput"],
     [{ images: [] }, "invalidImages"],
     [{ images: ["//other.example/a.jpg"] }, "invalidImages"],
     [{ images: ["https://other.example/a.jpg"] }, "invalidImages"],
+    [{ floorPlan: "https://other.example/a.jpg" }, "invalidPhoto"],
+    [{ video: "javascript:alert(1)" }, "invalidVideo"],
+    [{ video: "http://video.example/1" }, "invalidVideo"],
     [{ description: { fr: "Une maison." } }, "invalidDescription"],
     [{ agentId: "no-such-agent" }, "agentGone"],
   ])("refuses %j", async (change, error) => {

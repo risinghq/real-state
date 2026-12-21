@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { homeListings } from "@/lib/listing";
+import { homeListings, similarListings } from "@/lib/listing";
 import { getListing, getListings } from "@/lib/listings";
 
 import "./harness";
@@ -13,6 +13,20 @@ test("the migrations leave the sample listings, in reference order", async () =>
   );
   expect((await getListing("elite-crest-villas"))?.operation).toBe("rent");
   expect(await getListing("no-such-listing")).toBeUndefined();
+});
+
+test("similar listings are open ones with the same operation", async () => {
+  const listings = await getListings();
+  const rental = listings.find((item) => item.operation === "rent");
+  if (!rental) throw new Error("The samples have no rental.");
+  const similar = similarListings(rental, listings);
+
+  expect(similar.length).toBeGreaterThan(0);
+  expect(similar.length).toBeLessThanOrEqual(3);
+  expect(similar).not.toContainEqual(rental);
+  for (const item of similar) {
+    expect(item).toMatchObject({ operation: "rent", status: "available" });
+  }
 });
 
 test("the home page shows featured listings first and copes with few", async () => {

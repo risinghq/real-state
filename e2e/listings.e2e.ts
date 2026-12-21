@@ -56,6 +56,9 @@ test.describe("signed in as an admin", () => {
     await page
       .getByLabel(fill(t.editor.images, { max: 20 }))
       .fill("/images/properties/property1/property1.jpg");
+    await field(t.editor.fees).fill("250");
+    await field(t.editor.floorPlan).fill("/images/properties/floor-plan.webp");
+    await field(t.editor.video).fill("https://video.example/1");
     await save.click();
     await expect(
       page.getByRole("cell", { name: "E2E-001", exact: true }),
@@ -68,6 +71,17 @@ test.describe("signed in as an admin", () => {
     await expect(
       page.getByText(fill(t.property.energyConsumption, { rating: "C" })),
     ).toBeVisible();
+    await expect(
+      page.getByText(
+        fill(t.property.fees, { price: formatPrice(defaultLocale, 250) }),
+      ),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("img", { name: fill(t.property.floorPlanAlt, { name }) }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: t.property.video }),
+    ).toHaveAttribute("href", "https://video.example/1");
 
     await page.goto(path("/dashboard/listings"));
     await page.getByRole("link", { name: `${t.editor.edit} E2E-001` }).click();
@@ -218,6 +232,7 @@ test("a visitor's enquiry about a listing reaches the dashboard", async ({
   await field(t.contact.phone).fill("+51 999 111 222");
   await field(t.contact.email).fill("ana@example.invalid");
   await expect(field(t.contact.message)).toHaveValue(/HM-008/);
+  await field(t.contact.visitDate).fill("2099-03-02");
   await page.getByRole("button", { name: t.contact.send }).click();
   await expect(page.getByRole("status")).toHaveText(t.contact.sent);
 
@@ -227,6 +242,7 @@ test("a visitor's enquiry about a listing reaches the dashboard", async ({
   await staff.goto(path("/dashboard/enquiries"));
   const enquiry = staff.getByRole("listitem").filter({ hasText: "Ana Ruiz" });
   await expect(enquiry).toContainText("HM-008");
+  await expect(enquiry).toContainText(/2099/);
 
   staff.once("dialog", (dialog) => void dialog.accept());
   await enquiry
