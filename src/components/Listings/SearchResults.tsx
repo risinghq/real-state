@@ -1,6 +1,8 @@
 "use client";
 
-import { Fragment } from "react";
+import { List, MapPin } from "lucide-react";
+import dynamic from "next/dynamic";
+import { Fragment, useMemo } from "react";
 
 import CardGrid from "@/components/shared/CardGrid";
 import { fill } from "@/i18n/config";
@@ -22,12 +24,22 @@ export type SearchItem = {
   id: string;
   facts: SearchFacts;
   card: React.ReactNode;
+  // Where the map shows it, in degrees, and what its marker says.
+  place?: { x: number; y: number; name: string; price: string };
 };
 
 export type SearchLabels = Dictionary["search"] & {
   operations: Dictionary["property"]["operation"];
   categories: Record<(typeof CATEGORIES)[number], string>;
 };
+
+// The map library is large, so only a visitor who opens the map loads it.
+const ListingMap = dynamic(() => import("./ListingMap"), {
+  ssr: false,
+  loading: () => (
+    <div className="bg-primary/10 h-[28rem] rounded-2xl lg:h-[36rem]" />
+  ),
+});
 
 const controlClass =
   "outline-primary dark:bg-dark w-full rounded-full border border-black/10 bg-white px-5 py-3 focus:outline dark:border-white/10 dark:text-white";
@@ -65,7 +77,16 @@ export default function SearchResults({
   // Shown beside the count while a filter is set.
   actions?: React.ReactNode;
 }) {
-  const results = filterListings(items, search);
+  const results = useMemo(() => filterListings(items, search), [items, search]);
+  const placed = useMemo(
+    () =>
+      results.flatMap(({ place, ...item }) =>
+        place ? [{ ...item, place }] : [],
+      ),
+    [results],
+  );
+  const unplaced = results.length - placed.length;
+  const mapped = search.view === "map";
   const currency = priceCurrency(
     items.map((item) => item.facts),
     search.operation,
@@ -226,7 +247,13 @@ export default function SearchResults({
           <>
             <button
               type="button"
-              onClick={() => onChange?.({ ...EMPTY_SEARCH, sort: search.sort })}
+              onClick={() =>
+                onChange?.({
+                  ...EMPTY_SEARCH,
+                  sort: search.sort,
+                  view: search.view,
+                })
+              }
               className="text-link cursor-pointer underline"
             >
               {t.clear}
@@ -234,29 +261,56 @@ export default function SearchResults({
             {actions}
           </>
         )}
-        <label className="text-muted ml-auto flex items-center gap-3 text-sm">
-          {t.sort}
-          <select
-            name="sort"
-            value={sort ?? ""}
-            onChange={(event) => set("sort", event.target.value)}
-            className={`${controlClass} w-auto!`}
-          >
-            <option value="">{t.sorts.newest}</option>
-            {SORTS.map((item) => (
-              <option
-                key={item}
-                value={item}
-                disabled={!currency && item !== "area-desc"}
-              >
-                {t.sorts[item]}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="ml-auto flex flex-wrap items-center gap-4">
+          {items.some((item) => item.place) && (
+            <button
+              type="button"
+              onClick={() =>
+                onChange?.({ ...search, view: mapped ? undefined : "map" })
+              }
+              className="button-outline flex items-center gap-2 rounded-full px-5 py-3"
+            >
+              {mapped ? (
+                <List size={20} aria-hidden="true" />
+              ) : (
+                <MapPin size={20} aria-hidden="true" />
+              )}
+              {mapped ? t.showList : t.showMap}
+            </button>
+          )}
+          <label className="text-muted flex items-center gap-3 text-sm">
+            {t.sort}
+            <select
+              name="sort"
+              value={sort ?? ""}
+              onChange={(event) => set("sort", event.target.value)}
+              className={`${controlClass} w-auto!`}
+            >
+              <option value="">{t.sorts.newest}</option>
+              {SORTS.map((item) => (
+                <option
+                  key={item}
+                  value={item}
+                  disabled={!currency && item !== "area-desc"}
+                >
+                  {t.sorts[item]}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
       {results.length === 0 ? (
         <p className="text-center dark:text-white">{t.none}</p>
+      ) : mapped ? (
+        <>
+          {placed.length > 0 && <ListingMap items={placed} t={t.map} />}
+          {unplaced > 0 && (
+            <p className="text-muted mt-6">
+              {fill(t.map.unplaced, { count: unplaced })}
+            </p>
+          )}
+        </>
       ) : (
         <CardGrid>
           {results.map((item) => (

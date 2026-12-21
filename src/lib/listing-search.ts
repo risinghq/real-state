@@ -37,6 +37,8 @@ export type ListingSearch = {
   min?: number;
   max?: number;
   sort?: Sort;
+  // Without one, the results are a list.
+  view?: "map";
 };
 
 export const EMPTY_SEARCH: ListingSearch = { q: "", district: "" };
@@ -82,6 +84,7 @@ export function parseSearch(params: URLSearchParams): ListingSearch {
     min: positive(params.get("min")),
     max: positive(params.get("max")),
     sort: SORTS.find((item) => item === params.get("sort")),
+    view: params.get("view") === "map" ? "map" : undefined,
   };
 }
 
@@ -93,9 +96,9 @@ export function searchQuery(search: ListingSearch): string {
   return params.toString();
 }
 
-// The filters alone: an order says nothing about which listings match.
+// The filters alone: neither the order nor the map changes which listings match.
 export const filterQuery = (search: ListingSearch): string =>
-  searchQuery({ ...search, sort: undefined });
+  searchQuery({ ...search, sort: undefined, view: undefined });
 
 // Prices compare only among prices of one kind: one operation in one currency.
 export function priceCurrency(

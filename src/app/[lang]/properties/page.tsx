@@ -5,6 +5,7 @@ import ListingSearch from "@/components/Listings/ListingSearch";
 import SearchResults from "@/components/Listings/SearchResults";
 import HeroSub from "@/components/shared/HeroSub";
 import PropertyCard from "@/components/shared/PropertyCard";
+import { formatPrice } from "@/i18n/format";
 import { getI18n } from "@/i18n/server";
 import { EMPTY_SEARCH, searchFacts } from "@/lib/listing-search";
 import { getListings } from "@/lib/listings";
@@ -28,6 +29,17 @@ export default async function PropertiesPage() {
   const items = (await getListings()).map((property, index) => ({
     id: property.slug,
     facts: searchFacts(property, site.currency),
+    place: property.position
+      ? {
+          ...property.position,
+          name: property.name,
+          price: formatPrice(
+            locale,
+            property.price,
+            property.currency ?? undefined,
+          ),
+        }
+      : undefined,
     card: (
       <PropertyCard
         property={property}

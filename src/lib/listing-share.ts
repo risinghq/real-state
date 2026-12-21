@@ -109,6 +109,13 @@ export function listingJsonLd(
         addressLocality: listing.district,
         addressRegion: listing.city,
       },
+      ...(listing.position && {
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: listing.position.y,
+          longitude: listing.position.x,
+        },
+      }),
       numberOfBedrooms: listing.beds,
       numberOfBathroomsTotal: listing.baths,
       floorSize: {

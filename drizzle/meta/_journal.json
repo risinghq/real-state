@@ -71,6 +71,13 @@
       "when": 1797894979051,
       "tag": "0009_famous_james_howlett",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797895596459,
+      "tag": "0010_bent_bastion",
+      "breakpoints": true
     }
   ]
 }

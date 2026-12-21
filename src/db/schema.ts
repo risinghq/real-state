@@ -7,6 +7,7 @@ import {
   boolean,
   date,
   integer,
+  point,
   index,
   jsonb,
   uniqueIndex,
@@ -64,6 +65,9 @@ export const listing = pgTable("listing", {
   address: text("address").notNull(),
   district: text("district").notNull(),
   city: text("city").notNull(),
+  // x is the longitude and y the latitude, in degrees. Without one, the map of
+  // the search leaves the listing out.
+  position: point("position", { mode: "xy" }),
   // Per month for a rent.
   price: integer("price").notNull(),
   // What the owner or tenant also pays each month, in the same currency.

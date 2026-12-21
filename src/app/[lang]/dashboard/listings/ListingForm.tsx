@@ -43,6 +43,7 @@ function listingFields(form: FormData, listing?: Listing) {
     address: text("address"),
     district: text("district"),
     city: text("city"),
+    position: text("position"),
     price: number("price"),
     fees: text("fees") ? number("fees") : null,
     currency: text("currency"),
@@ -235,6 +236,19 @@ export default function ListingForm({
         {field("address")}
         {field("district")}
         {field("city")}
+        <label className={labelClass}>
+          {t.position}
+          <input
+            className={inputClass}
+            name="position"
+            placeholder="-12.1211, -77.0297"
+            defaultValue={
+              listing?.position
+                ? `${listing.position.y}, ${listing.position.x}`
+                : ""
+            }
+          />
+        </label>
         {field("price", "number")}
         <label className={labelClass}>
           {t.currency}

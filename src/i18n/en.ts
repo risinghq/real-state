@@ -105,7 +105,7 @@ const en = {
       },
       sharing: {
         heading: "Who else handles it",
-        text: "Our hosting, database and email providers handle it on our behalf. If you write to us on WhatsApp, or load the map on a property page, Meta or Google handle your data under their own terms.",
+        text: "Our hosting, database and email providers handle it on our behalf. If you write to us on WhatsApp, or load a map, Meta, Google or OpenFreeMap handle your data under their own terms.",
       },
       rights: {
         heading: "Your rights",
@@ -138,7 +138,7 @@ const en = {
     },
     map: {
       heading: "Maps",
-      text: "A property page shows a Google map only when you ask for it. Google then saves its own cookies.",
+      text: "A property page shows a Google map only when you ask for it. Google then saves its own cookies. The map of the search results comes from OpenFreeMap, which saves none.",
     },
   },
   common: {
@@ -232,6 +232,21 @@ const en = {
     results: "Results: {count}",
     clear: "Clear filters",
     none: "No properties match your search.",
+    showMap: "Show map",
+    showList: "Show list",
+    map: {
+      title: "Map of the results",
+      pick: "Choose a price on the map to see the property.",
+      group: "{count} properties",
+      unplaced: "Results without a place on the map: {count}",
+      failed: "The map did not load. The list still shows every result.",
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      attribution: "Show the sources of the map",
+      scroll: "Use Ctrl + scroll to zoom the map",
+      scrollMac: "Use ⌘ + scroll to zoom the map",
+      touch: "Use two fingers to move the map",
+    },
   },
   favorites: {
     save: "Save {name} to favorites",
@@ -473,6 +488,7 @@ const en = {
     energyConsumption: "Energy rating: consumption",
     energyEmissions: "Energy rating: emissions",
     noRating: "Not stated",
+    position: "Coordinates (blank: not on the search map)",
     fees: "Monthly fees (blank: not shown)",
     floorPlan: "Floor plan: address of the image (optional)",
     uploadFloorPlan: "Upload a floor plan",
@@ -523,6 +539,8 @@ const en = {
     invalidPhone: "Enter a phone number.",
     invalidWhatsapp: "Enter the WhatsApp number with its country code.",
     invalidPhoto: "Upload the photo again, or leave it blank.",
+    invalidPosition:
+      "Enter the coordinates as latitude, longitude. Example: -12.1211, -77.0297.",
     invalidFees: "Monthly fees must be a whole number above zero, or blank.",
     invalidVideo: "Enter a video link that starts with https://.",
     invalidVisit: "Choose a day from today on, or leave it blank.",

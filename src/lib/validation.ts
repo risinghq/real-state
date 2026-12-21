@@ -130,6 +130,15 @@ const webAddress = (value: string) =>
     ? value
     : undefined;
 
+// "-12.1211, -77.0297", latitude first, as map services copy it.
+function coordinates(value: string) {
+  const [, latitude, longitude] =
+    /^(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)$/.exec(value) ?? [];
+  const x = Number(longitude);
+  const y = Number(latitude);
+  return Math.abs(x) <= 180 && Math.abs(y) <= 90 ? { x, y } : undefined;
+}
+
 const DAY = 24 * 60 * 60 * 1000;
 
 // "2027-01-31". Yesterday passes, since it is still today in some time zones.
@@ -166,6 +175,9 @@ export function parseListing(input: unknown): Parsed<ListingInput> {
   const district = text(data.district, 100);
   const city = text(data.city, 100);
   if (!address || !district || !city) return fail("invalidAddress");
+
+  const position = optional(data.position, coordinates);
+  if (position === undefined) return fail("invalidPosition");
 
   const price = integer(data.price, 1, MAX_INTEGER);
   const beds = integer(data.beds, 0, MAX_ROOMS);
@@ -218,6 +230,7 @@ export function parseListing(input: unknown): Parsed<ListingInput> {
       address,
       district,
       city,
+      position,
       price,
       fees,
       currency,

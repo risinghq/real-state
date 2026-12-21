@@ -193,7 +193,11 @@ export default async function PropertyPage({ params }: PropertyProps) {
                 </div>
               )}
               <MapEmbed
-                location={location}
+                location={
+                  property.position
+                    ? `${property.position.y},${property.position.x}`
+                    : location
+                }
                 title={fill(t.property.map, { address: location })}
                 show={t.property.showMap}
                 notice={t.property.mapNotice}
