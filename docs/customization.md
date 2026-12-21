@@ -33,8 +33,8 @@ dictionary, before you publish, and update it when you add a service.
 number and complaints book address. A blank value is not shown. A blank `owner`
 means `name`. The site links to a complaints book; it does not provide one.
 
-A listing page loads Google Maps only when the visitor asks for the map, so the
-template needs no cookie banner.
+A listing page loads Google Maps, and the results load OpenFreeMap, only when
+the visitor asks for the map. The template needs no cookie banner.
 
 ## Content
 

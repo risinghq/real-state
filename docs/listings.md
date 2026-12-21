@@ -12,6 +12,7 @@ Admins and agents add and edit listings. Only an admin deletes one.
 | Name        | Sets the page address when the listing is created.       |
 | Reference   | Unique.                                                  |
 | Operation   | Sale or rent. A rent's price is per month.               |
+| Position    | Latitude and longitude, as Google Maps copies them.      |
 | Status      | Available, reserved or closed (shown as sold or rented). |
 | Price       | A whole number.                                          |
 | Currency    | A code such as `PEN`. Blank uses the site's currency.    |
@@ -72,6 +73,22 @@ The filters and the order are kept in the address, so a link such as
 `/en/properties?operation=rent&sort=price` opens the same list. Filtering runs
 in the browser over the prerendered listings, in
 [`src/lib/listing-search.ts`](../src/lib/listing-search.ts).
+
+## Map
+
+"Show map" places the results on a map, and picking a price shows its card. Only
+listings with a position appear there, and a note counts the others. Prices that
+would cover each other become one marker, which zooms in when picked. `view=map`
+keeps the map in the address.
+
+A position also centers the map on the listing page, which otherwise searches
+for the address.
+
+The map draws with MapLibre and loads its tiles from
+[OpenFreeMap](https://openfreemap.org), which needs no key and promises no
+uptime. To use another provider, change `styleUrl` in
+[`ListingMap.tsx`](../src/components/Listings/ListingMap.tsx) and the service
+named in `/privacy` and `/cookies`.
 
 ## Photos
 

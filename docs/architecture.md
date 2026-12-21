@@ -112,6 +112,7 @@ the database boundary. [Customization](customization.md) lists them.
 | `src/content`                            | Testimonials                                                |
 | `src/lib/listings.ts`                    | The read of listings                                        |
 | `src/lib/listing-search.ts`              | The visitor's search filters, run in the browser            |
+| `src/lib/map-groups.ts`                  | Joining map markers that would cover each other             |
 | `src/lib/listing-commands.ts`            | Validated listing writes called by server actions           |
 | `src/lib/agents.ts`                      | The read of agents                                          |
 | `src/lib/agent-commands.ts`              | Validated agent writes called by server actions             |
