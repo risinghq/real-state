@@ -1,5 +1,6 @@
 import type { EnquiryInput, ListingInput } from "@/db/schema";
 import { isTranslated } from "@/i18n/config";
+import { PROPERTY_TYPES } from "@/lib/enquiry";
 import type { ErrorCode } from "@/lib/errors";
 import {
   CATEGORIES,
@@ -206,10 +207,42 @@ export function parseEnquiry(input: unknown): Parsed<EnquiryInput> {
   const phone = text(data.phone, 30);
   if (!phone || !PHONE.test(phone)) return fail("invalidPhone");
   const message = text(data.message, 2000);
-  if (!message) return fail("invalidMessage");
-  const reference = text(data.reference, 40);
+  if (!message && (data.kind !== "valuation" || data.message)) {
+    return fail("invalidMessage");
+  }
+  const sender = { name, email, phone, message };
 
-  return { ok: true, value: { name, email, phone, message, reference } };
+  if (data.kind !== "valuation") {
+    const reference = text(data.reference, 40);
+    return {
+      ok: true,
+      value: {
+        ...sender,
+        kind: "question",
+        reference,
+        address: null,
+        propertyType: null,
+        area: null,
+      },
+    };
+  }
+
+  const address = text(data.address, 200);
+  if (!address) return fail("invalidAddress");
+  if (!oneOf(PROPERTY_TYPES, data.propertyType)) return fail("invalidInput");
+  const area = data.area ? integer(Number(data.area), 1, 1_000_000) : null;
+  if (data.area && area === null) return fail("invalidNumber");
+  return {
+    ok: true,
+    value: {
+      ...sender,
+      kind: "valuation",
+      reference: null,
+      address,
+      propertyType: data.propertyType,
+      area,
+    },
+  };
 }
 
 export function parseEnquiryId(input: unknown): Parsed<{ id: string }> {

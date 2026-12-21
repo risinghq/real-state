@@ -15,6 +15,7 @@ export default async function Footer() {
     ],
     [
       { path: "/properties", label: t.nav.properties },
+      { path: "/sell", label: t.nav.sell },
       { path: "/blogs", label: t.nav.blog },
       { path: "/contactus", label: t.nav.contact },
     ],

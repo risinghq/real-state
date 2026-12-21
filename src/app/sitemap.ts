@@ -14,6 +14,7 @@ const pages = [
   "/office-spaces",
   "/blogs",
   "/contactus",
+  "/sell",
   "/privacy",
   "/cookies",
 ];

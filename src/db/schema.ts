@@ -13,6 +13,7 @@ import {
 } from "drizzle-orm/pg-core";
 
 import type { Locale } from "@/i18n/config";
+import type { EnquiryKind, PropertyType } from "@/lib/enquiry";
 import type {
   Category,
   EnergyRating,
@@ -75,7 +76,13 @@ export const enquiry = pgTable(
     name: text("name").notNull(),
     email: text("email").notNull(),
     phone: text("phone").notNull(),
-    message: text("message").notNull(),
+    // Always set on a question. An owner may ask for a valuation without one.
+    message: text("message"),
+    kind: text("kind").$type<EnquiryKind>().default("question").notNull(),
+    // The property an owner asks us to value.
+    address: text("address"),
+    propertyType: text("property_type").$type<PropertyType>(),
+    area: integer("area"),
     // The listing's code, kept as text so it outlives the listing.
     reference: text("reference"),
     // A keyed hash of the visitor's address, for the hourly limit.
@@ -90,7 +97,15 @@ export const enquiry = pgTable(
 
 export type EnquiryInput = Pick<
   typeof enquiry.$inferSelect,
-  "name" | "email" | "phone" | "message" | "reference"
+  | "kind"
+  | "name"
+  | "email"
+  | "phone"
+  | "message"
+  | "reference"
+  | "address"
+  | "propertyType"
+  | "area"
 >;
 
 // What staff edit. The database owns the rest.

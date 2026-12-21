@@ -49,6 +49,7 @@ export default function Header({
   const items = [
     { href: home, label: nav.home },
     { href: localePath(locale, "/properties"), label: nav.properties },
+    { href: localePath(locale, "/sell"), label: nav.sell },
     { href: localePath(locale, "/favorites"), label: nav.favorites },
     { href: localePath(locale, "/blogs"), label: nav.blog },
     { href: localePath(locale, "/contactus"), label: nav.contact },

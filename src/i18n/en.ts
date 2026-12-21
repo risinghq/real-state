@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/config";
+import type { PropertyType } from "@/lib/enquiry";
 import type { ErrorCode } from "@/lib/errors";
 import type { Category } from "@/lib/listing";
 import type { Role } from "@/lib/roles";
@@ -21,6 +22,7 @@ const en = {
     blog: "Blog",
     contact: "Contact",
     favorites: "Favorites",
+    sell: "Sell your property",
     staffArea: "Staff area",
     account: "My account",
   },
@@ -91,7 +93,7 @@ const en = {
       },
       data: {
         heading: "What we collect",
-        text: "When you send a message we keep your name, phone number, email address, message and the property you ask about. We also keep a code derived from your internet address, which limits how many messages one visitor can send.",
+        text: "When you send a message we keep your name, phone number, email address, message and the property you ask about or want to sell. We also keep a code derived from your internet address, which limits how many messages one visitor can send.",
       },
       use: {
         heading: "Why we use it",
@@ -292,7 +294,7 @@ const en = {
     name: "Name",
     phone: "Phone number",
     email: "Email address",
-    message: "Your message",
+    message: "Message",
     send: "Send message",
     sending: "Sending…",
     sent: "Thank you. We received your message and will contact you.",
@@ -300,8 +302,34 @@ const en = {
     privacy: "We use your details to answer you.",
     privacyLink: "Privacy notice",
   },
+  valuation: {
+    badge: "Sell with us",
+    title: "Find out what your property is worth",
+    text: "Tell us about your home, office or land. An agent values it for free, and you decide whether to sell.",
+    stepsTitle: "How it works",
+    steps: [
+      "You send us the address and your details.",
+      "An agent calls you to agree a visit.",
+      "You receive a price for your property, based on recent sales nearby.",
+    ],
+    address: "Address, district and city",
+    type: "Property type",
+    chooseType: "Choose one",
+    types: {
+      house: "House",
+      apartment: "Apartment",
+      office: "Office",
+      land: "Land",
+      other: "Other",
+    } satisfies Record<PropertyType, string>,
+    area: "Area in m² (optional)",
+    message: "Anything else we should know (optional)",
+    submit: "Request a valuation",
+    sent: "Thank you. We received your request and will call you to agree a visit.",
+  },
   enquiries: {
     empty: "No enquiries yet.",
+    valuation: "Valuation",
     delete: "Delete",
     deletePrompt: "Delete the enquiry from {name}?",
   },

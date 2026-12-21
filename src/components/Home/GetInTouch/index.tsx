@@ -23,10 +23,10 @@ export default async function GetInTouch() {
               {t.home.valuationTitle}
             </h2>
             <Link
-              href={localePath(locale, "/contactus")}
+              href={localePath(locale, "/sell")}
               className="text-dark hover:bg-dark rounded-full bg-white px-8 py-4 duration-300 hover:text-white"
             >
-              {t.common.getInTouch}
+              {t.valuation.submit}
             </Link>
           </div>
         </div>

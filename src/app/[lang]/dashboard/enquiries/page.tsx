@@ -40,6 +40,11 @@ export default async function EnquiriesPage() {
                 {received.format(enquiry.createdAt)}
               </time>
               {enquiry.reference && ` · ${enquiry.reference}`}
+              {enquiry.kind === "valuation" && (
+                <span className="bg-primary text-dark ml-3 rounded-full px-3 py-1 font-medium">
+                  {t.enquiries.valuation}
+                </span>
+              )}
             </p>
             <h2 className="text-xl font-medium">{enquiry.name}</h2>
             <p className="flex flex-wrap gap-x-6">
@@ -50,9 +55,23 @@ export default async function EnquiriesPage() {
                 {enquiry.phone}
               </a>
             </p>
-            <p className="mt-3 max-w-[65ch] whitespace-pre-line">
-              {enquiry.message}
-            </p>
+            {enquiry.address && (
+              <p className="mt-3">
+                {[
+                  enquiry.propertyType &&
+                    t.valuation.types[enquiry.propertyType],
+                  enquiry.address,
+                  enquiry.area && `${enquiry.area} m²`,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            )}
+            {enquiry.message && (
+              <p className="mt-3 max-w-[65ch] whitespace-pre-line">
+                {enquiry.message}
+              </p>
+            )}
             {user.role === "admin" && (
               <form action={deleteEnquiryAction} className="mt-3">
                 <input type="hidden" name="id" value={enquiry.id} />
