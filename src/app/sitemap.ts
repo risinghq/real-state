@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 
 import { getPostSlugs } from "@/components/utils/markdown";
-import { defaultLocale, localePath, locales } from "@/i18n/config";
+import { defaultLocale, locales } from "@/i18n/config";
 import { getListings } from "@/lib/listings";
-import { site } from "@/site.config";
+import { languageUrls, pageUrl } from "@/lib/metadata";
 
 const pages = [
   "/",
@@ -27,13 +27,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   return paths.flatMap((path) => {
-    const url = (locale: (typeof locales)[number]) =>
-      new URL(localePath(locale, path), site.url).href;
-    const languages = Object.fromEntries(
-      locales.map((locale) => [locale, url(locale)]),
-    );
+    const languages = languageUrls(path);
     return locales.map((locale) => ({
-      url: url(locale),
+      url: pageUrl(locale, path),
       alternates: { languages },
     }));
   });

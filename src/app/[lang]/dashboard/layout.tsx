@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import SignOutButton from "@/components/Auth/SignOutButton";
@@ -5,6 +6,8 @@ import Toaster from "@/components/shared/Toaster";
 import { localePath } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { requireStaff } from "@/lib/dal";
+
+export const metadata: Metadata = { robots: { index: false } };
 
 const linkClass = "text-dark hover:text-primary text-base dark:text-white";
 

@@ -9,12 +9,18 @@ import { getI18n } from "@/i18n/server";
 import { EMPTY_SEARCH, searchFacts } from "@/lib/listing-search";
 import { getListings } from "@/lib/listings";
 import { accountsEnabled } from "@/lib/mail";
+import { pageMetadata } from "@/lib/metadata";
 import { categoryLabels } from "@/lib/search-label";
 import { site } from "@/site.config";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getI18n();
-  return { title: t.nav.properties, description: t.listing.description };
+  const { locale, t } = await getI18n();
+  return pageMetadata({
+    locale,
+    path: "/properties",
+    title: t.nav.properties,
+    description: t.listing.description,
+  });
 }
 
 export default async function PropertiesPage() {

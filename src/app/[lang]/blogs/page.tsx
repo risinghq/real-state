@@ -4,10 +4,16 @@ import BlogCard, { FeaturedBlogCard } from "@/components/shared/Blog/blogCard";
 import HeroSub from "@/components/shared/HeroSub";
 import { getBlogs } from "@/components/utils/markdown";
 import { getI18n } from "@/i18n/server";
+import { pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getI18n();
-  return { title: t.nav.blog, description: t.home.blogText };
+  const { locale, t } = await getI18n();
+  return pageMetadata({
+    locale,
+    path: "/blogs",
+    title: t.nav.blog,
+    description: t.home.blogText,
+  });
 }
 
 export default async function BlogsPage() {

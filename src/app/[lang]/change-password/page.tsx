@@ -9,7 +9,7 @@ import ChangePasswordForm from "./ChangePasswordForm";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
-  return { title: t.changePassword.title };
+  return { title: t.changePassword.title, robots: { index: false } };
 }
 
 export default async function ChangePasswordPage() {

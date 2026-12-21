@@ -4,11 +4,17 @@ import TextPage from "@/components/shared/TextPage";
 import { fill } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { accountsEnabled } from "@/lib/mail";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/site.config";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getI18n();
-  return { title: t.privacy.title };
+  const { locale, t } = await getI18n();
+  return pageMetadata({
+    locale,
+    path: "/privacy",
+    title: t.privacy.title,
+    description: t.privacy.intro,
+  });
 }
 
 export default async function PrivacyPage() {

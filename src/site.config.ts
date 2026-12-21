@@ -19,8 +19,8 @@ const legal: Legal = {
 export const site = {
   legal,
   name: "Homely",
-  // Public address, used in the sitemap.
-  url: "https://example.com",
+  // Public address, used in the sitemap, link previews and structured data.
+  url: "https://tucasapropia-hazel.vercel.app",
   // The first language is the default. With only one, URLs have no prefix.
   locales: ["es", "en"],
   // Number and date formatting for each language.

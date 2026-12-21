@@ -1,6 +1,7 @@
 import { getI18n } from "@/i18n/server";
 import type { Category } from "@/lib/listing";
 import { getListings } from "@/lib/listings";
+import { pageMetadata } from "@/lib/metadata";
 
 import HeroSub from "./HeroSub";
 import PropertyGrid from "./PropertyGrid";
@@ -12,9 +13,21 @@ const titles = {
   office: "offices",
 } as const;
 
+const paths = {
+  residential: "/residential-homes",
+  luxury: "/luxury-villa",
+  apartment: "/apartments",
+  office: "/office-spaces",
+} as const;
+
 export async function categoryMetadata(category: Category) {
-  const { t } = await getI18n();
-  return { title: t.nav[titles[category]] };
+  const { locale, t } = await getI18n();
+  return pageMetadata({
+    locale,
+    path: paths[category],
+    title: t.nav[titles[category]],
+    description: t.listing.description,
+  });
 }
 
 export default async function CategoryPage({

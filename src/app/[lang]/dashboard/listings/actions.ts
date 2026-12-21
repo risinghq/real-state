@@ -17,6 +17,7 @@ import type { CommandResult } from "@/lib/staff-commands";
 function done(result: CommandResult) {
   if (result.ok) {
     revalidatePath("/[lang]", "layout");
+    revalidatePath("/share", "layout");
     revalidatePath("/sitemap.xml");
   }
   return result;

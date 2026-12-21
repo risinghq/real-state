@@ -11,6 +11,10 @@ const nextConfig = (phase: string): NextConfig => {
     images: {
       remotePatterns: [{ protocol: "https", hostname: `*.${PHOTO_HOST}` }],
     },
+    // The share images read these files by a path the build cannot follow.
+    outputFileTracingIncludes: {
+      "/share/**": ["./public/images/properties/**/*", "./src/assets/fonts/*"],
+    },
   };
 };
 

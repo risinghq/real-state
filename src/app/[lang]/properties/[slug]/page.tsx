@@ -17,11 +17,18 @@ import ContactForm from "@/components/Contact/ContactForm";
 import FavoriteButton from "@/components/Favorites/FavoriteButton";
 import PhotoGallery from "@/components/Listings/PhotoGallery";
 import EnergyRating from "@/components/shared/EnergyRating";
+import JsonLd from "@/components/shared/JsonLd";
 import MapEmbed from "@/components/shared/MapEmbed";
 import { fill, localePath } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { listingBadge, listingLocation, listingPrice } from "@/lib/listing";
+import {
+  listingDescription,
+  listingImageUrl,
+  listingJsonLd,
+} from "@/lib/listing-share";
 import { getListing, getListings } from "@/lib/listings";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/site.config";
 
 type PropertyProps = { params: Promise<{ slug: string }> };
@@ -46,10 +53,17 @@ export async function generateMetadata({
 }: PropertyProps): Promise<Metadata> {
   const property = await getListing((await params).slug);
   if (!property) return {};
-  return {
+  const { locale, t } = await getI18n();
+  return pageMetadata({
+    locale,
+    path: `/properties/${property.slug}`,
     title: property.name,
-    description: listingLocation(property),
-  };
+    description: listingDescription(locale, t, property),
+    image: {
+      url: listingImageUrl(locale, t, property),
+      alt: `${property.name}, ${listingLocation(property)}`,
+    },
+  });
 }
 
 export default async function PropertyPage({ params }: PropertyProps) {
@@ -59,15 +73,7 @@ export default async function PropertyPage({ params }: PropertyProps) {
   const { locale, t } = await getI18n();
   const { name, beds, baths, area, images, operation, reference } = property;
   const location = listingLocation(property);
-  const description =
-    property.description[locale] ??
-    fill(t.property.defaultDescription, {
-      name,
-      location,
-      beds,
-      baths,
-      area,
-    });
+  const description = listingDescription(locale, t, property);
   const facts = [
     { label: t.common.bedrooms, value: beds },
     { label: t.common.bathrooms, value: baths },
@@ -76,6 +82,7 @@ export default async function PropertyPage({ params }: PropertyProps) {
 
   return (
     <main>
+      <JsonLd data={listingJsonLd(locale, t, property)} />
       <section className="pt-44! pb-20">
         <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
           <div className="grid grid-cols-12 items-end gap-6">

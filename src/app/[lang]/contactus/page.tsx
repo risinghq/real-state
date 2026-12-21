@@ -6,11 +6,17 @@ import ContactForm from "@/components/Contact/ContactForm";
 import HeroSub from "@/components/shared/HeroSub";
 import { localePath } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/site.config";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getI18n();
-  return { title: t.nav.contact };
+  const { locale, t } = await getI18n();
+  return pageMetadata({
+    locale,
+    path: "/contactus",
+    title: t.nav.contact,
+    description: t.contact.text,
+  });
 }
 
 export default async function ContactPage() {

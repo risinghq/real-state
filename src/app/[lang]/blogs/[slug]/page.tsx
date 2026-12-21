@@ -15,6 +15,7 @@ import markdownToHtml from "@/components/utils/markdownToHtml";
 import { fill, isLocale, localePath } from "@/i18n/config";
 import { formatDate } from "@/i18n/format";
 import { getI18n } from "@/i18n/server";
+import { pageMetadata } from "@/lib/metadata";
 
 type PostProps = { params: Promise<{ slug: string }> };
 
@@ -31,8 +32,16 @@ export async function generateMetadata({
   const post = getPost(locale, (await params).slug);
   if (!post) return {};
   return {
-    title: post.title,
-    description: post.detail,
+    ...pageMetadata({
+      locale,
+      path: `/blogs/${post.slug}`,
+      title: post.title,
+      description: post.detail,
+      article: {
+        publishedTime: post.date.toISOString(),
+        authors: [post.author],
+      },
+    }),
     authors: [{ name: post.author }],
   };
 }
