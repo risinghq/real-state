@@ -80,9 +80,42 @@ test("a price limit applies only to one operation in one currency", async () => 
   expect(filterListings(mixed, { ...EMPTY_SEARCH, max: 1 })).toHaveLength(2);
 });
 
+test("the lowest price, bathrooms and area narrow the list", async () => {
+  const all = await samples();
+  const sales = all.filter((item) => item.facts.operation === "sale");
+  const middle = sales
+    .map((item) => item.facts.price)
+    .toSorted((a, b) => a - b)[Math.floor(sales.length / 2)];
+
+  const dear = await found(`operation=sale&min=${middle}`);
+  expect(dear).toHaveLength(
+    sales.filter((item) => item.facts.price >= middle).length,
+  );
+  const large = await found("baths=3&area=150");
+  expect(large).toHaveLength(
+    all.filter((item) => item.facts.baths >= 3 && item.facts.area >= 150)
+      .length,
+  );
+});
+
+test("the list sorts by area, and by price only among like prices", async () => {
+  const areas = (await found("sort=area-desc")).map((item) => item.facts.area);
+  expect(areas).toEqual(areas.toSorted((a, b) => b - a));
+
+  const prices = (await found("operation=sale&sort=price")).map(
+    (item) => item.facts.price,
+  );
+  expect(prices).toEqual(prices.toSorted((a, b) => a - b));
+
+  // Sales and rents together keep the order they came in.
+  expect(await found("sort=price")).toEqual(await samples());
+});
+
 test("values that are not filters are ignored", () => {
   const search = parseSearch(
-    new URLSearchParams("operation=lease&category=boat&beds=-1&max=abc"),
+    new URLSearchParams(
+      "operation=lease&category=boat&beds=-1&max=abc&sort=name",
+    ),
   );
   expect(searchQuery(search)).toBe("");
 });

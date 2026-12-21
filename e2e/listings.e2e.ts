@@ -215,6 +215,18 @@ test("a visitor's filters narrow the list and stay in the address", async ({
   await expect(
     cards.filter({ hasText: t.property.operation.sale }),
   ).toHaveCount(0);
+
+  // An order is kept in the address and is not a filter to clear.
+  const sort = page.getByRole("combobox", { name: t.search.sort });
+  const first = cards.first();
+  await sort.selectOption("price-desc");
+  const dearest = await first.innerText();
+  await sort.selectOption("price");
+  await expect(first).not.toHaveText(dearest, { useInnerText: true });
+  await expect(page).toHaveURL(/operation=rent&sort=price$/);
+  await page.getByRole("button", { name: t.search.clear }).click();
+  await expect(page).toHaveURL(/\/properties\?sort=price$/);
+  await expect(sort).toHaveValue("");
 });
 
 test("a visitor's favorites survive a reload", async ({ page }) => {

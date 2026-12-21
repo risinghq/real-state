@@ -17,7 +17,7 @@ describe("saved searches", () => {
     const { id } = await createUserDirectly("agent");
 
     await save(id, "district=Miraflores&beds=2&utm=x");
-    await save(id, "beds=2&district=Miraflores");
+    await save(id, "beds=2&district=Miraflores&sort=price");
 
     const saved = await listSavedSearches(id);
     expect(saved.map((item) => item.query)).toEqual([
