@@ -15,8 +15,11 @@ Admins and agents add and edit listings. Only an admin deletes one.
 | Status      | Available, reserved or closed (shown as sold or rented). |
 | Price       | A whole number.                                          |
 | Currency    | A code such as `PEN`. Blank uses the site's currency.    |
+| Fees        | What the owner pays each month. Blank is not shown.      |
 | Energy      | Consumption and emissions, A to G. Blank is not shown.   |
 | Photos      | One per line, the cover first, 20 at most. See below.    |
+| Floor plan  | One image, on the same terms as a photo.                 |
+| Video       | Any `https://` link. It opens in a new tab.              |
 | Description | One text per enabled language. A blank one is not shown. |
 | Agent       | Who a client contacts. Blank shows the site's contacts.  |
 | Featured    | Highlights the listing on the home page.                 |
@@ -39,6 +42,17 @@ changes. A blank WhatsApp number uses the site's. A blank photo shows the
 agent's initials.
 
 Deleting an agent keeps their listings, which then show the site's contacts.
+
+## Visits
+
+The question form on a listing page has an optional day for a visit. The
+dashboard marks an enquiry that has one, and staff confirm the time with the
+client. A closed listing does not offer visits.
+
+## Similar listings
+
+A listing page ends with up to three available listings of the same operation.
+`similarListings` in [`src/lib/listing.ts`](../src/lib/listing.ts) picks them.
 
 ## Favorites
 
