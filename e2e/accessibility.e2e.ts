@@ -4,6 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 const paths = [
   "/es",
   "/es/properties",
+  "/es/properties?view=map",
   "/es/properties/elite-crest-villas",
   "/es/agents/sam-marsh",
   "/es/contactus",

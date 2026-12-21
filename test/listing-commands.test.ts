@@ -21,6 +21,7 @@ const fields = {
   address: "Calle Uno 1",
   district: "Miraflores",
   city: "Lima",
+  position: " -12.1211, -77.0297 ",
   price: 100_000,
   fees: null,
   currency: " pen ",
@@ -54,6 +55,7 @@ describe("listing commands", () => {
     const [row] = await created();
     expect(row).toMatchObject({
       slug: "casa-nandu-miraflores",
+      position: { x: -77.0297, y: -12.1211 },
       currency: "PEN",
       energyConsumption: "C",
       energyEmissions: null,
@@ -95,6 +97,8 @@ describe("listing commands", () => {
     [{ price: 0 }, "invalidNumber"],
     [{ beds: 1.5 }, "invalidNumber"],
     [{ fees: 0 }, "invalidFees"],
+    [{ position: "-77.0297" }, "invalidPosition"],
+    [{ position: "-12.1211, -190" }, "invalidPosition"],
     [{ currency: "soles" }, "invalidCurrency"],
     [{ features: ["helipad"] }, "invalidInput"],
     [{ energyEmissions: "H" }, "invalidInput"],

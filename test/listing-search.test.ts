@@ -3,6 +3,7 @@ import { expect, test } from "bun:test";
 import {
   EMPTY_SEARCH,
   filterListings,
+  filterQuery,
   parseSearch,
   priceCurrency,
   searchFacts,
@@ -118,4 +119,10 @@ test("values that are not filters are ignored", () => {
     ),
   );
   expect(searchQuery(search)).toBe("");
+});
+
+test("the map stays in the address but not in a saved search", () => {
+  const search = parseSearch(new URLSearchParams("operation=rent&view=map"));
+  expect(searchQuery(search)).toBe("operation=rent&view=map");
+  expect(filterQuery(search)).toBe("operation=rent");
 });

@@ -46,6 +46,7 @@ test.describe("signed in as an admin", () => {
     await field(t.editor.address).fill("Calle Uno 1");
     await field(t.editor.district).fill("Miraflores");
     await field(t.editor.city).fill("Lima");
+    await field(t.editor.position).fill("-12.1211, -77.0297");
     await field(t.editor.price).fill("100000");
     await field(t.editor.area).fill("120");
     await field(t.editor.beds).fill("3");
@@ -326,6 +327,34 @@ test("a visitor's filters narrow the list and stay in the address", async ({
   await page.getByRole("button", { name: t.search.clear }).click();
   await expect(page).toHaveURL(/\/properties\?sort=price$/);
   await expect(sort).toHaveValue("");
+});
+
+test("a visitor finds a listing on the map", async ({ page }) => {
+  await page.route("https://tiles.openfreemap.org/**", (route) =>
+    route.fulfill({ json: { version: 8, sources: {}, layers: [] } }),
+  );
+  const cards = page.getByRole("article");
+  const marker = page.getByRole("button", { name: /^Elite crest villas, / });
+
+  await page.goto(path("/properties"));
+  await page.getByRole("button", { name: t.search.showMap }).click();
+  await expect(page.getByText(t.search.map.pick)).toBeVisible();
+  await expect(cards).toHaveCount(0);
+
+  await page
+    .getByRole("searchbox", { name: t.search.label })
+    .pressSequentially("hm-008");
+  await expect(page).toHaveURL(/q=hm-008&view=map$/);
+  await marker.press("Enter");
+  await expect(cards).toHaveCount(1);
+  await expect(marker).toBeFocused();
+  await expect(marker).toHaveAttribute("aria-pressed", "true");
+
+  await page.reload();
+  await expect(marker).toBeVisible();
+  await page.getByRole("button", { name: t.search.showList }).click();
+  await expect(cards).toHaveCount(1);
+  await expect(page).toHaveURL(/\?q=hm-008$/);
 });
 
 test("a visitor's favorites survive a reload", async ({ page }) => {
