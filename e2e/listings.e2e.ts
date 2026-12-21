@@ -1,13 +1,26 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-import { defaultLocale, fill, localePath } from "../src/i18n/config";
+import { defaultLocale, fill, localePath, locales } from "../src/i18n/config";
 import en from "../src/i18n/en";
 import es from "../src/i18n/es";
 import { formatPrice } from "../src/i18n/format";
+import { site } from "../src/site.config";
 import { adminState } from "./database";
 
 const t = { en, es }[defaultLocale];
 const path = (to: string) => localePath(defaultLocale, to);
+
+// The page names the image by its public address. The test reads the same path
+// from the server it runs.
+async function shareImage(page: Page) {
+  const address = await page
+    .locator("meta[property='og:image']")
+    .getAttribute("content");
+  const { pathname, search } = new URL(address ?? "");
+  const response = await page.request.get(pathname + search);
+  expect(response.headers()["content-type"]).toBe("image/jpeg");
+  return { url: pathname + search, body: await response.body() };
+}
 
 test.describe("signed in as an admin", () => {
   test.use({ storageState: adminState });
@@ -51,6 +64,7 @@ test.describe("signed in as an admin", () => {
     await page.goto(path("/properties"));
     await card.click();
     await expect(price(100_000)).toBeVisible();
+    const firstImage = await shareImage(page);
     await expect(
       page.getByText(fill(t.property.energyConsumption, { rating: "C" })),
     ).toBeVisible();
@@ -62,6 +76,10 @@ test.describe("signed in as an admin", () => {
     await expect(page).toHaveURL(/\/dashboard\/listings$/);
     await page.goto(publicPath);
     await expect(price(125_000)).toBeVisible();
+    // The price is drawn on the image, so chat apps need a new address too.
+    const secondImage = await shareImage(page);
+    expect(secondImage.url).not.toBe(firstImage.url);
+    expect(secondImage.body.equals(firstImage.body)).toBe(false);
 
     await page.goto(path("/dashboard/listings"));
     await page.getByRole("link", { name: `${t.editor.edit} E2E-001` }).click();
@@ -83,6 +101,36 @@ test("a visitor opens a listing from the properties page", async ({ page }) => {
   ).toBeVisible();
   // The enquiry form below names the reference too.
   await expect(page.getByText(/Ref\. HM-008/)).toBeVisible();
+});
+
+test("search engines and link previews can read a listing", async ({
+  page,
+}) => {
+  const listing = "/properties/elite-crest-villas";
+  await page.goto(path(listing));
+
+  await expect(page.locator("link[rel=canonical]")).toHaveAttribute(
+    "href",
+    new URL(path(listing), site.url).href,
+  );
+  await Promise.all(
+    locales.map((locale) =>
+      expect(
+        page.locator(`link[rel=alternate][hreflang=${locale}]`),
+      ).toHaveAttribute(
+        "href",
+        new URL(localePath(locale, listing), site.url).href,
+      ),
+    ),
+  );
+  await shareImage(page);
+
+  const data = page.locator("script[type='application/ld+json']");
+  expect(JSON.parse((await data.textContent()) ?? "")).toMatchObject({
+    "@type": "RealEstateListing",
+    url: new URL(path(listing), site.url).href,
+    offers: { availability: "https://schema.org/InStock" },
+  });
 });
 
 test("a visitor looks through every photo with the keyboard", async ({
