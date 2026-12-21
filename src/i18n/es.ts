@@ -362,6 +362,7 @@ const es: Dictionary = {
   dashboard: {
     title: "Panel",
     overview: "Resumen",
+    agents: "Perfiles de agentes",
     staff: "Personal",
     listings: "Propiedades",
     enquiries: "Consultas",
@@ -408,6 +409,25 @@ const es: Dictionary = {
     next: "Siguiente",
     summary: "Página {page} de {pageCount} · {total} personas",
   },
+  agent: {
+    contact: "Tu contacto",
+    listings: "Propiedades con {name}",
+    defaultDescription: "{name} es agente de {site}.",
+    whatsappMessage: "Hola, {name}. Estoy buscando una propiedad.",
+  },
+  agentEditor: {
+    add: "Nuevo agente",
+    intro:
+      "La persona a la que un cliente contacta por una propiedad. Un perfil no da acceso a este panel.",
+    phone: "Teléfono",
+    whatsapp: "WhatsApp con código de país (vacío: el del sitio)",
+    photo: "Dirección de la foto (vacío: iniciales)",
+    upload: "Subir una foto",
+    saved: "Agente guardado.",
+    deletePrompt:
+      "¿Eliminar a {name}? Sus propiedades mostrarán los contactos del sitio.",
+    deleted: "Agente eliminado.",
+  },
   editor: {
     add: "Nueva propiedad",
     edit: "Editar",
@@ -440,6 +460,8 @@ const es: Dictionary = {
     energyConsumption: "Calificación energética: consumo",
     energyEmissions: "Calificación energética: emisiones",
     noRating: "Sin indicar",
+    agent: "Agente",
+    noAgent: "Ninguno: mostrar los contactos del sitio",
     images: "Fotos: una dirección por línea, primero la portada (hasta {max})",
     upload: "Subir fotos",
     uploading: "Subiendo…",
@@ -478,7 +500,10 @@ const es: Dictionary = {
     invalidImages: "Agrega de 1 a 20 fotos.",
     referenceTaken: "Otra propiedad ya tiene esa referencia.",
     listingGone: "Esa propiedad ya no existe.",
+    agentGone: "Ese agente ya no existe.",
     invalidPhone: "Escribe un número de teléfono.",
+    invalidWhatsapp: "Escribe el número de WhatsApp con el código de país.",
+    invalidPhoto: "Vuelve a subir la foto o deja el campo vacío.",
     invalidMessage: "Escribe un mensaje de hasta 2000 caracteres.",
     tooManyEnquiries: "Enviaste varios mensajes. Prueba de nuevo en una hora.",
     signInRequired: "Primero ingresa a tu cuenta.",

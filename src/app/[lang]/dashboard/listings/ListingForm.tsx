@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import toast from "react-hot-toast";
 
-import type { Listing } from "@/db/schema";
+import type { Agent, Listing } from "@/db/schema";
 import { fill, localePath, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import {
@@ -19,15 +19,12 @@ import { PHOTO_TYPES } from "@/lib/photo";
 import type { CommandResult } from "@/lib/staff-commands";
 import { uploadPhoto } from "@/lib/upload-photo";
 
+import { fileClass, inputClass, labelClass } from "../fields";
 import {
   createListingAction,
   deleteListingAction,
   updateListingAction,
 } from "./actions";
-
-const inputClass =
-  "text-dark focus:border-primary w-full rounded-2xl border border-solid border-black/10 bg-transparent px-4 py-2 text-base outline-none dark:border-white/20 dark:text-white";
-const labelClass = "flex flex-col gap-1 text-sm";
 
 // The form's fields as the command expects them.
 function listingFields(form: FormData, listing?: Listing) {
@@ -55,6 +52,7 @@ function listingFields(form: FormData, listing?: Listing) {
     features: form.getAll("features"),
     energyConsumption: text("energyConsumption"),
     energyEmissions: text("energyEmissions"),
+    agentId: text("agentId"),
     images: text("images")
       .split("\n")
       .map((line) => line.trim())
@@ -71,6 +69,7 @@ function listingFields(form: FormData, listing?: Listing) {
 
 export default function ListingForm({
   listing,
+  agents,
   locale,
   canDelete,
   canUpload,
@@ -79,6 +78,7 @@ export default function ListingForm({
   errors,
 }: {
   listing?: Listing;
+  agents: Pick<Agent, "id" | "name">[];
   locale: Locale;
   canDelete: boolean;
   canUpload: boolean;
@@ -252,6 +252,21 @@ export default function ListingForm({
             </select>
           </label>
         ))}
+        <label className={labelClass}>
+          {t.agent}
+          <select
+            className={inputClass}
+            name="agentId"
+            defaultValue={listing?.agentId ?? ""}
+          >
+            <option value="">{t.noAgent}</option>
+            {agents.map(({ id, name }) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
       {checkboxes(
         "categories",
@@ -276,7 +291,7 @@ export default function ListingForm({
           {uploading ? t.uploading : t.upload}
           <input
             type="file"
-            className="file:mr-3 file:cursor-pointer file:rounded-full file:border file:border-current file:bg-transparent file:px-4 file:py-2"
+            className={fileClass}
             accept={Object.keys(PHOTO_TYPES).join(",")}
             multiple
             disabled={uploading}

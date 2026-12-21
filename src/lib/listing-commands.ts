@@ -2,32 +2,22 @@ import "server-only";
 import { eq } from "drizzle-orm";
 
 import { db } from "@/db";
+import { brokenConstraint } from "@/db/constraint";
 import { listing, type ListingInput } from "@/db/schema";
 import type { ErrorCode } from "@/lib/errors";
+import { slugify } from "@/lib/slug";
 import type { CommandResult } from "@/lib/staff-commands";
-import { isRecord, parseListing, parseListingId } from "@/lib/validation";
+import { parseListing, parseListingId } from "@/lib/validation";
 
 // The writes of listings. getListings() in listings.ts is the read.
 
-const slugify = (value: string) =>
-  value
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-
-// Drizzle wraps the driver's error, which names the broken constraint.
-function brokenConstraint(error: unknown): unknown {
-  const cause = error instanceof Error ? error.cause : undefined;
-  return isRecord(cause) && cause.code === "23505"
-    ? cause.constraint
-    : undefined;
-}
-
 function failure(error: unknown): { ok: false; error: ErrorCode } {
-  if (brokenConstraint(error) === "listing_reference_unique") {
+  const constraint = brokenConstraint(error);
+  if (constraint === "listing_reference_unique") {
     return { ok: false, error: "referenceTaken" };
+  }
+  if (constraint === "listing_agent_id_agent_id_fk") {
+    return { ok: false, error: "agentGone" };
   }
   console.error("Listing command failed", error);
   return { ok: false, error: "failed" };

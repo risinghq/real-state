@@ -11,8 +11,10 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import AgentPhoto from "@/components/Agents/AgentPhoto";
 import ContactForm from "@/components/Contact/ContactForm";
 import FavoriteButton from "@/components/Favorites/FavoriteButton";
 import PhotoGallery from "@/components/Listings/PhotoGallery";
@@ -21,6 +23,9 @@ import JsonLd from "@/components/shared/JsonLd";
 import MapEmbed from "@/components/shared/MapEmbed";
 import { fill, localePath } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
+import { agentPath } from "@/lib/agent-share";
+import { getAgentById } from "@/lib/agents";
+import { whatsappUrl } from "@/lib/contact";
 import { listingBadge, listingLocation, listingPrice } from "@/lib/listing";
 import {
   listingDescription,
@@ -29,7 +34,6 @@ import {
 } from "@/lib/listing-share";
 import { getListing, getListings } from "@/lib/listings";
 import { pageMetadata } from "@/lib/metadata";
-import { site } from "@/site.config";
 
 type PropertyProps = { params: Promise<{ slug: string }> };
 
@@ -73,6 +77,11 @@ export default async function PropertyPage({ params }: PropertyProps) {
   const { locale, t } = await getI18n();
   const { name, beds, baths, area, images, operation, reference } = property;
   const location = listingLocation(property);
+  const agent = await getAgentById(property.agentId);
+  const whatsapp = whatsappUrl(
+    agent?.whatsapp,
+    fill(t.property.whatsappMessage, { name, reference }),
+  );
   const description = listingDescription(locale, t, property);
   const facts = [
     { label: t.common.bedrooms, value: beds },
@@ -82,7 +91,7 @@ export default async function PropertyPage({ params }: PropertyProps) {
 
   return (
     <main>
-      <JsonLd data={listingJsonLd(locale, t, property)} />
+      <JsonLd data={listingJsonLd(locale, t, property, agent)} />
       <section className="pt-44! pb-20">
         <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
           <div className="grid grid-cols-12 items-end gap-6">
@@ -177,15 +186,35 @@ export default async function PropertyPage({ params }: PropertyProps) {
                 <p className="text-muted text-sm">
                   {t.property.priceLabel[operation]}
                 </p>
+                {agent && (
+                  <div className="mt-8 flex items-center gap-4">
+                    <AgentPhoto agent={agent} size={64} className="size-16" />
+                    <div className="min-w-0">
+                      <p className="text-muted text-sm">{t.agent.contact}</p>
+                      <Link
+                        href={localePath(locale, agentPath(agent))}
+                        className="text-dark text-lg font-medium underline-offset-4 hover:underline dark:text-white"
+                      >
+                        {agent.name}
+                      </Link>
+                      <a
+                        href={`tel:${agent.phone}`}
+                        className="text-dark block text-base tabular-nums underline-offset-4 hover:underline dark:text-white"
+                      >
+                        {agent.phone}
+                      </a>
+                    </div>
+                  </div>
+                )}
                 <a
                   href="#enquire"
                   className="button-primary mt-8 block w-full rounded-full px-8 py-4 text-center text-base"
                 >
                   {t.common.getInTouch}
                 </a>
-                {site.whatsapp && (
+                {whatsapp && (
                   <a
-                    href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(fill(t.property.whatsappMessage, { name, reference }))}`}
+                    href={whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="button-outline dark:bg-dark mt-4 block w-full rounded-full bg-white px-8 py-4 text-center text-base"

@@ -22,7 +22,7 @@ export default async function DashboardLayout({
   return (
     <section className="pt-44 pb-20">
       <div className="max-w-8xl container mx-auto px-4">
-        <nav className="mb-10 flex items-center gap-6 border-b border-black/10 pb-4 dark:border-white/20">
+        <nav className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-black/10 pb-4 dark:border-white/20">
           <Link href={localePath(locale, "/dashboard")} className={linkClass}>
             {t.dashboard.overview}
           </Link>
@@ -39,12 +39,20 @@ export default async function DashboardLayout({
             {t.dashboard.enquiries}
           </Link>
           {session.user.role === "admin" && (
-            <Link
-              href={localePath(locale, "/dashboard/staff")}
-              className={linkClass}
-            >
-              {t.dashboard.staff}
-            </Link>
+            <>
+              <Link
+                href={localePath(locale, "/dashboard/agents")}
+                className={linkClass}
+              >
+                {t.dashboard.agents}
+              </Link>
+              <Link
+                href={localePath(locale, "/dashboard/staff")}
+                className={linkClass}
+              >
+                {t.dashboard.staff}
+              </Link>
+            </>
           )}
           <SignOutButton
             locale={locale}

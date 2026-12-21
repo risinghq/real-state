@@ -1,4 +1,4 @@
-import type { EnquiryInput, ListingInput } from "@/db/schema";
+import type { AgentInput, EnquiryInput, ListingInput } from "@/db/schema";
 import { isTranslated } from "@/i18n/config";
 import { PROPERTY_TYPES } from "@/lib/enquiry";
 import type { ErrorCode } from "@/lib/errors";
@@ -163,6 +163,10 @@ export function parseListing(input: unknown): Parsed<ListingInput> {
     return fail("invalidInput");
   }
 
+  if (typeof data.agentId !== "string") return fail("invalidInput");
+  const agentId = data.agentId.trim() || null;
+  if (agentId && agentId.length > 64) return fail("agentGone");
+
   const paths = images(data.images);
   if (!paths) return fail("invalidImages");
   const description = descriptions(data.description);
@@ -188,6 +192,7 @@ export function parseListing(input: unknown): Parsed<ListingInput> {
       features,
       energyConsumption,
       energyEmissions,
+      agentId,
       images: paths,
       description,
     },
@@ -195,6 +200,29 @@ export function parseListing(input: unknown): Parsed<ListingInput> {
 }
 
 const PHONE = /^\+?[\d\s().-]{6,30}$/;
+// The digits of an international number, as wa.me wants them.
+const WHATSAPP = /^[1-9]\d{7,14}$/;
+
+export function parseAgent(input: unknown): Parsed<AgentInput> {
+  const data = record(input);
+  if (!data) return fail("invalidInput");
+  if (typeof data.whatsapp !== "string" || typeof data.photo !== "string") {
+    return fail("invalidInput");
+  }
+
+  const name = text(data.name, 100);
+  if (!name) return fail("invalidName");
+  const phone = text(data.phone, 30);
+  if (!phone || !PHONE.test(phone)) return fail("invalidPhone");
+  const whatsapp = data.whatsapp.replace(/[\s().+-]/g, "") || null;
+  if (whatsapp && !WHATSAPP.test(whatsapp)) return fail("invalidWhatsapp");
+  const photo = data.photo.trim() || null;
+  if (photo && !isPhotoAddress(photo)) return fail("invalidPhoto");
+  const description = descriptions(data.description);
+  if (!description) return fail("invalidDescription");
+
+  return { ok: true, value: { name, phone, whatsapp, photo, description } };
+}
 
 export function parseEnquiry(input: unknown): Parsed<EnquiryInput> {
   const data = record(input);
@@ -255,6 +283,12 @@ export function parseListingId(input: unknown): Parsed<{ id: string }> {
   const data = record(input);
   const id = data ? text(data.id, 64) : null;
   return id ? { ok: true, value: { id } } : fail("listingGone");
+}
+
+export function parseAgentId(input: unknown): Parsed<{ id: string }> {
+  const data = record(input);
+  const id = data ? text(data.id, 64) : null;
+  return id ? { ok: true, value: { id } } : fail("agentGone");
 }
 
 export function parseCreateStaff(input: unknown): Parsed<{

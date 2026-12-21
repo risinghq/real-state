@@ -1,9 +1,10 @@
 // How a listing is described outside the site.
 import { createHash } from "node:crypto";
 
-import type { Listing } from "@/db/schema";
+import type { Agent, Listing } from "@/db/schema";
 import { fill, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { agentJsonLd } from "@/lib/agent-share";
 import { listingBadge, listingLocation, listingPrice } from "@/lib/listing";
 import { pageUrl } from "@/lib/metadata";
 import { site } from "@/site.config";
@@ -83,7 +84,12 @@ const businessFunction = {
 };
 
 // schema.org data of a listing page.
-export function listingJsonLd(locale: Locale, t: Dictionary, listing: Listing) {
+export function listingJsonLd(
+  locale: Locale,
+  t: Dictionary,
+  listing: Listing,
+  agent?: Agent,
+) {
   const { price, operation, status } = listing;
   const priceCurrency = listing.currency ?? site.currency;
   return {
@@ -117,6 +123,7 @@ export function listingJsonLd(locale: Locale, t: Dictionary, listing: Listing) {
       priceCurrency,
       availability: availability[status],
       businessFunction: businessFunction[operation],
+      ...(agent && { offeredBy: agentJsonLd(locale, agent) }),
       ...(operation === "rent" && {
         priceSpecification: {
           "@type": "UnitPriceSpecification",

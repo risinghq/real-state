@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { getPostSlugs } from "@/components/utils/markdown";
 import { defaultLocale, locales } from "@/i18n/config";
+import { getAgents } from "@/lib/agents";
 import { getListings } from "@/lib/listings";
 import { languageUrls, pageUrl } from "@/lib/metadata";
 
@@ -23,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = [
     ...pages,
     ...(await getListings()).map(({ slug }) => `/properties/${slug}`),
+    ...(await getAgents()).map(({ slug }) => `/agents/${slug}`),
     // Every language has the same posts.
     ...getPostSlugs(defaultLocale).map((slug) => `/blogs/${slug}`),
   ];

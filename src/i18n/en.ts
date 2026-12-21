@@ -366,6 +366,7 @@ const en = {
   dashboard: {
     title: "Dashboard",
     overview: "Overview",
+    agents: "Agent profiles",
     staff: "Staff",
     listings: "Listings",
     enquiries: "Enquiries",
@@ -413,6 +414,25 @@ const en = {
     next: "Next",
     summary: "Page {page} of {pageCount} · {total} staff",
   },
+  agent: {
+    contact: "Your contact",
+    listings: "Properties with {name}",
+    defaultDescription: "{name} is an agent at {site}.",
+    whatsappMessage: "Hello, {name}. I am looking for a property.",
+  },
+  agentEditor: {
+    add: "New agent",
+    intro:
+      "The person a client contacts about a property. A profile does not give access to this dashboard.",
+    phone: "Phone",
+    whatsapp: "WhatsApp, with country code (blank for the site's)",
+    photo: "Photo address (blank for initials)",
+    upload: "Upload a photo",
+    saved: "Agent saved.",
+    deletePrompt:
+      "Delete {name}? Their properties will show the site's contacts.",
+    deleted: "Agent deleted.",
+  },
   editor: {
     add: "New listing",
     edit: "Edit",
@@ -445,6 +465,8 @@ const en = {
     energyConsumption: "Energy rating: consumption",
     energyEmissions: "Energy rating: emissions",
     noRating: "Not stated",
+    agent: "Agent",
+    noAgent: "None: show the site's contacts",
     images: "Photos: one address per line, the cover first (up to {max})",
     upload: "Upload photos",
     uploading: "Uploading…",
@@ -485,7 +507,10 @@ const en = {
     invalidImages: "Add 1 to 20 photos.",
     referenceTaken: "Another listing has that reference.",
     listingGone: "That listing no longer exists.",
+    agentGone: "That agent no longer exists.",
     invalidPhone: "Enter a phone number.",
+    invalidWhatsapp: "Enter the WhatsApp number with its country code.",
+    invalidPhoto: "Upload the photo again, or leave it blank.",
     invalidMessage: "Write a message of up to 2000 characters.",
     tooManyEnquiries: "You sent several messages. Try again in an hour.",
     signInRequired: "Sign in first.",

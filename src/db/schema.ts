@@ -22,6 +22,34 @@ import type {
   Operation,
 } from "@/lib/listing";
 
+// The person a client contacts about a listing. It is a public profile, not a
+// sign-in account: `user` holds those.
+export const agent = pgTable("agent", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  slug: text("slug").notNull().unique(),
+  name: text("name").notNull(),
+  // A path or URL. Without one, the site shows the initials.
+  photo: text("photo"),
+  phone: text("phone").notNull(),
+  // Digits only, with the country code. Without one, site.whatsapp.
+  whatsapp: text("whatsapp"),
+  description: jsonb("description")
+    .$type<Partial<Record<Locale, string>>>()
+    .default({})
+    .notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date())
+    .notNull(),
+});
+
+export type Agent = typeof agent.$inferSelect;
+
+export type AgentInput = Omit<Agent, "id" | "slug" | "createdAt" | "updatedAt">;
+
 export const listing = pgTable("listing", {
   id: text("id")
     .primaryKey()
@@ -58,6 +86,10 @@ export const listing = pgTable("listing", {
   energyEmissions: text("energy_emissions").$type<EnergyRating>(),
   // Shown in the large places of the home page.
   featured: boolean("featured").default(false).notNull(),
+  // Without one, the page shows the contacts of the site.
+  agentId: text("agent_id").references(() => agent.id, {
+    onDelete: "set null",
+  }),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()

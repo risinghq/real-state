@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { getI18n } from "@/i18n/server";
+import { getAgents } from "@/lib/agents";
 import { requireStaff } from "@/lib/dal";
 import { photoUploadsEnabled } from "@/lib/photo-storage";
 
@@ -14,6 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NewListingPage() {
   await requireStaff();
   const { locale, t } = await getI18n();
+  // The form is a client component: it receives only what it shows.
+  const agents = (await getAgents()).map(({ id, name }) => ({ id, name }));
 
   return (
     <div>
@@ -21,6 +24,7 @@ export default async function NewListingPage() {
         {t.editor.add}
       </h1>
       <ListingForm
+        agents={agents}
         locale={locale}
         canDelete={false}
         canUpload={photoUploadsEnabled()}

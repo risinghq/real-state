@@ -57,6 +57,13 @@
       "when": 1797893653032,
       "tag": "0007_lame_kitty_pryde",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797894275919,
+      "tag": "0008_outstanding_galactus",
+      "breakpoints": true
     }
   ]
 }

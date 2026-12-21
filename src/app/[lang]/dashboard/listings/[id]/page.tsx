@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getI18n } from "@/i18n/server";
+import { getAgents } from "@/lib/agents";
 import { requireStaff } from "@/lib/dal";
 import { getListings } from "@/lib/listings";
 import { photoUploadsEnabled } from "@/lib/photo-storage";
@@ -23,6 +24,11 @@ export default async function EditListingPage({
   const { id } = await params;
   const listing = (await getListings()).find((item) => item.id === id);
   if (!listing) notFound();
+  // The form is a client component: it receives only what it shows.
+  const agents = (await getAgents()).map((agent) => ({
+    id: agent.id,
+    name: agent.name,
+  }));
 
   return (
     <div>
@@ -32,6 +38,7 @@ export default async function EditListingPage({
       <ListingForm
         key={listing.id}
         listing={listing}
+        agents={agents}
         locale={locale}
         canDelete={session.user.role === "admin"}
         canUpload={photoUploadsEnabled()}

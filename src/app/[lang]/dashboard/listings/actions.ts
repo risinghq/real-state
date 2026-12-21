@@ -1,25 +1,19 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-
 import { requireAdmin, requireStaff } from "@/lib/dal";
 import {
   createListing,
   deleteListing,
   updateListing,
 } from "@/lib/listing-commands";
+import { revalidatePublicPages } from "@/lib/revalidate";
 import type { CommandResult } from "@/lib/staff-commands";
 
 // Server Functions can be POSTed to directly, so each action checks the session
 // before it reads its input. Agents save listings; only an admin deletes one.
 
-// Listings appear across the public pages, which are prerendered.
 function done(result: CommandResult) {
-  if (result.ok) {
-    revalidatePath("/[lang]", "layout");
-    revalidatePath("/share", "layout");
-    revalidatePath("/sitemap.xml");
-  }
+  if (result.ok) revalidatePublicPages();
   return result;
 }
 
