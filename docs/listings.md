@@ -18,6 +18,7 @@ Admins and agents add and edit listings. Only an admin deletes one.
 | Energy      | Consumption and emissions, A to G. Blank is not shown.   |
 | Photos      | One per line, the cover first, 20 at most. See below.    |
 | Description | One text per enabled language. A blank one is not shown. |
+| Agent       | Who a client contacts. Blank shows the site's contacts.  |
 | Featured    | Highlights the listing on the home page.                 |
 
 A listing page shows only the features its listing names. Editing a name keeps
@@ -25,6 +26,19 @@ the page address.
 
 The list is ordered newest first, then by reference. The home page shows the
 featured listings in that order, and the first listings when none is featured.
+
+## Agents
+
+An admin adds and edits agents in `/dashboard/agents`. An agent profile is what
+clients see. It is separate from a staff account and gives no access to the
+dashboard.
+
+Each agent has a public page, `/agents/<name>`, with their contacts and
+listings. The address is set when the profile is created and stays when the name
+changes. A blank WhatsApp number uses the site's. A blank photo shows the
+agent's initials.
+
+Deleting an agent keeps their listings, which then show the site's contacts.
 
 ## Favorites
 

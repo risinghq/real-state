@@ -23,8 +23,8 @@ before rendering or changing staff data.
 
 Public pages are prerendered at build time, from the listings in the database at
 that moment. A build with no `DATABASE_URL` prerenders a site with no listings.
-A listing saved in the dashboard revalidates every page, the share images and
-the sitemap.
+A listing or an agent saved in the dashboard revalidates every page, the share
+images and the sitemap.
 
 ## Routes
 
@@ -35,6 +35,7 @@ Paths below follow `/[lang]`, and files live under `src/app/[lang]/`.
 | `/`                                                                    | `src/components/Home`       |
 | `/properties`, `/properties/[slug]`                                    | `src/lib/listings.ts`       |
 | `/residential-homes`, `/luxury-villa`, `/apartments`, `/office-spaces` | Listings by category        |
+| `/agents/[slug]`                                                       | `src/lib/agents.ts`         |
 | `/favorites`                                                           | `src/components/Favorites`  |
 | `/blogs`, `/blogs/[slug]`                                              | `markdown/blogs/<language>` |
 | `/contactus`                                                           | Contact details and form    |
@@ -67,6 +68,7 @@ Protected routes and operations require the data-access layer or Better Auth.
 | `/dashboard`           | `dashboard/page.tsx` and `layout.tsx`                              | `requireStaff()`                              |
 | `/dashboard/listings`  | `dashboard/listings/`                                              | `requireStaff()`                              |
 | Listing changes        | `dashboard/listings/actions.ts`, `src/lib/listing-commands.ts`     | `requireStaff()`, `requireAdmin()` to delete  |
+| `/dashboard/agents`    | `dashboard/agents/`, `src/lib/agent-commands.ts`                   | `requireAdmin()`                              |
 | `/api/photos`          | `src/app/api/photos/route.ts`                                      | `requireStaff()`                              |
 | `/dashboard/enquiries` | `dashboard/enquiries/`                                             | `requireStaff()`, `requireAdmin()` to delete  |
 | Sending an enquiry     | `src/components/Contact/actions.ts`, `src/lib/enquiry-commands.ts` | Public, limited per address                   |
@@ -92,10 +94,10 @@ password rules.
 ## Data ownership
 
 `src/db/index.ts` creates the PostgreSQL pool and passes it to Drizzle.
-`src/db/schema.ts` owns the `listing`, `enquiry`, `saved_search` and `favorite`
-tables and the Better Auth tables: `user`, `session`, `account`, `verification`,
-and `rate_limit`. The committed SQL in `drizzle/`, including the sample
-listings, is applied by `scripts/migrate.ts`.
+`src/db/schema.ts` owns the `listing`, `agent`, `enquiry`, `saved_search` and
+`favorite` tables and the Better Auth tables: `user`, `session`, `account`,
+`verification`, and `rate_limit`. The committed SQL in `drizzle/`, including the
+sample listings, is applied by `scripts/migrate.ts`.
 
 Testimonials, page text, and blog posts are files in the source tree, outside
 the database boundary. [Customization](customization.md) lists them.
@@ -111,6 +113,8 @@ the database boundary. [Customization](customization.md) lists them.
 | `src/lib/listings.ts`                    | The read of listings                                        |
 | `src/lib/listing-search.ts`              | The visitor's search filters, run in the browser            |
 | `src/lib/listing-commands.ts`            | Validated listing writes called by server actions           |
+| `src/lib/agents.ts`                      | The read of agents                                          |
+| `src/lib/agent-commands.ts`              | Validated agent writes called by server actions             |
 | `src/lib/enquiries.ts`                   | The read of enquiries                                       |
 | `src/lib/enquiry-commands.ts`            | Validated, rate-limited enquiry writes                      |
 | `src/lib/auth.ts`                        | Better Auth configuration and hooks                         |

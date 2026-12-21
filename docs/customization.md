@@ -16,7 +16,7 @@ export const site = {
 | ------------------------ | ------------------------------------------------ |
 | `name`, `phone`, `email` | Shown across the site.                           |
 | `address`                | Shown with the contact details.                  |
-| `whatsapp`               | Number of the listing pages' WhatsApp button.    |
+| `whatsapp`               | Used when a listing's agent has no number.       |
 | `url`                    | Public address in the sitemap and link previews. |
 | `locales`                | Enabled languages, the default first.            |
 | `intlLocale`, `currency` | Number, date, and price formats.                 |
@@ -52,8 +52,8 @@ template needs no cookie banner.
 `--color-link`, a darker shade that stays readable on a light page. Change both
 together; `bun run e2e` checks the contrast of the public pages.
 
-The sample listings, testimonials, and posts are placeholders. Staff add and
-edit [listings](listings.md) in the dashboard.
+The sample listings, agents, testimonials, and posts are placeholders. Staff
+edit [listings and agents](listings.md) in the dashboard.
 
 `en.ts` defines the shape of a dictionary. `bun run typecheck` fails when
 `es.ts` lacks one of its keys.
