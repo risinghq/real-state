@@ -14,7 +14,7 @@ A staff or banned address receives no link.
 ## Saved searches and alerts
 
 A visitor filters `/properties` and chooses "Save this search". Each visitor
-keeps up to 10.
+keeps up to 10. The order of the list is not saved.
 
 Once a day [`vercel.json`](../vercel.json) calls `/api/alerts/send`, which sends
 one email per visitor with the available listings added since the last one that

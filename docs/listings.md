@@ -34,14 +34,15 @@ list stays in the browser's local storage, so it needs no account. A
 
 ## Search
 
-Visitors filter `/properties` by text, operation, type, district, bedrooms and
-highest price. The text matches the name, address, district, city and reference,
-ignoring accents. The price filter needs an operation whose listings share one
+Visitors filter `/properties` by text, operation, type, district, bedrooms,
+bathrooms, smallest area and price. The text matches the name, address,
+district, city and reference, ignoring accents. The list sorts by date, price or
+area. Filtering and sorting by price need an operation whose listings share one
 currency.
 
-The filters are kept in the address, so a link such as
-`/en/properties?operation=rent` opens a filtered list. Filtering runs in the
-browser over the prerendered listings, in
+The filters and the order are kept in the address, so a link such as
+`/en/properties?operation=rent&sort=price` opens the same list. Filtering runs
+in the browser over the prerendered listings, in
 [`src/lib/listing-search.ts`](../src/lib/listing-search.ts).
 
 ## Photos
