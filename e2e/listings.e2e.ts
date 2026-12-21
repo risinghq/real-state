@@ -183,6 +183,37 @@ test("a visitor's enquiry about a listing reaches the dashboard", async ({
   await expect(staff.getByText(t.enquiries.empty)).toBeVisible();
 });
 
+test("an owner's valuation request reaches the dashboard with the property", async ({
+  page,
+  browser,
+}) => {
+  await page.goto(path("/sell"));
+  const field = (label: string) => page.getByLabel(label, { exact: true });
+  await field(t.valuation.address).fill("Av. Larco 345, Miraflores, Lima");
+  await field(t.valuation.type).selectOption(t.valuation.types.apartment);
+  await field(t.valuation.area).fill("85");
+  await field(t.contact.name).fill("Rosa Díaz");
+  await field(t.contact.phone).fill("+51 999 333 444");
+  await field(t.contact.email).fill("rosa@example.invalid");
+  await page.getByRole("button", { name: t.valuation.submit }).click();
+  await expect(page.getByRole("status")).toHaveText(t.valuation.sent);
+
+  const staff = await (
+    await browser.newContext({ storageState: adminState })
+  ).newPage();
+  await staff.goto(path("/dashboard/enquiries"));
+  const enquiry = staff.getByRole("listitem").filter({ hasText: "Rosa Díaz" });
+  await expect(enquiry).toContainText(t.enquiries.valuation);
+  await expect(enquiry).toContainText(
+    `${t.valuation.types.apartment} · Av. Larco 345, Miraflores, Lima · 85 m²`,
+  );
+  staff.once("dialog", (dialog) => void dialog.accept());
+  await enquiry
+    .getByRole("button", { name: `${t.enquiries.delete} Rosa Díaz` })
+    .click();
+  await expect(staff.getByText(t.enquiries.empty)).toBeVisible();
+});
+
 test("a visitor's filters narrow the list and stay in the address", async ({
   page,
 }) => {

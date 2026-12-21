@@ -393,6 +393,42 @@ describe("enquiry actions, called for real", () => {
     expect(await enquiriesFrom(email)).toHaveLength(0);
   });
 
+  test("a valuation needs the property, and only a question needs a message", async () => {
+    from("203.0.113.30");
+    const email = "valuation@example.invalid";
+    const { message: _, ...sender } = ENQUIRY;
+    const input = {
+      ...sender,
+      email,
+      kind: "valuation",
+      address: "Av. Larco 345, Miraflores, Lima",
+      propertyType: "apartment",
+      area: "",
+    };
+    const refused = [
+      [{ ...input, address: "" }, "invalidAddress"],
+      [{ ...input, propertyType: "castle" }, "invalidInput"],
+      [{ ...input, area: "-5" }, "invalidNumber"],
+      [{ ...input, message: "x".repeat(2001) }, "invalidMessage"],
+      [{ ...input, kind: "question" }, "invalidMessage"],
+    ] as const;
+    expect(
+      await Promise.all(refused.map(([data]) => sendEnquiryAction(data))),
+    ).toEqual(refused.map(([, error]) => ({ ok: false, error })));
+    expect(await enquiriesFrom(email)).toHaveLength(0);
+
+    expect(await sendEnquiryAction(input)).toMatchObject({ ok: true });
+    expect(await enquiriesFrom(email)).toMatchObject([
+      {
+        kind: "valuation",
+        address: input.address,
+        propertyType: "apartment",
+        area: null,
+        message: null,
+      },
+    ]);
+  });
+
   test("one address gets a few enquiries an hour, even all at once", async () => {
     const email = uniqueEmail("enquiry");
     from("203.0.113.3");
