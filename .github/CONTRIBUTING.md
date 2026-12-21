@@ -41,10 +41,12 @@ database. They do not use `DATABASE_URL`, network access, or real secrets.
 Pages are async Server Components, so [`e2e/`](../e2e) tests them with
 Playwright against a production build. `bun run e2e` needs a disposable
 PostgreSQL database, because it erases the accounts. This one matches the
-default `E2E_DATABASE_URL`:
+default `E2E_DATABASE_URL`. It lives in memory, so a busy disk does not slow the
+tests:
 
 ```bash
-docker run --rm -d --name e2e-db -p 5433:5432 -e POSTGRES_PASSWORD=e2e postgres:18
+docker run --rm -d --name e2e-db -p 5433:5432 -e POSTGRES_PASSWORD=e2e \
+  --tmpfs /var/lib/postgresql postgres:18 -c fsync=off
 bunx playwright install chromium
 bun run e2e
 ```

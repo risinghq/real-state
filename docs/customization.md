@@ -48,6 +48,10 @@ template needs no cookie banner.
 | Logo         | `public/images/header/logo.svg` and `dark-logo.svg`                 |
 | Brand colour | `--color-primary` in [`globals.css`](../src/app/globals.css)        |
 
+`--color-primary` fills buttons, with dark text on them. Links and prices use
+`--color-link`, a darker shade that stays readable on a light page. Change both
+together; `bun run e2e` checks the contrast of the public pages.
+
 The sample listings, testimonials, and posts are placeholders. Staff add and
 edit [listings](listings.md) in the dashboard.
 
