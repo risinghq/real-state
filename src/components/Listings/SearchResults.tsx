@@ -7,7 +7,10 @@ import { fill } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { CATEGORIES, OPERATIONS } from "@/lib/listing";
 import {
+  EMPTY_SEARCH,
+  SORTS,
   filterListings,
+  filterQuery,
   parseSearch,
   priceCurrency,
   searchQuery,
@@ -71,12 +74,21 @@ export default function SearchResults({
     ...new Set(items.map((item) => item.facts.district)),
   ].toSorted((a, b) => a.localeCompare(b));
 
+  const priceLabel = (withCurrency: string, unset: string) =>
+    currency ? fill(withCurrency, { currency }) : unset;
+  // Prices of different kinds have no order, so the list keeps its own.
+  const sort =
+    currency || search.sort === "area-desc" ? search.sort : undefined;
+
   // Reading the changed field through parseSearch validates it.
   const set = (name: keyof ListingSearch, value: string) => {
     const params = new URLSearchParams(searchQuery(search));
     params.set(name, value);
     // A price limit belongs to the operation it was typed for.
-    if (name === "operation") params.delete("max");
+    if (name === "operation") {
+      params.delete("min");
+      params.delete("max");
+    }
     onChange?.(parseSearch(params));
   };
 
@@ -158,30 +170,63 @@ export default function SearchResults({
               ))}
             </select>
           </Field>
-          <Field
-            label={currency ? fill(t.maxPrice, { currency }) : t.maxPriceUnset}
-          >
+          <Field label={t.baths}>
+            <select
+              name="baths"
+              value={search.baths ?? ""}
+              onChange={(event) => set("baths", event.target.value)}
+              className={controlClass}
+            >
+              <option value="">{t.any}</option>
+              {[1, 2, 3, 4, 5].map((count) => (
+                <option key={count} value={count}>
+                  {fill(t.atLeast, { count })}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label={t.area}>
             <input
               type="number"
-              name="max"
+              name="area"
               min={1}
               inputMode="numeric"
-              value={search.max ?? ""}
-              onChange={(event) => set("max", event.target.value)}
-              disabled={!currency}
-              placeholder={currency ? undefined : t.chooseOperation}
-              className={`${controlClass} disabled:opacity-60`}
+              value={search.area ?? ""}
+              onChange={(event) => set("area", event.target.value)}
+              className={controlClass}
             />
           </Field>
+          {(["min", "max"] as const).map((name) => (
+            <Field
+              key={name}
+              label={
+                name === "min"
+                  ? priceLabel(t.minPrice, t.minPriceUnset)
+                  : priceLabel(t.maxPrice, t.maxPriceUnset)
+              }
+            >
+              <input
+                type="number"
+                name={name}
+                min={1}
+                inputMode="numeric"
+                value={search[name] ?? ""}
+                onChange={(event) => set(name, event.target.value)}
+                disabled={!currency}
+                placeholder={currency ? undefined : t.chooseOperation}
+                className={`${controlClass} disabled:opacity-60`}
+              />
+            </Field>
+          ))}
         </form>
       </search>
       <div className="mb-6 flex min-h-6 flex-wrap items-center gap-4 text-black dark:text-white">
         <output>{fill(t.results, { count: results.length })}</output>
-        {searchQuery(search) && (
+        {filterQuery(search) && (
           <>
             <button
               type="button"
-              onClick={() => onChange?.(parseSearch(new URLSearchParams()))}
+              onClick={() => onChange?.({ ...EMPTY_SEARCH, sort: search.sort })}
               className="text-link cursor-pointer underline"
             >
               {t.clear}
@@ -189,6 +234,26 @@ export default function SearchResults({
             {actions}
           </>
         )}
+        <label className="text-muted ml-auto flex items-center gap-3 text-sm">
+          {t.sort}
+          <select
+            name="sort"
+            value={sort ?? ""}
+            onChange={(event) => set("sort", event.target.value)}
+            className={`${controlClass} w-auto!`}
+          >
+            <option value="">{t.sorts.newest}</option>
+            {SORTS.map((item) => (
+              <option
+                key={item}
+                value={item}
+                disabled={!currency && item !== "area-desc"}
+              >
+                {t.sorts[item]}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
       {results.length === 0 ? (
         <p className="text-center dark:text-white">{t.none}</p>

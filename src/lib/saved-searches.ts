@@ -4,7 +4,7 @@ import { and, count, desc, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { savedSearch } from "@/db/schema";
 import { isLocale } from "@/i18n/config";
-import { parseSearch, searchQuery } from "@/lib/listing-search";
+import { filterQuery, parseSearch } from "@/lib/listing-search";
 import type { CommandResult } from "@/lib/staff-commands";
 import { isRecord } from "@/lib/validation";
 
@@ -13,7 +13,7 @@ export const SEARCHES_PER_USER = 10;
 // The stored form of a search: only known filters, in one order. It is also a
 // path Better Auth accepts in a sign-in link, which rejects a bare "*".
 export const savedQuery = (query: string) =>
-  searchQuery(parseSearch(new URLSearchParams(query))).replaceAll("*", "%2A");
+  filterQuery(parseSearch(new URLSearchParams(query))).replaceAll("*", "%2A");
 
 export async function saveSearch(
   userId: string,

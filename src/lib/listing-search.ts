@@ -8,11 +8,17 @@ import {
   type Operation,
 } from "./listing";
 
+// Without one, the newest listing comes first.
+export const SORTS = ["price", "price-desc", "area-desc"] as const;
+export type Sort = (typeof SORTS)[number];
+
 export type SearchFacts = {
   operation: Operation;
   categories: Category[];
   district: string;
   beds: number;
+  baths: number;
+  area: number;
   price: number;
   currency: string;
   // Folded name, address, district, city and reference.
@@ -25,7 +31,12 @@ export type ListingSearch = {
   category?: Category;
   district: string;
   beds?: number;
+  baths?: number;
+  // The least, in square metres.
+  area?: number;
+  min?: number;
   max?: number;
+  sort?: Sort;
 };
 
 export const EMPTY_SEARCH: ListingSearch = { q: "", district: "" };
@@ -39,13 +50,15 @@ export function searchFacts(
   listing: Listing,
   defaultCurrency: string,
 ): SearchFacts {
-  const { operation, categories, district, beds, price } = listing;
+  const { operation, categories, district, beds, baths, area, price } = listing;
   const { name, address, city, reference } = listing;
   return {
     operation,
     categories,
     district,
     beds,
+    baths,
+    area,
     price,
     currency: listing.currency ?? defaultCurrency,
     text: fold([name, address, district, city, reference].join(" ")),
@@ -64,7 +77,11 @@ export function parseSearch(params: URLSearchParams): ListingSearch {
     category: CATEGORIES.find((item) => item === params.get("category")),
     district: params.get("district") ?? "",
     beds: positive(params.get("beds")),
+    baths: positive(params.get("baths")),
+    area: positive(params.get("area")),
+    min: positive(params.get("min")),
     max: positive(params.get("max")),
+    sort: SORTS.find((item) => item === params.get("sort")),
   };
 }
 
@@ -76,8 +93,11 @@ export function searchQuery(search: ListingSearch): string {
   return params.toString();
 }
 
-// A highest price means something only among prices of one kind: one operation
-// in one currency.
+// The filters alone: an order says nothing about which listings match.
+export const filterQuery = (search: ListingSearch): string =>
+  searchQuery({ ...search, sort: undefined });
+
+// Prices compare only among prices of one kind: one operation in one currency.
 export function priceCurrency(
   facts: SearchFacts[],
   operation: Operation | undefined,
@@ -90,25 +110,39 @@ export function priceCurrency(
   return currencies.size === 1 ? [...currencies][0] : undefined;
 }
 
+function compare(a: SearchFacts, b: SearchFacts, sort: Sort): number {
+  if (sort === "price") return a.price - b.price;
+  if (sort === "price-desc") return b.price - a.price;
+  return b.area - a.area;
+}
+
 export function filterListings<T extends { facts: SearchFacts }>(
   items: T[],
-  { q, operation, category, district, beds, max }: ListingSearch,
+  search: ListingSearch,
 ): T[] {
+  const { q, operation, category, district, beds, baths, area } = search;
+  const { min, max, sort } = search;
   const words = fold(q).split(/\s+/).filter(Boolean);
-  const limit = priceCurrency(
-    items.map((item) => item.facts),
-    operation,
-  )
-    ? max
-    : undefined;
+  const priced = Boolean(
+    priceCurrency(
+      items.map((item) => item.facts),
+      operation,
+    ),
+  );
 
-  return items.filter(
+  const found = items.filter(
     ({ facts }) =>
       words.every((word) => facts.text.includes(word)) &&
       (!operation || facts.operation === operation) &&
       (!category || facts.categories.includes(category)) &&
       (!district || facts.district === district) &&
       (!beds || facts.beds >= beds) &&
-      (!limit || facts.price <= limit),
+      (!baths || facts.baths >= baths) &&
+      (!area || facts.area >= area) &&
+      (!priced || !min || facts.price >= min) &&
+      (!priced || !max || facts.price <= max),
   );
+  return sort && (priced || sort === "area-desc")
+    ? found.toSorted((a, b) => compare(a.facts, b.facts, sort))
+    : found;
 }

@@ -23,6 +23,11 @@ export function describeSearch(
     search.category && categoryLabels(t)[search.category],
     search.district,
     search.beds && fill(t.account.searchBeds, { count: search.beds }),
+    search.baths && fill(t.account.searchBaths, { count: search.baths }),
+    search.area &&
+      fill(t.account.searchArea, { area: search.area.toLocaleString(locale) }),
+    search.min &&
+      fill(t.account.searchMin, { price: search.min.toLocaleString(locale) }),
     search.max &&
       fill(t.account.searchMax, { price: search.max.toLocaleString(locale) }),
   ]

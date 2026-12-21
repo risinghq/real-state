@@ -8,6 +8,7 @@ import SaveSearchButton, {
 } from "@/components/Account/SaveSearchButton";
 import type { Locale } from "@/i18n/config";
 import {
+  filterQuery,
   parseSearch,
   searchQuery,
   type ListingSearch as Search,
@@ -56,7 +57,7 @@ export default function ListingSearch({
     );
   };
 
-  const current = searchQuery(search);
+  const filters = filterQuery(search);
 
   return (
     <SearchResults
@@ -67,8 +68,8 @@ export default function ListingSearch({
       actions={
         save && (
           <SaveSearchButton
-            key={current}
-            query={current}
+            key={filters}
+            query={filters}
             locale={save.locale}
             t={save.t}
           />
