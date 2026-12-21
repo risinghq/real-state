@@ -26,7 +26,7 @@ export default function FavoriteList({
     return (
       <div className="text-center dark:text-white">
         <p>{empty}</p>
-        <Link href={browseHref} className="text-primary underline">
+        <Link href={browseHref} className="text-link underline">
           {browse}
         </Link>
       </div>

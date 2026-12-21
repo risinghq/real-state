@@ -35,7 +35,7 @@ export default async function ChangePasswordPage() {
         <SignOutButton
           locale={locale}
           label={t.dashboard.signOut}
-          className="text-dark/70 hover:text-primary mx-auto mt-4 block min-h-11 cursor-pointer dark:text-white/70"
+          className="text-dark/70 hover:text-link mx-auto mt-4 block min-h-11 cursor-pointer dark:text-white/70"
         />
       </div>
       <Toaster />

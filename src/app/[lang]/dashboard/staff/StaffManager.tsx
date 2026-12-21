@@ -33,8 +33,7 @@ export type StaffRow = {
 
 const inputClass =
   "text-dark focus:border-primary w-full rounded-2xl border border-solid border-black/10 bg-transparent px-4 py-2 text-base outline-none dark:border-white/20 dark:text-white";
-const buttonClass =
-  "border-primary text-primary hover:bg-primary cursor-pointer rounded-full border px-4 py-1 text-sm transition-colors duration-300 hover:text-white disabled:opacity-60";
+const buttonClass = "button-outline rounded-full px-4 py-1 text-sm";
 
 export default function StaffManager({
   staff,
@@ -156,7 +155,7 @@ export default function StaffManager({
         <button
           type="submit"
           disabled={pending}
-          className="border-primary bg-primary hover:text-primary cursor-pointer rounded-full border px-6 py-2 text-base text-white transition-colors duration-300 hover:bg-transparent disabled:opacity-60"
+          className="button-primary rounded-full px-6 py-2 text-base"
         >
           {t.add}
         </button>
@@ -209,9 +208,7 @@ export default function StaffManager({
                   </td>
                   <td className="flex flex-wrap gap-2 py-3">
                     {isSelf ? (
-                      <span className="text-dark/60 dark:text-white/60">
-                        {t.you}
-                      </span>
+                      <span className="text-muted">{t.you}</span>
                     ) : (
                       <>
                         {user.banned ? (

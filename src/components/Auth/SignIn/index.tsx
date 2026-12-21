@@ -9,7 +9,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { authClient } from "@/lib/auth-client";
 
 const inputClass =
-  "text-dark focus:border-primary dark:border-border_color dark:focus:border-primary w-full rounded-2xl border border-solid border-black/10 bg-transparent px-5 py-3 text-base transition-colors outline-none placeholder:text-gray-400 focus-visible:shadow-none dark:border-white/20 dark:text-white";
+  "text-dark focus:border-primary dark:border-border_color dark:focus:border-primary w-full rounded-2xl border border-solid border-black/10 bg-transparent px-5 py-3 text-base transition-colors outline-none focus-visible:shadow-none dark:border-white/20 dark:text-white";
 
 export default function Signin({
   locale,
@@ -77,7 +77,7 @@ export default function Signin({
           <button
             type="submit"
             disabled={pending}
-            className="border-primary bg-primary hover:text-primary flex w-full cursor-pointer items-center justify-center rounded-2xl border px-5 py-3 text-base text-white transition-colors duration-300 ease-in-out hover:bg-transparent disabled:opacity-60"
+            className="button-primary flex w-full items-center justify-center rounded-2xl px-5 py-3 text-base"
           >
             {pending ? t.submitting : t.submit}
           </button>

@@ -41,7 +41,7 @@ export default async function Footer() {
               </h2>
               <Link
                 href={localePath(locale, "/contactus")}
-                className="bg-primary hover:text-dark inline-block rounded-full px-8 py-4 font-semibold text-white transition-colors hover:bg-white"
+                className="bg-primary text-dark inline-block rounded-full px-8 py-4 font-semibold transition-colors hover:bg-white"
               >
                 {t.footer.cta}
               </Link>
@@ -55,7 +55,7 @@ export default async function Footer() {
                   <li key={link.path}>
                     <Link
                       href={localePath(locale, link.path)}
-                      className="text-xm text-white/40 hover:text-white"
+                      className="text-xm text-white/60 hover:text-white"
                     >
                       {link.label}
                     </Link>
@@ -66,7 +66,7 @@ export default async function Footer() {
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-6 py-6">
-          <p className="text-sm text-white/40">
+          <p className="text-sm text-white/60">
             {fill(t.footer.rights, {
               year: new Date().getFullYear(),
               name: site.name,
@@ -75,13 +75,13 @@ export default async function Footer() {
           </p>
           <Link
             href={localePath(locale, "/privacy")}
-            className="hover:text-primary text-sm text-white/40"
+            className="hover:text-primary text-sm text-white/60"
           >
             {t.footer.privacy}
           </Link>
           <Link
             href={localePath(locale, "/cookies")}
-            className="hover:text-primary text-sm text-white/40"
+            className="hover:text-primary text-sm text-white/60"
           >
             {t.footer.cookies}
           </Link>
@@ -90,7 +90,7 @@ export default async function Footer() {
               href={complaintsBookUrl}
               target="_blank"
               rel="noreferrer"
-              className="hover:text-primary text-sm text-white/40"
+              className="hover:text-primary text-sm text-white/60"
             >
               {t.footer.complaintsBook}
             </a>
@@ -101,7 +101,7 @@ export default async function Footer() {
               href={url}
               target="_blank"
               rel="noreferrer"
-              className="hover:text-primary text-sm text-white/40"
+              className="hover:text-primary text-sm text-white/60"
             >
               {name}
             </a>

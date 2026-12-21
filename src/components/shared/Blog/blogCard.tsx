@@ -11,8 +11,8 @@ export function getBlogHref(locale: Locale, slug: string) {
 
 export function BlogMeta({ blog, locale }: { blog: Blog; locale: Locale }) {
   return (
-    <p className="text-dark/60 flex items-center gap-2 text-sm dark:text-white/60">
-      <span className="text-primary font-semibold">{blog.tag}</span>
+    <p className="text-muted flex items-center gap-2 text-sm">
+      <span className="text-link font-semibold">{blog.tag}</span>
       <span aria-hidden="true">·</span>
       <time dateTime={blog.date}>{formatDate(locale, blog.date)}</time>
     </p>
@@ -22,8 +22,8 @@ export function BlogMeta({ blog, locale }: { blog: Blog; locale: Locale }) {
 const cover =
   "aspect-[3/2] w-full object-cover duration-300 motion-safe:transition-transform motion-safe:group-hover:scale-105";
 const heading =
-  "text-dark group-hover:text-primary font-semibold text-balance dark:text-white";
-const summary = "text-dark/60 text-base text-pretty dark:text-white/60";
+  "text-dark group-hover:text-link font-semibold text-balance dark:text-white";
+const summary = "text-muted text-base text-pretty";
 
 export default function BlogCard({
   blog,

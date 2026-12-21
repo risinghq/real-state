@@ -37,7 +37,7 @@ export default async function UnsubscribePage({
           <form action={stop}>
             <button
               type="submit"
-              className="bg-primary hover:bg-dark cursor-pointer rounded-2xl px-5 py-3 text-white transition-colors"
+              className="button-primary rounded-2xl px-5 py-3"
             >
               {t.unsubscribe.confirm}
             </button>

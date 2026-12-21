@@ -20,7 +20,7 @@ export default async function BlogSmall() {
           />
           <Link
             href={localePath(locale, "/blogs")}
-            className="bg-dark dark:text-dark hover:bg-primary rounded-full px-8 py-4 text-white duration-300 dark:bg-white"
+            className="bg-dark dark:text-dark hover:bg-primary hover:text-dark rounded-full px-8 py-4 text-white duration-300 dark:bg-white"
           >
             {t.home.readAll}
           </Link>

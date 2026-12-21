@@ -58,20 +58,20 @@ export default function PropertyCard({
       <div className="p-6">
         <div className="mobile:flex-row mobile:gap-0 mb-6 flex flex-col justify-between gap-5">
           <div>
-            <h3 className="group-hover:text-primary text-xl font-medium text-black duration-300 dark:text-white">
+            <h3 className="group-hover:text-link text-xl font-medium text-black duration-300 dark:text-white">
               <Link href={href}>{name}</Link>
             </h3>
-            <p className="text-base font-normal text-black/50 dark:text-white/50">
+            <p className="text-muted text-base font-normal">
               {listingLocation(property)}
             </p>
             <EnergyRating
               listing={property}
               t={t.property}
-              className="text-sm text-black/50 dark:text-white/50"
+              className="text-muted text-sm"
             />
           </div>
           <div>
-            <span className="text-primary bg-primary/10 inline-block rounded-full px-5 py-2 text-base font-normal tabular-nums">
+            <span className="text-link bg-primary/10 inline-block rounded-full px-5 py-2 text-base font-normal tabular-nums">
               {listingPrice(locale, t, property)}
             </span>
           </div>
@@ -83,9 +83,7 @@ export default function PropertyCard({
               className="mobile:px-6 flex flex-col gap-2 px-3 text-black first:pl-0 dark:text-white"
             >
               <Icon size={20} aria-hidden="true" />
-              <dt className="mobile:text-sm text-xs text-black/50 dark:text-white/50">
-                {label}
-              </dt>
+              <dt className="mobile:text-sm text-muted text-xs">{label}</dt>
               <dd className="mobile:text-base text-sm">{value}</dd>
             </div>
           ))}

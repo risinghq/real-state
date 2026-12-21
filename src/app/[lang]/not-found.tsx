@@ -27,12 +27,10 @@ export default async function NotFound() {
         <h1 className="text-dark text-40 lg:text-52 font-bold text-balance dark:text-white">
           {t.notFound.title}
         </h1>
-        <p className="text-dark/50 text-lg text-pretty dark:text-white/50">
-          {t.notFound.text}
-        </p>
+        <p className="text-muted text-lg text-pretty">{t.notFound.text}</p>
         <Link
           href={localePath(locale, "/")}
-          className="bg-primary hover:bg-dark mt-8 inline-block rounded-full px-8 py-4 font-semibold text-white transition-colors"
+          className="button-primary mt-8 inline-block rounded-full px-8 py-4 font-semibold"
         >
           {t.notFound.home}
         </Link>

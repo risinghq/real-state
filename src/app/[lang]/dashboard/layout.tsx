@@ -9,7 +9,7 @@ import { requireStaff } from "@/lib/dal";
 
 export const metadata: Metadata = { robots: { index: false } };
 
-const linkClass = "text-dark hover:text-primary text-base dark:text-white";
+const linkClass = "text-dark hover:text-link text-base dark:text-white";
 
 export default async function DashboardLayout({
   children,

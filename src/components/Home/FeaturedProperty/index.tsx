@@ -52,12 +52,12 @@ export default async function FeaturedProperty() {
         <div className="flex flex-col gap-10">
           <div>
             <SectionHeading badge={t.home.featuredBadge} title={name} />
-            <p className="text-dark/50 flex items-center gap-2.5 text-base dark:text-white/50">
+            <p className="text-muted flex items-center gap-2.5 text-base">
               <MapPin size={24} aria-hidden="true" />
               {location}
             </p>
           </div>
-          <p className="text-dark/50 text-base text-pretty dark:text-white/50">
+          <p className="text-muted text-base text-pretty">
             {description[locale] ??
               fill(t.property.defaultDescription, {
                 name,
@@ -83,7 +83,7 @@ export default async function FeaturedProperty() {
           <div className="flex flex-wrap items-center gap-10">
             <Link
               href={localePath(locale, "/contactus")}
-              className="bg-primary hover:bg-dark rounded-full px-8 py-4 text-white duration-300"
+              className="button-primary rounded-full px-8 py-4"
             >
               {t.common.getInTouch}
             </Link>
@@ -91,7 +91,7 @@ export default async function FeaturedProperty() {
               <p className="text-dark text-3xl font-medium tabular-nums dark:text-white">
                 {listingPrice(locale, t, property)}
               </p>
-              <p className="text-dark/50 text-base dark:text-white/50">
+              <p className="text-muted text-base">
                 {t.property.priceLabel[operation]}
               </p>
             </div>

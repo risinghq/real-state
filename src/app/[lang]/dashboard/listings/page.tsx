@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.dashboard.listings };
 }
 
-const linkClass = "text-primary underline-offset-4 hover:underline";
+const linkClass = "text-link underline-offset-4 hover:underline";
 
 export default async function ListingsDashboardPage() {
   await requireStaff();

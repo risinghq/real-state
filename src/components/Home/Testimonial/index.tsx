@@ -57,7 +57,7 @@ export default async function Testimonial() {
                       />
                       <div>
                         <p className="text-xm font-medium text-white">{name}</p>
-                        <p className="text-white/40">{t.home.buyer}</p>
+                        <p className="text-white/60">{t.home.buyer}</p>
                       </div>
                     </figcaption>
                   </div>

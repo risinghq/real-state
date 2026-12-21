@@ -57,12 +57,12 @@ export default function EmailSignIn({
         required
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="text-dark focus:border-primary dark:focus:border-primary w-full rounded-2xl border border-black/10 bg-transparent px-5 py-3 text-base transition-colors outline-none placeholder:text-gray-400 dark:border-white/20 dark:text-white"
+        className="text-dark focus:border-primary dark:focus:border-primary w-full rounded-2xl border border-black/10 bg-transparent px-5 py-3 text-base transition-colors outline-none dark:border-white/20 dark:text-white"
       />
       <button
         type="submit"
         disabled={pending}
-        className="bg-primary hover:bg-dark cursor-pointer rounded-2xl px-5 py-3 text-base text-white transition-colors disabled:opacity-60"
+        className="button-primary rounded-2xl px-5 py-3 text-base"
       >
         {pending ? t.sending : t.send}
       </button>

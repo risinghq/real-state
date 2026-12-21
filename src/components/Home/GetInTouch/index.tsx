@@ -38,7 +38,7 @@ export default async function GetInTouch() {
                 <p
                   key={`${copy}-${line}`}
                   aria-hidden={copy > 0}
-                  className="relative whitespace-nowrap text-white uppercase after:absolute after:top-3 after:-right-32 after:h-px after:w-20 after:bg-white"
+                  className="text-dark after:bg-dark relative whitespace-nowrap uppercase after:absolute after:top-3 after:-right-32 after:h-px after:w-20"
                 >
                   {line}
                 </p>

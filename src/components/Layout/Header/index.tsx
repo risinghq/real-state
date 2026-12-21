@@ -42,7 +42,7 @@ export default function Header({
   }, []);
 
   const home = localePath(locale, "/");
-  // The home page hero is dark, so the unstuck header is white there.
+  // The home page hero is light in both themes, so the header over it is dark.
   const onHero = pathname === home && !sticky;
   const closeMenu = () => menu.current?.close();
 
@@ -70,18 +70,18 @@ export default function Header({
             alt={site.name}
             width={140}
             height={40}
-            className={onHero ? "hidden" : "dark:hidden"}
+            className={onHero ? "block" : "dark:hidden"}
           />
           <Image
             src="/images/header/logo.svg"
             alt={site.name}
             width={140}
             height={40}
-            className={onHero ? "block" : "hidden dark:block"}
+            className={onHero ? "hidden" : "hidden dark:block"}
           />
         </Link>
         <div
-          className={`flex items-center gap-1 sm:gap-4 ${onHero ? "text-white" : "text-dark dark:text-white"}`}
+          className={`flex items-center gap-1 sm:gap-4 ${onHero ? "text-dark" : "text-dark dark:text-white"}`}
         >
           {locales
             .filter((other) => other !== locale)
@@ -92,10 +92,10 @@ export default function Header({
                 href={localePath(other, path)}
                 hrefLang={other}
                 lang={other}
-                aria-label={languageNames[other]}
                 className="hover:text-primary flex size-11 items-center justify-center font-semibold uppercase"
               >
                 {other}
+                <span className="sr-only"> {languageNames[other]}</span>
               </a>
             ))}
           {/* A phone has no room for it; the menu links there too. */}
@@ -141,7 +141,7 @@ export default function Header({
             onClick={() => menu.current?.showModal()}
             className={`flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-3 rounded-full border font-semibold transition-colors sm:px-5 sm:py-3 ${
               onHero
-                ? "text-dark border-white bg-white hover:bg-transparent hover:text-white"
+                ? "bg-dark border-dark hover:text-dark text-white hover:bg-transparent"
                 : "bg-dark border-dark hover:text-dark dark:text-dark text-white hover:bg-transparent dark:border-white dark:bg-white dark:hover:bg-transparent dark:hover:text-white"
             }`}
           >
@@ -189,7 +189,7 @@ export default function Header({
                 href={localePath(locale, "/dashboard")}
                 prefetch={false}
                 onClick={closeMenu}
-                className="bg-primary border-primary hover:text-primary mt-3 rounded-full border px-8 py-4 font-semibold text-white transition-colors hover:bg-transparent"
+                className="bg-primary border-primary text-dark hover:text-primary mt-3 rounded-full border px-8 py-4 font-semibold transition-colors hover:bg-transparent"
               >
                 {nav.staffArea}
               </Link>
@@ -197,7 +197,7 @@ export default function Header({
           </div>
 
           <div className="my-16 flex flex-col items-start gap-1 text-white">
-            <p className="sm:text-xm text-white/40">{t.contact}</p>
+            <p className="sm:text-xm text-white/60">{t.contact}</p>
             <a
               href={`mailto:${site.email}`}
               className="sm:text-xm hover:text-primary font-medium"

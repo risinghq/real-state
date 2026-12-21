@@ -23,12 +23,12 @@ export default function MapEmbed({
         <button
           type="button"
           onClick={() => setShown(true)}
-          className="bg-primary hover:bg-dark flex cursor-pointer items-center gap-2 rounded-full px-8 py-4 text-base text-white transition-colors"
+          className="button-primary flex items-center gap-2 rounded-full px-8 py-4 text-base"
         >
           <MapPin size={20} aria-hidden="true" />
           {show}
         </button>
-        <p className="text-dark/60 text-sm dark:text-white/60">{notice}</p>
+        <p className="text-muted text-sm">{notice}</p>
       </div>
     );
   }

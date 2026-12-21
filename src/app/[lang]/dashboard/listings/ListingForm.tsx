@@ -308,7 +308,7 @@ export default function ListingForm({
         <button
           type="submit"
           disabled={pending || uploading}
-          className="border-primary bg-primary hover:text-primary cursor-pointer rounded-full border px-6 py-2 text-base text-white transition-colors duration-300 hover:bg-transparent disabled:opacity-60"
+          className="button-primary rounded-full px-6 py-2 text-base"
         >
           {t.save}
         </button>
@@ -316,7 +316,7 @@ export default function ListingForm({
           <button
             type="button"
             disabled={pending}
-            className="border-primary text-primary hover:bg-primary cursor-pointer rounded-full border px-6 py-2 text-base transition-colors duration-300 hover:text-white disabled:opacity-60"
+            className="button-outline rounded-full px-6 py-2 text-base"
             onClick={() => {
               if (!window.confirm(fill(t.deletePrompt, { name: listing.name })))
                 return;

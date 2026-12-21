@@ -40,7 +40,7 @@ function Field({
 }) {
   return (
     <label
-      className={`flex min-w-0 flex-col justify-end gap-2 text-sm text-black/60 dark:text-white/60 ${className}`}
+      className={`text-muted flex min-w-0 flex-col justify-end gap-2 text-sm ${className}`}
     >
       {label}
       {children}
@@ -182,7 +182,7 @@ export default function SearchResults({
             <button
               type="button"
               onClick={() => onChange?.(parseSearch(new URLSearchParams()))}
-              className="text-primary cursor-pointer underline"
+              className="text-link cursor-pointer underline"
             >
               {t.clear}
             </button>

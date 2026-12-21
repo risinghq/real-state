@@ -9,6 +9,10 @@
   --color-lightskyblue: #9cc2dd;
   --color-dark: #172023;
 
+  /* Text on a page background. The brand colour is too light to read there. */
+  --color-link: #047857;
+  --color-muted: #5d6365;
+
   --shadow-3xl: 0px 4px 6px -2px #0000000d, 0px 10px 15px -3px #0000001a;
   --shadow-auth: 0 20px 25px -5px #0000001a;
   --shadow-dark-auth:
@@ -43,6 +47,24 @@
       transform: translateX(-103%);
     }
   }
+}
+
+.dark {
+  --color-link: var(--color-primary);
+  --color-muted: #b9bcbd;
+}
+
+@utility button-primary {
+  @apply bg-primary text-dark hover:bg-dark dark:hover:text-dark cursor-pointer transition-colors duration-300 hover:text-white disabled:opacity-60 dark:hover:bg-white;
+}
+
+@utility button-outline {
+  @apply border-primary text-link hover:bg-primary hover:text-dark cursor-pointer border transition-colors duration-300 disabled:opacity-60;
+}
+
+/* The default placeholder is half as strong as the text, too faint to read. */
+::placeholder {
+  color: var(--color-muted);
 }
 
 html {
@@ -92,7 +114,7 @@ section {
 }
 
 .blog-details a {
-  @apply text-primary underline;
+  @apply text-link underline;
 }
 
 .blog-details h2,

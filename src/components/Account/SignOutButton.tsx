@@ -15,7 +15,7 @@ export default function SignOutButton({ label }: { label: string }) {
         forgetFavorites();
         router.refresh();
       }}
-      className="text-primary cursor-pointer underline"
+      className="text-link cursor-pointer underline"
     >
       {label}
     </button>

@@ -44,7 +44,7 @@ export default function SaveSearchButton({
     return (
       <output>
         {t.account.searchSaved}{" "}
-        <Link href={accountPath} className="text-primary underline">
+        <Link href={accountPath} className="text-link underline">
           {t.account.savedSearches}
         </Link>
       </output>
@@ -57,7 +57,7 @@ export default function SaveSearchButton({
         type="button"
         onClick={save}
         disabled={pending}
-        className="text-primary cursor-pointer underline disabled:opacity-60"
+        className="text-link cursor-pointer underline disabled:opacity-60"
       >
         {t.account.saveSearch}
       </button>

@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.dashboard.enquiries };
 }
 
-const linkClass = "text-primary underline-offset-4 hover:underline";
+const linkClass = "text-link underline-offset-4 hover:underline";
 
 export default async function EnquiriesPage() {
   const { user } = await requireStaff();
@@ -35,7 +35,7 @@ export default async function EnquiriesPage() {
             key={enquiry.id}
             className="rounded-2xl border border-black/10 p-6 dark:border-white/20"
           >
-            <p className="text-sm text-black/50 dark:text-white/50">
+            <p className="text-muted text-sm">
               <time dateTime={enquiry.createdAt.toISOString()}>
                 {received.format(enquiry.createdAt)}
               </time>

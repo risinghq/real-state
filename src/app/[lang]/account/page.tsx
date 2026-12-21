@@ -60,7 +60,7 @@ export default async function AccountPage({
                   >
                     <Link
                       href={localePath(locale, `/properties?${saved.query}`)}
-                      className="text-primary underline"
+                      className="text-link underline"
                     >
                       {describeSearch(saved.query, locale, t)}
                     </Link>
@@ -68,7 +68,7 @@ export default async function AccountPage({
                       <input type="hidden" name="id" value={saved.id} />
                       <button
                         type="submit"
-                        className="cursor-pointer text-black/60 underline dark:text-white/60"
+                        className="text-muted cursor-pointer underline"
                       >
                         {t.account.removeSearch}
                       </button>

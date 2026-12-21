@@ -80,7 +80,7 @@ export default async function Categories() {
             />
             <Link
               href={localePath(locale, "/properties")}
-              className="bg-primary hover:bg-dark mt-8 block w-fit rounded-full px-8 py-4 text-base leading-4 font-semibold text-white duration-300"
+              className="button-primary mt-8 block w-fit rounded-full px-8 py-4 text-base leading-4 font-semibold"
             >
               {t.home.viewProperties}
             </Link>

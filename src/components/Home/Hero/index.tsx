@@ -20,9 +20,9 @@ export default async function Hero() {
 
   return (
     <section className="py-0!">
-      <div className="from-skyblue via-lightskyblue relative overflow-hidden bg-linear-to-b/oklch to-white/10 dark:via-[#4298b0] dark:to-black/10">
+      <div className="from-skyblue via-lightskyblue relative overflow-hidden bg-linear-to-b/oklch to-white/10 dark:via-[#4298b0] dark:via-70% dark:to-black/10">
         <div className="max-w-8xl container mx-auto px-5 pt-32 md:pt-60 md:pb-68 2xl:px-0">
-          <div className="dark:text-dark relative z-10 text-center text-white md:text-start">
+          <div className="text-dark relative z-10 text-center md:text-start">
             <p className="text-xm font-medium">{property?.city}</p>
             <h1 className="md:max-w-45p mt-4 mb-6 text-5xl font-semibold tracking-tighter text-balance sm:text-7xl lg:text-8xl">
               {t.home.heroTitle}
@@ -30,14 +30,14 @@ export default async function Hero() {
             <div className="xs:flex-row flex flex-col justify-center gap-4 md:justify-start">
               <Link
                 href={localePath(locale, "/contactus")}
-                className="dark:border-dark dark:bg-dark text-dark dark:hover:text-dark rounded-full border border-white bg-white px-8 py-4 text-base font-semibold duration-300 hover:bg-transparent hover:text-white dark:text-white"
+                className="bg-dark hover:text-dark rounded-full px-8 py-4 text-base font-semibold text-white transition-colors duration-300 hover:bg-white"
               >
                 {t.common.getInTouch}
               </Link>
               {property && (
                 <Link
                   href={localePath(locale, `/properties/${property.slug}`)}
-                  className="dark:border-dark dark:text-dark dark:hover:bg-dark hover:text-dark rounded-full border border-white px-8 py-4 text-base font-semibold text-white duration-300 hover:bg-white dark:hover:text-white"
+                  className="text-dark hover:bg-dark rounded-full bg-white px-8 py-4 text-base font-semibold transition-colors duration-300 hover:text-white"
                 >
                   {t.common.viewDetails}
                 </Link>
@@ -69,7 +69,7 @@ export default async function Hero() {
                 <span className="text-2xl font-medium tabular-nums sm:text-3xl">
                   {listingPrice(locale, t, property)}
                 </span>
-                <span className="text-sm text-black/50 sm:text-base dark:text-white/50">
+                <span className="text-muted text-sm sm:text-base">
                   {listingBadge(t, property)}
                 </span>
               </li>

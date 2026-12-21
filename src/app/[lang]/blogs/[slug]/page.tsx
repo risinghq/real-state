@@ -60,18 +60,16 @@ export default async function PostPage({ params }: PostProps) {
         <header className="mx-auto max-w-2xl px-5 pt-36 sm:pt-44">
           <Link
             href={localePath(locale, "/blogs")}
-            className="text-dark/60 hover:text-primary -my-2 flex w-fit items-center gap-2 py-2 text-sm font-semibold duration-300 dark:text-white/60"
+            className="text-muted hover:text-link -my-2 flex w-fit items-center gap-2 py-2 text-sm font-semibold duration-300"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             {t.blog.back}
           </Link>
-          <p className="text-primary mt-8 text-sm font-semibold">{post.tag}</p>
+          <p className="text-link mt-8 text-sm font-semibold">{post.tag}</p>
           <h1 className="text-dark mt-2 text-3xl leading-tight font-semibold text-balance sm:text-5xl dark:text-white">
             {post.title}
           </h1>
-          <p className="text-dark/60 mt-4 text-lg text-pretty dark:text-white/60">
-            {post.detail}
-          </p>
+          <p className="text-muted mt-4 text-lg text-pretty">{post.detail}</p>
           <div className="mt-8 flex items-center gap-3">
             <Image
               src={post.authorImage}
@@ -84,7 +82,7 @@ export default async function PostPage({ params }: PostProps) {
               <p className="text-dark font-semibold dark:text-white">
                 {post.author}
               </p>
-              <p className="text-dark/60 dark:text-white/60">
+              <p className="text-muted">
                 <time dateTime={date}>{formatDate(locale, date)}</time>
                 {" · "}
                 {fill(t.blog.readingTime, {

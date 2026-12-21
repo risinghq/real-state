@@ -22,11 +22,7 @@ export default function SectionHeading({
       <h2 className="text-40 lg:text-52 text-dark leading-[1.2] font-medium text-balance dark:text-white">
         {title}
       </h2>
-      {text ? (
-        <p className="text-dark/50 text-lg text-pretty dark:text-white/50">
-          {text}
-        </p>
-      ) : null}
+      {text ? <p className="text-muted text-lg text-pretty">{text}</p> : null}
     </div>
   );
 }

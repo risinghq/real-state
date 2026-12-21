@@ -87,14 +87,14 @@ export default async function PropertyPage({ params }: PropertyProps) {
         <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
           <div className="grid grid-cols-12 items-end gap-6">
             <div className="col-span-12 lg:col-span-8">
-              <p className="text-primary mb-2 text-base font-medium">
+              <p className="text-link mb-2 text-base font-medium">
                 {listingBadge(t, property)} ·{" "}
                 {fill(t.property.reference, { reference })}
               </p>
               <h1 className="lg:text-52 text-40 text-dark font-semibold text-balance dark:text-white">
                 {name}
               </h1>
-              <p className="text-dark/50 text-xm flex items-center gap-2.5 dark:text-white/50">
+              <p className="text-muted text-xm flex items-center gap-2.5">
                 <MapPin size={24} aria-hidden="true" />
                 {location}
               </p>
@@ -110,9 +110,7 @@ export default async function PropertyPage({ params }: PropertyProps) {
                   key={label}
                   className="mobile:px-8 flex flex-col-reverse px-3 text-black first:pl-0 dark:text-white"
                 >
-                  <dt className="text-sm text-black/50 dark:text-white/50">
-                    {label}
-                  </dt>
+                  <dt className="text-muted text-sm">{label}</dt>
                   <dd className="text-xm tabular-nums">{value}</dd>
                 </div>
               ))}
@@ -176,12 +174,12 @@ export default async function PropertyPage({ params }: PropertyProps) {
                 <p className="text-dark text-3xl font-medium tabular-nums dark:text-white">
                   {listingPrice(locale, t, property)}
                 </p>
-                <p className="text-dark/50 text-sm dark:text-white/50">
+                <p className="text-muted text-sm">
                   {t.property.priceLabel[operation]}
                 </p>
                 <a
                   href="#enquire"
-                  className="bg-primary hover:bg-dark mt-8 block w-full rounded-full px-8 py-4 text-center text-base text-white duration-300"
+                  className="button-primary mt-8 block w-full rounded-full px-8 py-4 text-center text-base"
                 >
                   {t.common.getInTouch}
                 </a>
@@ -190,7 +188,7 @@ export default async function PropertyPage({ params }: PropertyProps) {
                     href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(fill(t.property.whatsappMessage, { name, reference }))}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border-primary text-primary hover:bg-primary dark:bg-dark mt-4 block w-full rounded-full border bg-white px-8 py-4 text-center text-base duration-300 hover:text-white"
+                    className="button-outline dark:bg-dark mt-4 block w-full rounded-full bg-white px-8 py-4 text-center text-base"
                   >
                     {t.property.whatsapp}
                   </a>

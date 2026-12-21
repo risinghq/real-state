@@ -26,7 +26,7 @@ export default function NavLink({
         onClick={onClick}
         className={clsx(
           "group-hover:text-primary rounded-full py-3 text-3xl font-medium sm:text-5xl",
-          active ? "text-primary" : "text-white/40",
+          active ? "text-primary" : "text-white/60",
         )}
       >
         {label}

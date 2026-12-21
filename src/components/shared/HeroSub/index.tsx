@@ -19,9 +19,7 @@ export default function HeroSub({
       <h1 className="text-dark text-40 lg:text-52 font-bold text-balance dark:text-white">
         {title}
       </h1>
-      <p className="text-dark/50 text-lg text-pretty dark:text-white/50">
-        {description}
-      </p>
+      <p className="text-muted text-lg text-pretty">{description}</p>
     </section>
   );
 }

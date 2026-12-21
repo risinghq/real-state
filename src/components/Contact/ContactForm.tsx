@@ -107,16 +107,16 @@ export default function ContactForm({
           {fill(errors[result.error], {})}
         </p>
       )}
-      <p className="text-dark/60 text-sm dark:text-white/60">
+      <p className="text-muted text-sm">
         {t.privacy}{" "}
-        <Link href={privacyHref} className="hover:text-primary underline">
+        <Link href={privacyHref} className="hover:text-link underline">
           {t.privacyLink}
         </Link>
       </p>
       <button
         type="submit"
         disabled={pending}
-        className="bg-primary mobile:w-fit hover:bg-dark w-full cursor-pointer rounded-full px-8 py-4 font-semibold text-white transition-colors disabled:opacity-60"
+        className="button-primary mobile:w-fit w-full rounded-full px-8 py-4 font-semibold"
       >
         {pending ? t.sending : t.send}
       </button>

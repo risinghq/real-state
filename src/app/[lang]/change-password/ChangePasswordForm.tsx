@@ -95,7 +95,7 @@ export default function ChangePasswordForm({
       <button
         type="submit"
         disabled={pending}
-        className="border-primary bg-primary hover:text-primary cursor-pointer rounded-2xl border px-5 py-3 text-base text-white transition-colors duration-300 hover:bg-transparent disabled:opacity-60"
+        className="button-primary rounded-2xl px-5 py-3 text-base"
       >
         {pending ? t.submitting : t.submit}
       </button>
