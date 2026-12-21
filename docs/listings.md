@@ -53,4 +53,7 @@ and adds their addresses to the list. A line can also name a file under
 The button appears when `BLOB_READ_WRITE_TOKEN` is set. See
 [configuration](configuration.md#photo-storage).
 
+The listing page shows the first four photos. Clicking one opens a full-screen
+viewer with all of them, moved by swipe, arrow keys or buttons.
+
 Removing a photo or deleting a listing leaves the uploaded file in the store.
