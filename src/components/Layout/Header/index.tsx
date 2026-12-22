@@ -103,7 +103,7 @@ export default function Header({
                 href={localePath(other, path)}
                 hrefLang={other}
                 lang={other}
-                className="hover:text-primary flex size-11 items-center justify-center font-semibold uppercase"
+                className="flex size-11 items-center justify-center rounded-full font-semibold uppercase transition-[background-color] duration-150 hover:bg-current/10"
               >
                 {other}
                 <span className="sr-only"> {languageNames[other]}</span>
@@ -113,7 +113,7 @@ export default function Header({
           <Link
             href={localePath(locale, "/favorites")}
             aria-label={nav.favorites}
-            className="hover:text-primary flex size-11 items-center justify-center not-sm:hidden"
+            className="flex size-11 items-center justify-center rounded-full transition-[background-color] duration-150 not-sm:hidden hover:bg-current/10"
           >
             <Heart aria-hidden className="size-6" />
           </Link>
@@ -122,14 +122,14 @@ export default function Header({
               href={localePath(locale, "/account")}
               prefetch={false}
               aria-label={nav.account}
-              className="hover:text-primary flex size-11 items-center justify-center not-sm:hidden"
+              className="flex size-11 items-center justify-center rounded-full transition-[background-color] duration-150 not-sm:hidden hover:bg-current/10"
             >
               <User aria-hidden className="size-6" />
             </Link>
           )}
           <a
             href={`tel:${company.phone}`}
-            className="hover:text-primary flex min-h-11 items-center gap-2 font-medium not-xl:hidden"
+            className="decoration-primary flex min-h-11 items-center gap-2 font-medium decoration-2 underline-offset-8 not-xl:hidden hover:underline"
           >
             <Phone aria-hidden className="size-5" />
             {company.phone}
