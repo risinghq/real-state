@@ -5,7 +5,7 @@ import en from "../src/i18n/en";
 import es from "../src/i18n/es";
 import { formatPrice } from "../src/i18n/format";
 import { site } from "../src/site.config";
-import { adminState } from "./database";
+import { adminState, unplacedListing } from "./database";
 
 const t = { en, es }[defaultLocale];
 const path = (to: string) => localePath(defaultLocale, to);
@@ -384,10 +384,32 @@ test("a visitor's favorites survive a reload", async ({ page }) => {
   await expect(page.getByText(t.favorites.empty)).toBeVisible();
 });
 
+test("a listing with a position shows it on a map", async ({ page }) => {
+  await page.route("https://tiles.openfreemap.org/**", (route) =>
+    route.fulfill({ json: { version: 8, sources: {}, layers: [] } }),
+  );
+  await page.goto(path("/properties/elite-crest-villas"));
+  await page
+    .getByRole("heading", { name: t.property.locationTitle })
+    .scrollIntoViewIfNeeded();
+
+  await expect(
+    page.getByRole("region", {
+      name: new RegExp(`^${fill(t.property.map, { address: "" })}`),
+    }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: t.map.zoomIn }).click();
+  await expect(
+    page.getByRole("link", {
+      name: fill(t.property.openMap, { name: "Waze" }),
+    }),
+  ).toHaveAttribute("href", /ll=-?\d+\.\d+%2C-?\d+/);
+});
+
 test("Google Maps loads only when the visitor asks for it", async ({
   page,
 }) => {
-  await page.goto(path("/properties/elite-crest-villas"));
+  await page.goto(path(`/properties/${unplacedListing}`));
   const map = page.locator('iframe[src*="google.com/maps"]');
   await expect(
     page.getByRole("button", { name: t.property.showMap }),

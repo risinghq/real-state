@@ -20,6 +20,9 @@ export const company = {
 };
 export const adminState = "test-results/admin.json";
 
+// The one sample listing without a position.
+export const unplacedListing = "majestic-bay-villas";
+
 export const STAFF = 120;
 export const cronSecret = "end-to-end-cron-secret";
 
@@ -31,6 +34,9 @@ export async function resetDatabase() {
   try {
     await client.query("DELETE FROM listing WHERE id NOT LIKE 'sample-%'");
     await client.query("DELETE FROM agent WHERE id NOT LIKE 'sample-%'");
+    await client.query("UPDATE listing SET position = NULL WHERE slug = $1", [
+      unplacedListing,
+    ]);
     await client.query("TRUNCATE company");
     // Also clears the hourly limit on enquiries.
     await client.query("TRUNCATE enquiry");
