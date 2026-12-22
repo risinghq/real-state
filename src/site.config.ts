@@ -3,15 +3,16 @@
 
 import type { Company } from "@/db/schema";
 
-// Shown until an admin saves the company at /setup.
+// Shown until an admin saves the company at /setup. Peru assigns no number that
+// starts with 0, so these reach nobody.
 const sampleCompany: Company = {
   name: "Homely",
   logo: "/images/header/dark-logo.svg",
   logoDark: "/images/header/logo.svg",
-  phone: "+1-212-456-7890",
+  phone: "+51 000 000 100",
   email: "hello@homely.com",
-  whatsapp: "12124567890",
-  address: "20 S Aurora Ave, Miami",
+  whatsapp: "51000000100",
+  address: "Avenida José Larco, Miraflores, Lima",
   owner: null,
   taxId: null,
   agentRegistration: null,
@@ -26,6 +27,6 @@ export const site = {
   // The first language is the default. With only one, URLs have no prefix.
   locales: ["es", "en"],
   // Number and date formatting for each language.
-  intlLocale: { es: "es-US", en: "en-US" },
+  intlLocale: { es: "es-PE", en: "en-US" },
   currency: "USD",
 } as const;
