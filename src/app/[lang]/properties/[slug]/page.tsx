@@ -20,6 +20,7 @@ import AgentPhoto from "@/components/Agents/AgentPhoto";
 import ContactForm from "@/components/Contact/ContactForm";
 import FavoriteButton from "@/components/Favorites/FavoriteButton";
 import LazyPlaceMap from "@/components/Listings/LazyPlaceMap";
+import NearbyPlaces from "@/components/Listings/NearbyPlaces";
 import PhotoGallery from "@/components/Listings/PhotoGallery";
 import EmbedOnRequest from "@/components/shared/EmbedOnRequest";
 import EnergyRating from "@/components/shared/EnergyRating";
@@ -48,6 +49,7 @@ import {
 import { getListing, getListings } from "@/lib/listings";
 import { googleMapEmbed, mapLinks } from "@/lib/map-links";
 import { pageMetadata } from "@/lib/metadata";
+import { nearbyPlaces } from "@/lib/nearby-places";
 
 type PropertyProps = { params: Promise<{ slug: string }> };
 
@@ -99,6 +101,7 @@ export default async function PropertyPage({ params }: PropertyProps) {
   const description = listingDescription(locale, t, property);
   const perArea = pricePerArea(locale, t, property);
   const similar = similarListings(property, await getListings());
+  const nearby = property.position ? await nearbyPlaces(property.position) : [];
   const facts = [
     { label: t.common.bedrooms, value: beds },
     { label: t.common.bathrooms, value: baths },
@@ -300,6 +303,7 @@ export default async function PropertyPage({ params }: PropertyProps) {
               {property.position ? (
                 <LazyPlaceMap
                   position={property.position}
+                  places={nearby}
                   title={fill(t.property.map, { address: location })}
                   failed={t.property.mapFailed}
                   t={t.map}
@@ -328,6 +332,7 @@ export default async function PropertyPage({ params }: PropertyProps) {
                   </li>
                 ))}
               </ul>
+              <NearbyPlaces places={nearby} t={t.property.nearby} />
               <div id="enquire" className="mt-10 scroll-mt-32">
                 <h2 className="text-dark mb-6 text-xl font-medium dark:text-white">
                   {t.property.enquireTitle}

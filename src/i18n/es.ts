@@ -283,6 +283,17 @@ const es: Dictionary = {
     map: "Mapa de {address}",
     mapFailed: "El mapa no cargó. Abre la dirección en tu aplicación de mapas.",
     openMap: "Abrir en {name}",
+    nearby: {
+      title: "Lugares cercanos",
+      kinds: {
+        school: "Colegio",
+        transport: "Transporte público",
+        supermarket: "Supermercado",
+        park: "Parque",
+        hospital: "Hospital",
+      },
+      note: "Las distancias son en línea recta. Datos del mapa: OpenStreetMap.",
+    },
     showMap: "Ver mapa",
     mapNotice: "Google Maps guarda sus propias cookies.",
     energyConsumption: "Consumo de energía {rating}",

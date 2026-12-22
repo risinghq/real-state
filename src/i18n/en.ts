@@ -288,6 +288,17 @@ const en = {
     map: "Map of {address}",
     mapFailed: "The map did not load. Open the address in your map app.",
     openMap: "Open in {name}",
+    nearby: {
+      title: "Nearby places",
+      kinds: {
+        school: "School",
+        transport: "Public transport",
+        supermarket: "Supermarket",
+        park: "Park",
+        hospital: "Hospital",
+      },
+      note: "Distances are in a straight line. Map data: OpenStreetMap.",
+    },
     showMap: "Show map",
     mapNotice: "Google Maps saves its own cookies.",
     energyConsumption: "Energy consumption {rating}",
