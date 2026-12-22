@@ -95,10 +95,17 @@ visitor scrolls near it. There the wheel scrolls the page until the visitor
 presses the map. Without a position the page offers a Google map of the address,
 loaded on request. Links open the place in Google Maps and Waze.
 
+Under that map, a list names the two closest schools, stops, supermarkets, parks
+and hospitals within 1 km, and the map marks them.
+[`nearby-places.ts`](../src/lib/nearby-places.ts) reads them on the server from
+the same tiles and keeps them for a month. Distances are in a straight line. The
+list is left out when the position is missing or the tiles do not load.
+
 The map draws with MapLibre and loads its tiles from
 [OpenFreeMap](https://openfreemap.org), which needs no key and promises no
 uptime. To use another provider, change `styleUrl` in
-[`useMap.ts`](../src/components/shared/useMap.ts) and the service named in
+[`useMap.ts`](../src/components/shared/useMap.ts), `tilesUrl` in
+[`nearby-places.ts`](../src/lib/nearby-places.ts) and the service named in
 `/privacy` and `/cookies`.
 
 ## Photos
