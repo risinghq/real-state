@@ -55,11 +55,16 @@
 }
 
 @utility button-primary {
-  @apply bg-primary text-dark hover:bg-dark dark:hover:text-dark cursor-pointer transition-colors duration-300 hover:text-white disabled:opacity-60 dark:hover:bg-white;
+  @apply bg-primary text-dark hover:bg-dark dark:hover:text-dark cursor-pointer transition-[color,background-color,scale] duration-150 hover:text-white active:scale-[0.97] disabled:opacity-60 motion-reduce:active:scale-100 dark:hover:bg-white;
 }
 
 @utility button-outline {
-  @apply border-primary text-link hover:bg-primary hover:text-dark cursor-pointer border transition-colors duration-300 disabled:opacity-60;
+  @apply border-primary text-link hover:bg-primary hover:text-dark cursor-pointer border transition-[color,background-color,scale] duration-150 active:scale-[0.97] disabled:opacity-60 motion-reduce:active:scale-100;
+}
+
+/* A text box, select or textarea on the public pages. */
+@utility field {
+  @apply dark:bg-dark text-dark outline-link min-h-12 w-full rounded-xl border border-black/45 bg-white px-4 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-offset-1 dark:border-white/40 dark:text-white;
 }
 
 /* The default placeholder is half as strong as the text, too faint to read. */

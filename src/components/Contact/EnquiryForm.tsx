@@ -1,5 +1,6 @@
 "use client";
 
+import { CircleCheck } from "lucide-react";
 import Link from "next/link";
 import {
   createContext,
@@ -16,9 +17,6 @@ import type { CommandResult } from "@/lib/staff-commands";
 
 import { sendEnquiryAction } from "./actions";
 
-const inputClass =
-  "outline-primary h-14 w-full rounded-full border border-black/45 px-6 focus:outline dark:border-white/40";
-
 // Joins a label to its control. A label wrapped around the control would take
 // the options of a select, or the text of a textarea, into its own text.
 const FieldId = createContext<string | undefined>(undefined);
@@ -33,7 +31,7 @@ export function Field({
   const id = useId();
   return (
     <div className="flex w-full flex-col gap-2">
-      <label htmlFor={id} className="text-dark dark:text-white">
+      <label htmlFor={id} className="text-dark font-medium dark:text-white">
         {label}
       </label>
       <FieldId value={id}>{children}</FieldId>
@@ -42,30 +40,35 @@ export function Field({
 }
 
 export const Input = (props: React.ComponentProps<"input">) => (
-  <input id={useContext(FieldId)} className={inputClass} {...props} />
+  <input id={useContext(FieldId)} className="field" {...props} />
 );
 
 export const Select = (props: React.ComponentProps<"select">) => (
-  <select id={useContext(FieldId)} className={inputClass} {...props} />
+  <select id={useContext(FieldId)} className="field" {...props} />
 );
 
 export const TextArea = (props: React.ComponentProps<"textarea">) => (
   <textarea
     id={useContext(FieldId)}
     maxLength={2000}
-    className="outline-primary field-sizing-content min-h-36 rounded-2xl border border-black/45 px-6 py-3.5 focus:outline dark:border-white/40"
+    className="field field-sizing-content min-h-28"
+    onKeyDown={(event) => {
+      if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+        event.currentTarget.form?.requestSubmit();
+      }
+    }}
     {...props}
   />
 );
 
-// Who is writing. Every kind of enquiry asks for the same three details.
+// Who is writing. An agent answers by phone, so the email is optional.
 export function ContactFields({ t }: { t: Dictionary["contact"] }) {
   return (
     <>
       <Field label={t.name}>
         <Input name="name" autoComplete="name" maxLength={100} required />
       </Field>
-      <div className="flex flex-col gap-6 lg:flex-row">
+      <div className="flex flex-col gap-5 lg:flex-row">
         <Field label={t.phone}>
           <Input
             type="tel"
@@ -81,7 +84,6 @@ export function ContactFields({ t }: { t: Dictionary["contact"] }) {
             name="email"
             autoComplete="email"
             maxLength={254}
-            required
           />
         </Field>
       </div>
@@ -129,7 +131,8 @@ export default function EnquiryForm({
 
   if (result?.ok) {
     return (
-      <output className="text-dark block text-xl dark:text-white">
+      <output className="bg-primary/10 text-dark flex items-start gap-3 rounded-2xl p-6 text-lg dark:text-white">
+        <CircleCheck aria-hidden className="text-link mt-0.5 size-6 shrink-0" />
         {sent}
       </output>
     );
@@ -137,7 +140,7 @@ export default function EnquiryForm({
 
   return (
     // "post" keeps the fields out of the address bar before hydration.
-    <form method="post" onSubmit={send} className="flex flex-col gap-6">
+    <form method="post" onSubmit={send} className="flex flex-col gap-5">
       <input
         name="website"
         tabIndex={-1}
@@ -147,23 +150,23 @@ export default function EnquiryForm({
       />
       {children}
       {result && (
-        <p role="alert" className="text-red-600">
+        <p role="alert" className="text-red-700 dark:text-red-400">
           {fill(errors[result.error], {})}
         </p>
       )}
+      <button
+        type="submit"
+        disabled={pending}
+        className="button-primary mobile:w-fit min-h-12 w-full rounded-full px-8 py-3 font-semibold"
+      >
+        {pending ? t.sending : submit}
+      </button>
       <p className="text-muted text-sm">
         {t.privacy}{" "}
         <Link href={privacyHref} className="hover:text-link underline">
           {t.privacyLink}
         </Link>
       </p>
-      <button
-        type="submit"
-        disabled={pending}
-        className="button-primary mobile:w-fit w-full rounded-full px-8 py-4 font-semibold"
-      >
-        {pending ? t.sending : submit}
-      </button>
     </form>
   );
 }

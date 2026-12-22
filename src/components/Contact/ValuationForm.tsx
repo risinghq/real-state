@@ -37,7 +37,7 @@ export default function ValuationForm({
           required
         />
       </Field>
-      <div className="flex flex-col gap-6 lg:flex-row">
+      <div className="flex flex-col gap-5 lg:flex-row">
         <Field label={t.type}>
           <Select name="propertyType" required defaultValue="">
             <option value="" disabled>

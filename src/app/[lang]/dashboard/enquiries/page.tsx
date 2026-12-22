@@ -59,9 +59,11 @@ export default async function EnquiriesPage() {
               </p>
               <h2 className="text-xl font-medium">{enquiry.name}</h2>
               <p className="flex flex-wrap gap-x-6">
-                <a className={linkClass} href={`mailto:${enquiry.email}`}>
-                  {enquiry.email}
-                </a>
+                {enquiry.email && (
+                  <a className={linkClass} href={`mailto:${enquiry.email}`}>
+                    {enquiry.email}
+                  </a>
+                )}
                 <a className={linkClass} href={`tel:${enquiry.phone}`}>
                   {enquiry.phone}
                 </a>

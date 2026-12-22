@@ -332,7 +332,7 @@ const en = {
     infoText: "We are here to help you buy or sell.",
     name: "Name",
     phone: "Phone number",
-    email: "Email address",
+    email: "Email address (optional)",
     message: "Message",
     send: "Send message",
     sending: "Sending…",

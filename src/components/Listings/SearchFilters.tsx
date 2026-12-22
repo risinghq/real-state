@@ -9,9 +9,6 @@ import type { ListingSearch } from "@/lib/listing-search";
 
 import type { SearchLabels } from "./SearchResults";
 
-export const controlClass =
-  "outline-primary dark:bg-dark min-h-12 w-full rounded-full border border-black/10 bg-white px-5 py-2.5 text-base text-black focus:outline dark:border-white/10 dark:text-white";
-
 function Field({
   label,
   className = "",
@@ -52,7 +49,7 @@ function Choice({
         name={name}
         value={value ?? ""}
         onChange={(event) => onChange(event.target.value)}
-        className={controlClass}
+        className="field"
       >
         <option value="">{any}</option>
         {options.map((option) => (
@@ -85,7 +82,7 @@ function Amount({
         inputMode="numeric"
         value={value ?? ""}
         onChange={(event) => onChange(event.target.value)}
-        className={controlClass}
+        className="field"
       />
     </Field>
   );
@@ -131,7 +128,7 @@ export default function SearchFilters({
               value={search.q}
               onChange={(event) => onSet("q", event.target.value)}
               placeholder={t.placeholder}
-              className={controlClass}
+              className="field"
             />
           </Field>
           <Choice

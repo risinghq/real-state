@@ -153,7 +153,7 @@ export const enquiry = pgTable(
       .primaryKey()
       .$defaultFn(() => crypto.randomUUID()),
     name: text("name").notNull(),
-    email: text("email").notNull(),
+    email: text("email"),
     phone: text("phone").notNull(),
     // Always set on a question. An owner may ask for a valuation without one.
     message: text("message"),

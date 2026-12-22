@@ -129,6 +129,9 @@ function optional<T>(value: unknown, parse: (value: string) => T | undefined) {
   return trimmed ? parse(trimmed) : null;
 }
 
+const emailAddress = (value: string) =>
+  value.length <= 254 && isValidEmail(value) ? value : undefined;
+
 const webAddress = (value: string) =>
   value.length <= 500 &&
   URL.canParse(value) &&
@@ -361,8 +364,8 @@ export function parseEnquiry(input: unknown): Parsed<EnquiryInput> {
 
   const name = text(data.name, 100);
   if (!name) return fail("invalidName");
-  const email = text(data.email, 254);
-  if (!email || !isValidEmail(email)) return fail("invalidEmail");
+  const email = optional(data.email ?? "", emailAddress);
+  if (email === undefined) return fail("invalidEmail");
   const phone = text(data.phone, 30);
   if (!phone || !PHONE.test(phone)) return fail("invalidPhone");
   const message = text(data.message, 2000);

@@ -20,7 +20,7 @@ import {
   type SearchFacts,
 } from "@/lib/listing-search";
 
-import SearchFilters, { controlClass } from "./SearchFilters";
+import SearchFilters from "./SearchFilters";
 
 export type SearchItem = {
   id: string;
@@ -144,7 +144,7 @@ export default function SearchResults({
               name="sort"
               value={sort ?? ""}
               onChange={(event) => set("sort", event.target.value)}
-              className={`${controlClass} w-auto!`}
+              className="field w-auto"
             >
               <option value="">{t.sorts.newest}</option>
               {SORTS.map((item) => (

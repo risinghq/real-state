@@ -328,7 +328,7 @@ const es: Dictionary = {
     infoText: "Estamos para ayudarte a comprar o vender.",
     name: "Nombre",
     phone: "Teléfono",
-    email: "Correo electrónico",
+    email: "Correo electrónico (opcional)",
     message: "Mensaje",
     send: "Enviar mensaje",
     sending: "Enviando…",
