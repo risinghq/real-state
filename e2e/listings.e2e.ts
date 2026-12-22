@@ -272,7 +272,6 @@ test("an owner's valuation request reaches the dashboard with the property", asy
   await field(t.valuation.area).fill("85");
   await field(t.contact.name).fill("Rosa Díaz");
   await field(t.contact.phone).fill("+51 999 333 444");
-  await field(t.contact.email).fill("rosa@example.invalid");
   await page.getByRole("button", { name: t.valuation.submit }).click();
   await expect(page.getByRole("status")).toHaveText(t.valuation.sent);
 

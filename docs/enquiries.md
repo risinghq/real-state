@@ -7,6 +7,8 @@ a listing carries its reference. Owners ask for a valuation on `/sell`: it
 carries the address, the property type and an optional area, and the list labels
 it. Admins and agents read enquiries. Only an admin deletes one.
 
+A name and a phone number are required. The email is optional.
+
 The dashboard shows the latest 200, newest first. Older ones stay in the
 `enquiry` table. The site sends no email, so check the page for new ones.
 
