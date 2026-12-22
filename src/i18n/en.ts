@@ -76,6 +76,8 @@ const en = {
   footer: {
     heading: "Tell us what you are looking for.",
     cta: "Get in touch",
+    browse: "Browse",
+    services: "Services",
     rights: "© {year} {name}",
     privacy: "Privacy",
     cookies: "Cookies",
@@ -83,17 +85,26 @@ const en = {
     agentRegistration: "Agent registration {value}",
     complaintsBook: "Complaints book",
   },
+  legal: {
+    updated: "Last updated {date}",
+    contents: "On this page",
+  },
   privacy: {
     title: "Privacy notice",
     intro: "What we do with the data you give us on this site.",
     sections: {
       controller: {
         heading: "Who is responsible",
-        text: "{owner}, {address}. You can write to us at {email}.",
+        text: "{owner}, {address}, is responsible for the data you give us on this site. Write to {email} with any question about it.",
       },
       data: {
         heading: "What we collect",
-        text: "When you send a message we keep your name, phone number, email address, message and the property you ask about or want to sell. We also keep a code derived from your internet address, which limits how many messages one visitor can send.",
+        text: "When you send us a message, or ask for a visit or a valuation, we keep:",
+        items: [
+          "Your name and phone number, and your email address if you give it.",
+          "Your message, and the property you ask about or want to sell.",
+          "A code derived from your internet address, which limits how many messages one visitor can send.",
+        ],
       },
       use: {
         heading: "Why we use it",
@@ -101,44 +112,74 @@ const en = {
       },
       account: {
         heading: "Accounts and alerts",
-        text: "An account keeps your email address, your saved searches and your favorites. We email you new properties that match them. Every email has a link that stops them and deletes your searches. Write to {email} to delete your account.",
+        text: "An account is optional. It keeps your email address, your saved searches and your favorites. We email you new properties that match your searches. Every email has a link that stops them and deletes your searches. Write to {email} to delete your account.",
       },
       sharing: {
         heading: "Who else handles it",
-        text: "Our hosting, database and email providers handle it on our behalf. If you write to us on WhatsApp, see a map or play a video or virtual tour, the company that provides it handles your data under its own terms: Meta, OpenFreeMap, Google, Vimeo, Matterport or Kuula.",
+        text: "Our hosting, database and email providers handle it on our behalf. Some features come from other companies, which handle your data under their own terms when you use them:",
+        items: [
+          "Meta, if you write to us on WhatsApp.",
+          "OpenFreeMap, when you see a map.",
+          "Google, if you open a Google map or play a YouTube video.",
+          "Vimeo, Matterport or Kuula, if you play a video or virtual tour.",
+        ],
       },
       rights: {
         heading: "Your rights",
         text: "You can ask to see, correct or delete your data, or object to its use. Write to {email}. You can also complain to the data protection authority of your country.",
       },
     },
+    cookies: "A separate page lists what this site saves on your device.",
+    cookiesLink: "See the cookies we use",
   },
   cookies: {
     title: "Cookies",
-    intro: "What this site saves on your device.",
-    language: {
-      heading: "Language",
-      text: "A cookie named NEXT_LOCALE remembers the language you chose, for one year.",
-    },
-    theme: {
-      heading: "Light or dark theme",
-      text: "Your browser's local storage remembers the theme you chose. It is not sent to us.",
-    },
-    favorites: {
-      heading: "Favorites",
-      text: "Your browser's local storage keeps the list of properties you save as favorites. If you sign in, the list is also kept in your account.",
-    },
-    signIn: {
-      heading: "Signing in",
-      text: "Signing in saves cookies that keep you signed in. Visitors who do not sign in get none.",
+    intro:
+      "What this site saves on your device. None of it is used for advertising.",
+    columns: { name: "Name", purpose: "What it does", expires: "Kept for" },
+    kinds: { cookie: "Cookie", storage: "Local storage" },
+    stored: {
+      heading: "What we save",
+      text: "Your browser sends us the cookies with each page you open. Local storage stays in your browser.",
+      language: {
+        purpose: "Remembers the language you chose.",
+        expires: "1 year",
+      },
+      theme: {
+        purpose: "Remembers whether you chose the light or dark theme.",
+        expires: "Until you delete it",
+      },
+      favorites: {
+        purpose:
+          "Keeps the properties you save as favorites. If you sign in, your account keeps them too.",
+        expires: "Until you delete it",
+      },
+      synced: {
+        purpose: "Notes that your account already has your favorites.",
+        expires: "Until you delete it",
+      },
+      session: {
+        purpose: "Keeps you signed in. Saved only if you sign in.",
+        expires: "7 days",
+      },
+      signedIn: {
+        purpose:
+          "Tells the page that you are signed in. Saved only if you sign in.",
+        expires: "Until you close the browser",
+      },
     },
     analytics: {
       heading: "Visit statistics",
       text: "We count visits and measure page speed without cookies.",
     },
-    map: {
+    media: {
       heading: "Maps, videos and virtual tours",
-      text: "Our maps come from OpenFreeMap, which saves no cookies. When we only know the address of a property, its page offers a Google map instead. Videos and virtual tours come from YouTube, Vimeo, Matterport or Kuula. Google maps, videos and tours load only if you ask for them, and may then save their own cookies.",
+      text: "Our maps come from OpenFreeMap, which saves no cookies. Google maps, and videos and tours from YouTube, Vimeo, Matterport or Kuula, load only if you ask for them. They may then save their own cookies.",
+    },
+    remove: {
+      heading: "How to delete them",
+      text: "You can delete all of this in your browser's settings. You will be signed out, and you will lose the favorites that are not in an account.",
+      privacyLink: "Read how we handle your data",
     },
   },
   common: {

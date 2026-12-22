@@ -71,6 +71,8 @@ const es: Dictionary = {
   footer: {
     heading: "Cuéntanos qué estás buscando.",
     cta: "Escríbenos",
+    browse: "Explorar",
+    services: "Servicios",
     rights: "© {year} {name}",
     privacy: "Privacidad",
     cookies: "Cookies",
@@ -78,17 +80,26 @@ const es: Dictionary = {
     agentRegistration: "Registro de agente inmobiliario {value}",
     complaintsBook: "Libro de reclamaciones",
   },
+  legal: {
+    updated: "Última actualización: {date}",
+    contents: "En esta página",
+  },
   privacy: {
     title: "Aviso de privacidad",
     intro: "Qué hacemos con los datos que nos das en este sitio.",
     sections: {
       controller: {
         heading: "Quién es responsable",
-        text: "{owner}, {address}. Puedes escribirnos a {email}.",
+        text: "{owner}, {address}, es responsable de los datos que nos das en este sitio. Escribe a {email} si tienes alguna pregunta sobre ellos.",
       },
       data: {
         heading: "Qué datos guardamos",
-        text: "Cuando envías un mensaje guardamos tu nombre, teléfono, correo, mensaje y la propiedad por la que preguntas o que quieres vender. También guardamos un código generado a partir de tu dirección de internet, que limita cuántos mensajes puede enviar una persona.",
+        text: "Cuando nos envías un mensaje, o pides una visita o una valoración, guardamos:",
+        items: [
+          "Tu nombre y teléfono, y tu correo si nos lo das.",
+          "Tu mensaje y la propiedad por la que preguntas o que quieres vender.",
+          "Un código generado a partir de tu dirección de internet, que limita cuántos mensajes puede enviar una persona.",
+        ],
       },
       use: {
         heading: "Para qué los usamos",
@@ -96,44 +107,74 @@ const es: Dictionary = {
       },
       account: {
         heading: "Cuentas y avisos",
-        text: "Una cuenta guarda tu correo, tus búsquedas guardadas y tus favoritos. Te enviamos por correo las propiedades nuevas que coincidan. Cada correo trae un enlace para dejar de recibirlos y eliminar tus búsquedas. Escribe a {email} para eliminar tu cuenta.",
+        text: "La cuenta es opcional. Guarda tu correo, tus búsquedas y tus favoritos. Te enviamos por correo las propiedades nuevas que coincidan con tus búsquedas. Cada correo trae un enlace para dejar de recibirlos y eliminar tus búsquedas. Escribe a {email} para eliminar tu cuenta.",
       },
       sharing: {
         heading: "Quién más los trata",
-        text: "Nuestros proveedores de alojamiento, base de datos y correo los tratan por encargo nuestro. Si nos escribes por WhatsApp, ves un mapa o reproduces un video o un recorrido virtual, la empresa que lo ofrece trata tus datos según sus propias condiciones: Meta, OpenFreeMap, Google, Vimeo, Matterport o Kuula.",
+        text: "Nuestros proveedores de alojamiento, base de datos y correo los tratan por encargo nuestro. Algunas funciones son de otras empresas, que tratan tus datos según sus propias condiciones cuando las usas:",
+        items: [
+          "Meta, si nos escribes por WhatsApp.",
+          "OpenFreeMap, cuando ves un mapa.",
+          "Google, si abres un mapa de Google o reproduces un video de YouTube.",
+          "Vimeo, Matterport o Kuula, si reproduces un video o un recorrido virtual.",
+        ],
       },
       rights: {
         heading: "Tus derechos",
         text: "Puedes pedir ver, corregir o eliminar tus datos, u oponerte a su uso. Escribe a {email}. También puedes reclamar ante la autoridad de protección de datos de tu país.",
       },
     },
+    cookies: "Otra página detalla lo que este sitio guarda en tu dispositivo.",
+    cookiesLink: "Ver las cookies que usamos",
   },
   cookies: {
     title: "Cookies",
-    intro: "Qué guarda este sitio en tu dispositivo.",
-    language: {
-      heading: "Idioma",
-      text: "Una cookie llamada NEXT_LOCALE recuerda el idioma que elegiste, durante un año.",
-    },
-    theme: {
-      heading: "Tema claro u oscuro",
-      text: "El almacenamiento local de tu navegador recuerda el tema que elegiste. No se nos envía.",
-    },
-    favorites: {
-      heading: "Favoritos",
-      text: "El almacenamiento local de tu navegador guarda la lista de propiedades que marcas como favoritas. Si inicias sesión, la lista también se guarda en tu cuenta.",
-    },
-    signIn: {
-      heading: "Inicio de sesión",
-      text: "Al iniciar sesión se guardan cookies que mantienen tu sesión. Quien no inicia sesión no recibe ninguna.",
+    intro:
+      "Qué guarda este sitio en tu dispositivo. Nada de esto se usa para publicidad.",
+    columns: { name: "Nombre", purpose: "Para qué sirve", expires: "Duración" },
+    kinds: { cookie: "Cookie", storage: "Almacenamiento local" },
+    stored: {
+      heading: "Qué guardamos",
+      text: "Tu navegador nos envía las cookies con cada página que abres. El almacenamiento local se queda en tu navegador.",
+      language: {
+        purpose: "Recuerda el idioma que elegiste.",
+        expires: "1 año",
+      },
+      theme: {
+        purpose: "Recuerda si elegiste el tema claro o el oscuro.",
+        expires: "Hasta que lo borres",
+      },
+      favorites: {
+        purpose:
+          "Guarda las propiedades que marcas como favoritas. Si inicias sesión, también quedan en tu cuenta.",
+        expires: "Hasta que lo borres",
+      },
+      synced: {
+        purpose: "Indica que tu cuenta ya tiene tus favoritos.",
+        expires: "Hasta que lo borres",
+      },
+      session: {
+        purpose: "Mantiene tu sesión abierta. Solo se guarda si la inicias.",
+        expires: "7 días",
+      },
+      signedIn: {
+        purpose:
+          "Le indica a la página que iniciaste sesión. Solo se guarda si la inicias.",
+        expires: "Hasta que cierres el navegador",
+      },
     },
     analytics: {
       heading: "Estadísticas de visitas",
       text: "Contamos las visitas y medimos la velocidad de las páginas sin cookies.",
     },
-    map: {
+    media: {
       heading: "Mapas, videos y recorridos virtuales",
-      text: "Nuestros mapas vienen de OpenFreeMap, que no guarda cookies. Cuando solo conocemos la dirección de una propiedad, su página ofrece un mapa de Google. Los videos y recorridos virtuales vienen de YouTube, Vimeo, Matterport o Kuula. Los mapas de Google, los videos y los recorridos se cargan solo si los pides, y en ese momento pueden guardar sus propias cookies.",
+      text: "Nuestros mapas vienen de OpenFreeMap, que no guarda cookies. Los mapas de Google, y los videos y recorridos de YouTube, Vimeo, Matterport o Kuula, se cargan solo si los pides. En ese momento pueden guardar sus propias cookies.",
+    },
+    remove: {
+      heading: "Cómo borrarlas",
+      text: "Puedes borrar todo esto en la configuración de tu navegador. Se cerrará tu sesión y perderás los favoritos que no estén en una cuenta.",
+      privacyLink: "Lee cómo tratamos tus datos",
     },
   },
   common: {
