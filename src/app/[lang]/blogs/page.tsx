@@ -22,11 +22,7 @@ export default async function BlogsPage() {
 
   return (
     <main>
-      <HeroSub
-        title={t.blog.heading}
-        description={t.home.blogText}
-        badge={t.common.blog}
-      />
+      <HeroSub title={t.blog.heading} description={t.home.blogText} />
       <section className="pt-0!">
         <div className="max-w-8xl container mx-auto flex flex-col gap-16 px-5 2xl:px-0">
           {latest ? <FeaturedBlogCard blog={latest} locale={locale} /> : null}

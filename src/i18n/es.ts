@@ -73,7 +73,6 @@ const es: Dictionary = {
     rights: "© {year} {name}",
     privacy: "Privacidad",
     cookies: "Cookies",
-    legalBadge: "Legal",
     taxId: "Identificación fiscal {value}",
     agentRegistration: "Registro de agente inmobiliario {value}",
     complaintsBook: "Libro de reclamaciones",
@@ -213,10 +212,10 @@ const es: Dictionary = {
     baths: "Baños",
     area: "Área mínima (m²)",
     minPrice: "Precio mínimo ({currency})",
-    minPriceUnset: "Precio mínimo",
     maxPrice: "Precio máximo ({currency})",
-    maxPriceUnset: "Precio máximo",
-    chooseOperation: "¿Venta/alquiler?",
+    chooseOperation: "Para filtrar por precio, elige primero venta o alquiler.",
+    more: "Más filtros",
+    moreSet: "Más filtros ({count})",
     sort: "Ordenar por",
     sorts: {
       newest: "Más recientes",
@@ -232,6 +231,7 @@ const es: Dictionary = {
     map: {
       title: "Mapa de los resultados",
       pick: "Elige un precio en el mapa para ver la propiedad.",
+      close: "Cerrar",
       group: "{count} propiedades",
       unplaced: "Resultados sin ubicación en el mapa: {count}",
       failed: "El mapa no cargó. La lista muestra todos los resultados.",
@@ -241,9 +241,9 @@ const es: Dictionary = {
     zoomIn: "Acercar",
     zoomOut: "Alejar",
     attribution: "Mostrar las fuentes del mapa",
-    scroll: "Usa Ctrl + la rueda para acercar el mapa",
-    scrollMac: "Usa ⌘ + la rueda para acercar el mapa",
-    touch: "Usa dos dedos para mover el mapa",
+    scroll: "Haz clic en el mapa para acercarlo con la rueda",
+    scrollMac: "Haz clic en el mapa para acercarlo al desplazarte",
+    touch: "Toca el mapa para moverlo",
   },
   favorites: {
     save: "Guardar {name} en favoritos",
@@ -322,7 +322,6 @@ const es: Dictionary = {
     related: "Sigue leyendo",
   },
   contact: {
-    badge: "Contáctanos",
     title: "¿Tienes preguntas? Queremos ayudarte.",
     text: "¿Buscas casa o quieres vender? Nuestro equipo te asesora y conoce el mercado.",
     infoTitle: "Datos de contacto",
@@ -340,7 +339,6 @@ const es: Dictionary = {
     privacyLink: "Aviso de privacidad",
   },
   valuation: {
-    badge: "Vende con nosotros",
     title: "Averigua cuánto vale tu propiedad",
     text: "Cuéntanos de tu casa, departamento, oficina o terreno. Un asesor lo valoriza gratis y tú decides si vendes.",
     stepsTitle: "Cómo funciona",

@@ -22,11 +22,7 @@ export default async function FavoritesPage() {
 
   return (
     <main>
-      <HeroSub
-        title={t.nav.favorites}
-        description={t.favorites.description}
-        badge={t.common.properties}
-      />
+      <HeroSub title={t.nav.favorites} description={t.favorites.description} />
       <section className="pt-0!">
         <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
           <FavoriteList

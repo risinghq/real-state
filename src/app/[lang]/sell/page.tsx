@@ -21,13 +21,9 @@ export default async function SellPage() {
 
   return (
     <main>
-      <HeroSub
-        title={t.valuation.title}
-        description={t.valuation.text}
-        badge={t.valuation.badge}
-      />
-      <div className="container mx-auto flex max-w-5xl flex-col gap-12 px-5 pb-14 md:pb-28 lg:flex-row lg:gap-20 2xl:px-0">
-        <div className="lg:w-72 lg:shrink-0">
+      <HeroSub title={t.valuation.title} description={t.valuation.text} />
+      <div className="max-w-8xl container mx-auto grid gap-12 px-5 pb-14 md:pb-28 lg:grid-cols-2 lg:gap-20 2xl:px-0">
+        <div className="max-w-md">
           <h2 className="text-dark mb-6 text-2xl font-medium dark:text-white">
             {t.valuation.stepsTitle}
           </h2>
@@ -39,7 +35,7 @@ export default async function SellPage() {
             ))}
           </ol>
         </div>
-        <div className="flex-1">
+        <div>
           <ValuationForm
             t={t.valuation}
             contact={t.contact}

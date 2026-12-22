@@ -33,13 +33,9 @@ export default async function AccountPage({
 
   return (
     <main>
-      <HeroSub
-        title={t.account.title}
-        description={t.account.description}
-        badge={t.common.properties}
-      />
+      <HeroSub title={t.account.title} description={t.account.description} />
       <section className="pt-0!">
-        <div className="container mx-auto max-w-540 px-5">
+        <div className="max-w-8xl container mx-auto px-5 *:max-w-540 2xl:px-0">
           {session ? (
             <>
               <p className="dark:text-white">

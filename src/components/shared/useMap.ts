@@ -24,30 +24,33 @@ const hasWebGL2 = () =>
 
 /**
  * Draws a map in `container` and follows the theme. `view` and the texts count
- * only when the map is created. `failed` means there is no map to show.
+ * only when the map is created. A map `inPage` lets the page scroll past it
+ * until the visitor presses it. `failed` means there is no map to show.
  */
 export function useMap(
   container: RefObject<HTMLDivElement | null>,
   view: Pick<MapOptions, "bounds" | "center" | "fitBoundsOptions" | "zoom">,
   title: string,
   t: Dictionary["map"],
+  inPage = false,
 ) {
   const [map, setMap] = useState<MapLibre>();
   const [failed, setFailed] = useState(() => !hasWebGL2());
   const { resolvedTheme } = useTheme();
   const style = styleUrl(resolvedTheme);
-  const start = useRef({ view, style, title, t });
+  const start = useRef({ view, style, title, t, inPage });
 
   useEffect(() => {
-    if (!container.current) return undefined;
-    const { t: labels, ...first } = start.current;
+    const box = container.current;
+    if (!box) return undefined;
+    const listeners = new AbortController();
+    const { t: labels, inPage: waits, ...first } = start.current;
     const created = new MapLibre({
       ...first.view,
-      container: container.current,
+      container: box,
       style: first.style,
       maxZoom: 18,
-      // The page scrolls past the map unless the visitor means to move it.
-      cooperativeGestures: true,
+      cooperativeGestures: waits,
       dragRotate: false,
       pitchWithRotate: false,
       touchPitch: false,
@@ -61,6 +64,21 @@ export function useMap(
         "CooperativeGesturesHandler.MobileHelpText": labels.touch,
       },
     });
+    if (waits) {
+      created.on("click", () => created.cooperativeGestures.disable());
+      const release = () => created.cooperativeGestures.enable();
+      const { signal } = listeners;
+      box.addEventListener("mouseleave", release, { signal });
+      // A finger never leaves the map, so a touch elsewhere releases it.
+      document.addEventListener(
+        "pointerdown",
+        (event) => {
+          if (event.target instanceof Node && !box.contains(event.target))
+            release();
+        },
+        { signal },
+      );
+    }
     created.touchZoomRotate.disableRotation();
     created.keyboard.disableRotation();
     created.addControl(new NavigationControl({ showCompass: false }));
@@ -74,6 +92,7 @@ export function useMap(
     });
     setMap(created);
     return () => {
+      listeners.abort();
       created.remove();
       setMap(undefined);
     };

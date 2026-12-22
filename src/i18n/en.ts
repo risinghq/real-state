@@ -78,7 +78,6 @@ const en = {
     rights: "© {year} {name}",
     privacy: "Privacy",
     cookies: "Cookies",
-    legalBadge: "Legal",
     taxId: "Tax ID {value}",
     agentRegistration: "Agent registration {value}",
     complaintsBook: "Complaints book",
@@ -218,10 +217,10 @@ const en = {
     baths: "Bathrooms",
     area: "Smallest area (m²)",
     minPrice: "Lowest price ({currency})",
-    minPriceUnset: "Lowest price",
     maxPrice: "Highest price ({currency})",
-    maxPriceUnset: "Highest price",
-    chooseOperation: "Sale or rent?",
+    chooseOperation: "To filter by price, first choose sale or rent.",
+    more: "More filters",
+    moreSet: "More filters ({count})",
     sort: "Sort by",
     sorts: {
       newest: "Newest",
@@ -237,6 +236,7 @@ const en = {
     map: {
       title: "Map of the results",
       pick: "Choose a price on the map to see the property.",
+      close: "Close",
       group: "{count} properties",
       unplaced: "Results without a place on the map: {count}",
       failed: "The map did not load. The list still shows every result.",
@@ -246,9 +246,9 @@ const en = {
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
     attribution: "Show the sources of the map",
-    scroll: "Use Ctrl + scroll to zoom the map",
-    scrollMac: "Use ⌘ + scroll to zoom the map",
-    touch: "Use two fingers to move the map",
+    scroll: "Click the map to zoom it with the wheel",
+    scrollMac: "Click the map to zoom it by scrolling",
+    touch: "Tap the map to move it",
   },
   favorites: {
     save: "Save {name} to favorites",
@@ -326,7 +326,6 @@ const en = {
     related: "Keep reading",
   },
   contact: {
-    badge: "Contact us",
     title: "Have questions? We are ready to help.",
     text: "Looking for a home or ready to sell? Our team offers personal advice and knows the market.",
     infoTitle: "Contact information",
@@ -344,7 +343,6 @@ const en = {
     privacyLink: "Privacy notice",
   },
   valuation: {
-    badge: "Sell with us",
     title: "Find out what your property is worth",
     text: "Tell us about your home, office or land. An agent values it for free, and you decide whether to sell.",
     stepsTitle: "How it works",

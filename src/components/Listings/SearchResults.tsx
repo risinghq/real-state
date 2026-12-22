@@ -7,7 +7,7 @@ import { Fragment, useMemo } from "react";
 import CardGrid from "@/components/shared/CardGrid";
 import { fill } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { CATEGORIES, OPERATIONS } from "@/lib/listing";
+import type { Category } from "@/lib/listing";
 import {
   EMPTY_SEARCH,
   SORTS,
@@ -20,6 +20,8 @@ import {
   type SearchFacts,
 } from "@/lib/listing-search";
 
+import SearchFilters, { controlClass } from "./SearchFilters";
+
 export type SearchItem = {
   id: string;
   facts: SearchFacts;
@@ -31,38 +33,16 @@ export type SearchItem = {
 export type SearchLabels = Dictionary["search"] & {
   controls: Dictionary["map"];
   operations: Dictionary["property"]["operation"];
-  categories: Record<(typeof CATEGORIES)[number], string>;
+  categories: Record<Category, string>;
 };
 
 // The map library is large, so only a visitor who opens the map loads it.
 const ListingMap = dynamic(() => import("./ListingMap"), {
   ssr: false,
   loading: () => (
-    <div className="bg-primary/10 h-[28rem] rounded-2xl lg:h-[36rem]" />
+    <div className="bg-primary/10 h-[70dvh] rounded-2xl lg:h-[calc(100dvh-9rem)]" />
   ),
 });
-
-const controlClass =
-  "outline-primary dark:bg-dark w-full rounded-full border border-black/10 bg-white px-5 py-3 focus:outline dark:border-white/10 dark:text-white";
-
-function Field({
-  label,
-  className = "",
-  children,
-}: {
-  label: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <label
-      className={`text-muted flex min-w-0 flex-col justify-end gap-2 text-sm ${className}`}
-    >
-      {label}
-      {children}
-    </label>
-  );
-}
 
 export default function SearchResults({
   items,
@@ -96,8 +76,6 @@ export default function SearchResults({
     ...new Set(items.map((item) => item.facts.district)),
   ].toSorted((a, b) => a.localeCompare(b));
 
-  const priceLabel = (withCurrency: string, unset: string) =>
-    currency ? fill(withCurrency, { currency }) : unset;
   // Prices of different kinds have no order, so the list keeps its own.
   const sort =
     currency || search.sort === "area-desc" ? search.sort : undefined;
@@ -116,132 +94,13 @@ export default function SearchResults({
 
   return (
     <>
-      {/* Without scripts, submitting reloads the page with every listing. */}
-      <search>
-        <form
-          onSubmit={(event) => event.preventDefault()}
-          className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-3"
-        >
-          <Field label={t.label} className="col-span-2 lg:col-span-1">
-            <input
-              type="search"
-              name="q"
-              value={search.q}
-              onChange={(event) => set("q", event.target.value)}
-              placeholder={t.placeholder}
-              className={controlClass}
-            />
-          </Field>
-          <Field label={t.operation}>
-            <select
-              name="operation"
-              value={search.operation ?? ""}
-              onChange={(event) => set("operation", event.target.value)}
-              className={controlClass}
-            >
-              <option value="">{t.any}</option>
-              {OPERATIONS.map((operation) => (
-                <option key={operation} value={operation}>
-                  {t.operations[operation]}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label={t.type}>
-            <select
-              name="category"
-              value={search.category ?? ""}
-              onChange={(event) => set("category", event.target.value)}
-              className={controlClass}
-            >
-              <option value="">{t.any}</option>
-              {CATEGORIES.map((category) => (
-                <option key={category} value={category}>
-                  {t.categories[category]}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label={t.district}>
-            <select
-              name="district"
-              value={search.district}
-              onChange={(event) => set("district", event.target.value)}
-              className={controlClass}
-            >
-              <option value="">{t.any}</option>
-              {districts.map((district) => (
-                <option key={district} value={district}>
-                  {district}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label={t.beds}>
-            <select
-              name="beds"
-              value={search.beds ?? ""}
-              onChange={(event) => set("beds", event.target.value)}
-              className={controlClass}
-            >
-              <option value="">{t.any}</option>
-              {[1, 2, 3, 4, 5].map((count) => (
-                <option key={count} value={count}>
-                  {fill(t.atLeast, { count })}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label={t.baths}>
-            <select
-              name="baths"
-              value={search.baths ?? ""}
-              onChange={(event) => set("baths", event.target.value)}
-              className={controlClass}
-            >
-              <option value="">{t.any}</option>
-              {[1, 2, 3, 4, 5].map((count) => (
-                <option key={count} value={count}>
-                  {fill(t.atLeast, { count })}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field label={t.area}>
-            <input
-              type="number"
-              name="area"
-              min={1}
-              inputMode="numeric"
-              value={search.area ?? ""}
-              onChange={(event) => set("area", event.target.value)}
-              className={controlClass}
-            />
-          </Field>
-          {(["min", "max"] as const).map((name) => (
-            <Field
-              key={name}
-              label={
-                name === "min"
-                  ? priceLabel(t.minPrice, t.minPriceUnset)
-                  : priceLabel(t.maxPrice, t.maxPriceUnset)
-              }
-            >
-              <input
-                type="number"
-                name={name}
-                min={1}
-                inputMode="numeric"
-                value={search[name] ?? ""}
-                onChange={(event) => set(name, event.target.value)}
-                disabled={!currency}
-                placeholder={currency ? undefined : t.chooseOperation}
-                className={`${controlClass} disabled:opacity-60`}
-              />
-            </Field>
-          ))}
-        </form>
-      </search>
+      <SearchFilters
+        t={t}
+        search={search}
+        districts={districts}
+        currency={currency}
+        onSet={set}
+      />
       <div className="mb-6 flex min-h-6 flex-wrap items-center gap-4 text-black dark:text-white">
         <output>{fill(t.results, { count: results.length })}</output>
         {filterQuery(search) && (
@@ -262,14 +121,14 @@ export default function SearchResults({
             {actions}
           </>
         )}
-        <div className="ml-auto flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4 max-sm:w-full max-sm:justify-between sm:ml-auto">
           {items.some((item) => item.place) && (
             <button
               type="button"
               onClick={() =>
                 onChange?.({ ...search, view: mapped ? undefined : "map" })
               }
-              className="button-outline flex items-center gap-2 rounded-full px-5 py-3"
+              className="button-primary flex min-h-12 items-center gap-2 rounded-full px-6 py-2.5 font-medium"
             >
               {mapped ? (
                 <List size={20} aria-hidden="true" />
@@ -280,7 +139,7 @@ export default function SearchResults({
             </button>
           )}
           <label className="text-muted flex items-center gap-3 text-sm">
-            {t.sort}
+            <span className="max-sm:sr-only">{t.sort}</span>
             <select
               name="sort"
               value={sort ?? ""}

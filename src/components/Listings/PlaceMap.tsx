@@ -24,6 +24,7 @@ export default function PlaceMap({
     { center: [x, y], zoom: 15 },
     title,
     t,
+    true,
   );
 
   useEffect(() => {

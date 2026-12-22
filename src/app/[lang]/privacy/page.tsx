@@ -34,7 +34,6 @@ export default async function PrivacyPage() {
     <TextPage
       title={title}
       intro={intro}
-      badge={t.footer.legalBadge}
       sections={Object.values(sections).map(({ heading, text }) => ({
         heading,
         text: fill(text, values),

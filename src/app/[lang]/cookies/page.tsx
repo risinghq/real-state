@@ -29,12 +29,5 @@ export default async function CookiesPage() {
     map,
   ];
 
-  return (
-    <TextPage
-      title={title}
-      intro={intro}
-      badge={t.footer.legalBadge}
-      sections={sections}
-    />
-  );
+  return <TextPage title={title} intro={intro} sections={sections} />;
 }

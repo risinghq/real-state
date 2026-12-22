@@ -30,7 +30,6 @@ export default async function UnsubscribePage({
       <HeroSub
         title={t.unsubscribe.title}
         description={t.unsubscribe.description}
-        badge={t.common.properties}
       />
       <section className="pt-0! text-center dark:text-white">
         {typeof token === "string" ? (

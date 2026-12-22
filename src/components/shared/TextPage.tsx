@@ -4,21 +4,19 @@ import HeroSub from "@/components/shared/HeroSub";
 export default function TextPage({
   title,
   intro,
-  badge,
   sections,
 }: {
   title: string;
   intro: string;
-  badge: string;
   sections: { heading: string; text: string }[];
 }) {
   return (
     <main>
-      <HeroSub title={title} description={intro} badge={badge} />
-      <div className="container mx-auto flex max-w-3xl flex-col gap-10 px-5 pb-14 md:pb-28">
+      <HeroSub title={title} description={intro} />
+      <div className="max-w-8xl container mx-auto flex flex-col gap-10 px-5 pb-14 md:pb-28 2xl:px-0">
         {sections.map(({ heading, text }) => (
           // Not a section: globals.css pads every section for the landing page.
-          <div key={heading}>
+          <div key={heading} className="max-w-3xl">
             <h2 className="text-dark mb-3 text-xl font-medium dark:text-white">
               {heading}
             </h2>

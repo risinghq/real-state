@@ -1,5 +1,6 @@
 "use client";
 
+import { X } from "lucide-react";
 import { LngLatBounds, Marker } from "maplibre-gl";
 import { Fragment, useEffect, useRef, useState } from "react";
 
@@ -25,7 +26,7 @@ const boundsOf = (items: PlacedItem[]) => {
 };
 
 const markerClass =
-  "text-dark border-dark/20 aria-pressed:bg-primary hover:bg-primary focus-visible:outline-link cursor-pointer rounded-full border bg-white px-3 py-1.5 text-sm font-medium shadow-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2";
+  "text-dark border-dark/20 aria-pressed:bg-primary hover:bg-primary focus-visible:outline-link cursor-pointer rounded-full border bg-white px-3 py-1.5 text-sm font-medium shadow-md before:absolute before:inset-x-0 before:-inset-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2";
 
 const idsOf = (marker: HTMLElement) => marker.dataset.ids?.split(" ") ?? [];
 
@@ -140,28 +141,63 @@ export default function ListingMap({
   const cards = items.filter((item) => chosen.includes(item.id));
   const shown = cards.map((item) => item.id).join(" ");
   useEffect(() => {
-    if (shown) panel.current?.scrollIntoView({ block: "nearest" });
-  }, [shown]);
+    if (!shown || !panel.current) return;
+    panel.current.scrollIntoView({ block: "nearest" });
+    const box = panel.current.getBoundingClientRect();
+    // On a wide screen the panel lies over the map and can hide the choice.
+    const marker = container.current
+      ?.querySelector("[data-ids][aria-pressed=true]")
+      ?.getBoundingClientRect();
+    if (
+      marker &&
+      marker.left < box.right &&
+      marker.top < box.bottom &&
+      marker.bottom > box.top
+    ) {
+      map?.panBy([marker.left - box.right - 24, 0]);
+    }
+  }, [map, shown]);
+
+  const close = () => {
+    container.current
+      ?.querySelector<HTMLElement>("[data-ids][aria-pressed=true]")
+      ?.focus();
+    setChosen([]);
+  };
 
   if (failed) return <p className="text-muted text-center">{t.failed}</p>;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
+    <div className="relative">
       <div
         ref={container}
         // The library's stylesheet sets its own font.
         style={{ fontFamily: "inherit" }}
-        className="h-[28rem] overflow-hidden rounded-2xl lg:col-span-2 lg:h-[36rem]"
+        className="h-[70dvh] overflow-hidden rounded-2xl lg:h-[calc(100dvh-9rem)]"
       />
       <div
         ref={panel}
         aria-live="polite"
-        className="flex scroll-my-6 flex-col gap-6 lg:max-h-[36rem] lg:overflow-y-auto"
+        className="dark:bg-dark mt-4 scroll-mt-28 scroll-mb-6 rounded-2xl bg-white lg:absolute lg:top-4 lg:left-4 lg:mt-0 lg:max-h-[calc(100%-2rem)] lg:max-w-96 lg:overflow-y-auto lg:shadow-lg"
       >
         {cards.length === 0 ? (
-          <p className="text-muted">{t.pick}</p>
+          <p className="text-muted lg:px-5 lg:py-3">{t.pick}</p>
         ) : (
-          cards.map((item) => <Fragment key={item.id}>{item.card}</Fragment>)
+          <>
+            <button
+              type="button"
+              onClick={close}
+              className="text-link flex min-h-11 w-full cursor-pointer items-center justify-end gap-2 px-5"
+            >
+              {t.close}
+              <X size={20} aria-hidden="true" />
+            </button>
+            <div className="flex flex-col gap-6">
+              {cards.map((item) => (
+                <Fragment key={item.id}>{item.card}</Fragment>
+              ))}
+            </div>
+          </>
         )}
       </div>
     </div>

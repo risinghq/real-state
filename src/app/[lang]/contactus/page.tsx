@@ -25,11 +25,7 @@ export default async function ContactPage() {
 
   return (
     <main>
-      <HeroSub
-        title={t.contact.title}
-        description={t.contact.text}
-        badge={t.contact.badge}
-      />
+      <HeroSub title={t.contact.title} description={t.contact.text} />
       <div className="max-w-8xl container mx-auto px-5 pb-14 md:pb-28 2xl:px-0">
         <div className="rounded-2xl border border-black/10 p-4 shadow-xl dark:border-white/10 dark:shadow-white/10">
           <div className="flex flex-col gap-12 lg:flex-row lg:items-center">

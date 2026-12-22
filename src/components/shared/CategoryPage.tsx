@@ -43,7 +43,6 @@ export default async function CategoryPage({
       <HeroSub
         title={t.nav[titles[category]]}
         description={t.listing.description}
-        badge={t.common.properties}
       />
       <section className="pt-0!">
         <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
