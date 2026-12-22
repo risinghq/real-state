@@ -20,13 +20,18 @@ Admins and agents add and edit listings. Only an admin deletes one.
 | Energy      | Consumption and emissions, A to G. Blank is not shown.   |
 | Photos      | One per line, the cover first, 20 at most. See below.    |
 | Floor plan  | One image, on the same terms as a photo.                 |
-| Video       | Any `https://` link. It opens in a new tab.              |
+| Video       | A link to a video or virtual tour. See below.            |
 | Description | One text per enabled language. A blank one is not shown. |
 | Agent       | Who a client contacts. Blank shows the site's contacts.  |
 | Featured    | Highlights the listing on the home page.                 |
 
 A listing page shows only the features its listing names. Editing a name keeps
 the page address.
+
+A video or virtual tour from YouTube, Vimeo, Matterport or Kuula plays on the
+listing page once the visitor asks for it. Any other `https://` link opens in a
+new tab. [`listing-media.ts`](../src/lib/listing-media.ts) holds the providers.
+To add one, also name it in the privacy and cookie texts.
 
 The list is ordered newest first, then by reference. The home page shows the
 featured listings in that order, and the first listings when none is featured.

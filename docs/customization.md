@@ -46,8 +46,9 @@ The privacy page names the registered company, or the company name when that
 detail is blank. The site links to a complaints book; it does not provide one.
 
 Maps come from OpenFreeMap, which sets no cookies. A listing without a position
-offers Google Maps, which does, so it loads only when the visitor asks for it.
-The template needs no cookie banner.
+offers Google Maps, and a video or tour comes from its own provider. Those may
+save cookies, so they load only when the visitor asks for them. The template
+needs no cookie banner.
 
 ## Content
 
