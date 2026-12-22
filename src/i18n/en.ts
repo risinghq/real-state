@@ -105,7 +105,7 @@ const en = {
       },
       sharing: {
         heading: "Who else handles it",
-        text: "Our hosting, database and email providers handle it on our behalf. If you write to us on WhatsApp or see a map, Meta, Google or OpenFreeMap handle your data under their own terms.",
+        text: "Our hosting, database and email providers handle it on our behalf. If you write to us on WhatsApp, see a map or play a video or virtual tour, the company that provides it handles your data under its own terms: Meta, OpenFreeMap, Google, Vimeo, Matterport or Kuula.",
       },
       rights: {
         heading: "Your rights",
@@ -137,8 +137,8 @@ const en = {
       text: "We count visits and measure page speed without cookies.",
     },
     map: {
-      heading: "Maps",
-      text: "Our maps come from OpenFreeMap, which saves no cookies. When we only know the address of a property, its page offers a Google map instead. It loads if you ask for it, and Google then saves its own cookies.",
+      heading: "Maps, videos and virtual tours",
+      text: "Our maps come from OpenFreeMap, which saves no cookies. When we only know the address of a property, its page offers a Google map instead. Videos and virtual tours come from YouTube, Vimeo, Matterport or Kuula. Google maps, videos and tours load only if you ask for them, and may then save their own cookies.",
     },
   },
   common: {
@@ -299,7 +299,21 @@ const en = {
     },
     floorPlan: "Floor plan",
     floorPlanAlt: "Floor plan of {name}",
-    video: "Watch the video",
+    media: {
+      notice: "It plays from {provider}, which may save its own cookies.",
+      video: {
+        title: "Video",
+        name: "Video of {name}",
+        show: "Play video",
+        link: "Watch the video",
+      },
+      tour: {
+        title: "Virtual tour",
+        name: "Virtual tour of {name}",
+        show: "Start the tour",
+        link: "Take the virtual tour",
+      },
+    },
     enquireTitle: "Ask a question or request a visit",
     similarTitle: "Similar properties",
     whatsapp: "Write on WhatsApp",
@@ -527,7 +541,8 @@ const en = {
     fees: "Monthly fees (blank: not shown)",
     floorPlan: "Floor plan: address of the image (optional)",
     uploadFloorPlan: "Upload a floor plan",
-    video: "Video: link that starts with https:// (optional)",
+    video:
+      "Video or virtual tour: YouTube, Vimeo, Matterport or Kuula link (optional)",
     agent: "Agent",
     noAgent: "None: show the site's contacts",
     images: "Photos: one address per line, the cover first (up to {max})",

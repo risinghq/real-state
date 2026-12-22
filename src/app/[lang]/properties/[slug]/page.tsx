@@ -21,9 +21,9 @@ import ContactForm from "@/components/Contact/ContactForm";
 import FavoriteButton from "@/components/Favorites/FavoriteButton";
 import LazyPlaceMap from "@/components/Listings/LazyPlaceMap";
 import PhotoGallery from "@/components/Listings/PhotoGallery";
+import EmbedOnRequest from "@/components/shared/EmbedOnRequest";
 import EnergyRating from "@/components/shared/EnergyRating";
 import JsonLd from "@/components/shared/JsonLd";
-import MapEmbed from "@/components/shared/MapEmbed";
 import PropertyGrid from "@/components/shared/PropertyGrid";
 import { fill, localePath } from "@/i18n/config";
 import { formatPrice } from "@/i18n/format";
@@ -39,13 +39,14 @@ import {
   pricePerArea,
   similarListings,
 } from "@/lib/listing";
+import { listingMedia } from "@/lib/listing-media";
 import {
   listingDescription,
   listingImageUrl,
   listingJsonLd,
 } from "@/lib/listing-share";
 import { getListing, getListings } from "@/lib/listings";
-import { mapLinks } from "@/lib/map-links";
+import { googleMapEmbed, mapLinks } from "@/lib/map-links";
 import { pageMetadata } from "@/lib/metadata";
 
 type PropertyProps = { params: Promise<{ slug: string }> };
@@ -93,6 +94,7 @@ export default async function PropertyPage({ params }: PropertyProps) {
   const agent = await getAgentById(property.agentId);
   const company = await getCompany();
   const number = agent?.whatsapp ?? company.whatsapp;
+  const media = property.video ? listingMedia(property.video) : null;
   const message = fill(t.property.whatsappMessage, { name, reference });
   const description = listingDescription(locale, t, property);
   const perArea = pricePerArea(locale, t, property);
@@ -195,6 +197,22 @@ export default async function PropertyPage({ params }: PropertyProps) {
                   </a>
                 </div>
               )}
+              {media && (
+                <div id="video" className="mb-8 scroll-mt-32">
+                  <h2 className="text-dark mb-5 text-xl font-medium dark:text-white">
+                    {t.property.media[media.kind].title}
+                  </h2>
+                  <EmbedOnRequest
+                    src={media.src}
+                    icon={<Play size={20} aria-hidden="true" />}
+                    title={fill(t.property.media[media.kind].name, { name })}
+                    show={t.property.media[media.kind].show}
+                    notice={fill(t.property.media.notice, {
+                      provider: media.provider,
+                    })}
+                  />
+                </div>
+              )}
               <h2 className="text-dark text-xl font-medium dark:text-white">
                 {t.property.locationTitle}
               </h2>
@@ -207,8 +225,9 @@ export default async function PropertyPage({ params }: PropertyProps) {
                   t={t.map}
                 />
               ) : (
-                <MapEmbed
-                  location={location}
+                <EmbedOnRequest
+                  src={googleMapEmbed(location)}
+                  icon={<MapPin size={20} aria-hidden="true" />}
                   title={fill(t.property.map, { address: location })}
                   show={t.property.showMap}
                   notice={t.property.mapNotice}
@@ -302,13 +321,17 @@ export default async function PropertyPage({ params }: PropertyProps) {
                 )}
                 {property.video && (
                   <a
-                    href={property.video}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...(media
+                      ? { href: "#video" }
+                      : {
+                          href: property.video,
+                          target: "_blank",
+                          rel: "noopener noreferrer",
+                        })}
                     className="text-dark mt-4 flex items-center justify-center gap-2.5 px-8 py-3 text-base underline-offset-4 hover:underline dark:text-white"
                   >
                     <Play size={20} aria-hidden="true" />
-                    {t.property.video}
+                    {t.property.media[media?.kind ?? "video"].link}
                   </a>
                 )}
                 <FavoriteButton

@@ -1,5 +1,10 @@
 type Position = { x: number; y: number };
 
+/** The map a listing without a position shows, found by its address. */
+export function googleMapEmbed(address: string) {
+  return `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
+}
+
 /** Where a visitor opens a place in the map app they already use. */
 export function mapLinks(address: string, position: Position | null) {
   const query = encodeURIComponent(

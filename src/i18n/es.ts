@@ -100,7 +100,7 @@ const es: Dictionary = {
       },
       sharing: {
         heading: "Quién más los trata",
-        text: "Nuestros proveedores de alojamiento, base de datos y correo los tratan por encargo nuestro. Si nos escribes por WhatsApp o ves un mapa, Meta, Google u OpenFreeMap tratan tus datos según sus propias condiciones.",
+        text: "Nuestros proveedores de alojamiento, base de datos y correo los tratan por encargo nuestro. Si nos escribes por WhatsApp, ves un mapa o reproduces un video o un recorrido virtual, la empresa que lo ofrece trata tus datos según sus propias condiciones: Meta, OpenFreeMap, Google, Vimeo, Matterport o Kuula.",
       },
       rights: {
         heading: "Tus derechos",
@@ -132,8 +132,8 @@ const es: Dictionary = {
       text: "Contamos las visitas y medimos la velocidad de las páginas sin cookies.",
     },
     map: {
-      heading: "Mapas",
-      text: "Nuestros mapas vienen de OpenFreeMap, que no guarda cookies. Cuando solo conocemos la dirección de una propiedad, su página ofrece un mapa de Google. Se carga si lo pides, y en ese momento Google guarda sus propias cookies.",
+      heading: "Mapas, videos y recorridos virtuales",
+      text: "Nuestros mapas vienen de OpenFreeMap, que no guarda cookies. Cuando solo conocemos la dirección de una propiedad, su página ofrece un mapa de Google. Los videos y recorridos virtuales vienen de YouTube, Vimeo, Matterport o Kuula. Los mapas de Google, los videos y los recorridos se cargan solo si los pides, y en ese momento pueden guardar sus propias cookies.",
     },
   },
   common: {
@@ -294,7 +294,22 @@ const es: Dictionary = {
     },
     floorPlan: "Plano",
     floorPlanAlt: "Plano de {name}",
-    video: "Ver el video",
+    media: {
+      notice:
+        "Se reproduce desde {provider}, que puede guardar sus propias cookies.",
+      video: {
+        title: "Video",
+        name: "Video de {name}",
+        show: "Reproducir video",
+        link: "Ver el video",
+      },
+      tour: {
+        title: "Recorrido virtual",
+        name: "Recorrido virtual de {name}",
+        show: "Empezar el recorrido",
+        link: "Hacer el recorrido virtual",
+      },
+    },
     enquireTitle: "Haz una consulta o pide una visita",
     similarTitle: "Propiedades similares",
     whatsapp: "Escribir por WhatsApp",
@@ -522,7 +537,8 @@ const es: Dictionary = {
     fees: "Gastos mensuales (vacío: no se muestran)",
     floorPlan: "Plano: dirección de la imagen (opcional)",
     uploadFloorPlan: "Subir un plano",
-    video: "Video: enlace que empiece con https:// (opcional)",
+    video:
+      "Video o recorrido virtual: enlace de YouTube, Vimeo, Matterport o Kuula (opcional)",
     agent: "Agente",
     noAgent: "Ninguno: mostrar los contactos del sitio",
     images: "Fotos: una dirección por línea, primero la portada (hasta {max})",
