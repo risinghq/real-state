@@ -9,7 +9,7 @@ through **Company** in the dashboard, for admins only.
 | Detail                      | Where it shows                                           |
 | --------------------------- | -------------------------------------------------------- |
 | Name, phone, email, address | Public pages, emails, share images, and search results.  |
-| WhatsApp                    | Used when a listing's agent has no number.               |
+| WhatsApp                    | Footer, and listings whose agent has no number.          |
 | Logos                       | Header and sign-in. Without one, the name shows instead. |
 | Legal details               | Footer and privacy page. A blank detail is not shown.    |
 | Social networks             | Footer. Only the networks with a link are shown.         |
@@ -40,7 +40,9 @@ export const site = {
 
 `/privacy` and `/cookies` describe what the template itself stores and loads.
 Have a lawyer review their text, the `privacy` and `cookies` keys of each
-dictionary, before you publish, and update it when you add a service.
+dictionary, before you publish, and update it when you add a service. The table
+on the cookie page lists each saved item. When the text of a page changes,
+change the `UPDATED` date in its `page.tsx` too.
 
 The privacy page names the registered company, or the company name when that
 detail is blank. The site links to a complaints book; it does not provide one.
