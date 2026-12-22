@@ -27,11 +27,12 @@ const boundsOf = (items: PlacedItem[]) => {
 const markerClass =
   "text-dark border-dark/20 aria-pressed:bg-primary hover:bg-primary focus-visible:outline-link cursor-pointer rounded-full border bg-white px-3 py-1.5 text-sm font-medium shadow-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2";
 
+const idsOf = (marker: HTMLElement) => marker.dataset.ids?.split(" ") ?? [];
+
 const press = (marker: HTMLElement, chosen: string[]) => {
-  const ids = marker.dataset.ids?.split(" ") ?? [];
   marker.setAttribute(
     "aria-pressed",
-    String(ids.every((id) => chosen.includes(id))),
+    String(idsOf(marker).every((id) => chosen.includes(id))),
   );
 };
 
@@ -83,9 +84,9 @@ export default function ListingMap({
     };
 
     const draw = () => {
-      const focused = markers.some((marker) =>
-        marker.getElement().contains(document.activeElement),
-      );
+      const focused = markers
+        .map((marker) => marker.getElement())
+        .find((element) => element === document.activeElement);
       for (const marker of markers) marker.remove();
       markers = groupByPixel(
         items,
@@ -108,8 +109,14 @@ export default function ListingMap({
         element.addEventListener("click", () => choose(group));
         return new Marker({ element }).setLngLat([place.x, place.y]).addTo(map);
       });
-      // The marker that had the focus is gone.
-      if (focused) map.getCanvas().focus({ preventScroll: true });
+      // The focus follows its first listing to the marker that now shows it.
+      if (focused) {
+        const [id] = idsOf(focused);
+        const next = markers
+          .map((marker) => marker.getElement())
+          .find((element) => idsOf(element).includes(id));
+        (next ?? map.getCanvas()).focus({ preventScroll: true });
+      }
     };
 
     draw();
