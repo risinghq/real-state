@@ -9,7 +9,7 @@ export default async function NotFound() {
   const { locale, t } = await getI18n();
 
   return (
-    <>
+    <main>
       <section className="flex justify-center px-5 pb-0!">
         <Image
           src="/images/404.png"
@@ -35,6 +35,6 @@ export default async function NotFound() {
           {t.notFound.home}
         </Link>
       </section>
-    </>
+    </main>
   );
 }

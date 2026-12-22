@@ -49,7 +49,10 @@ export default async function RootLayout({
       className="color-scheme-light dark:color-scheme-dark"
       data-scroll-behavior="smooth"
     >
-      <body className={`${font.className} bg-white antialiased dark:bg-black`}>
+      {/* A page fills the first screen, so the footer always starts below it. */}
+      <body
+        className={`${font.className} bg-white antialiased dark:bg-black [&>main]:min-h-dvh`}
+      >
         <NextTopLoader color="#07be8a" />
         <ThemeProvider
           attribute="class"
