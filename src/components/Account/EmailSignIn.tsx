@@ -40,7 +40,7 @@ export default function EmailSignIn({
 
   if (sentTo) {
     return (
-      <output className="text-dark block text-center dark:text-white">
+      <output className="text-dark block dark:text-white">
         {fill(t.sent, { email: sentTo })}
       </output>
     );
@@ -48,17 +48,21 @@ export default function EmailSignIn({
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <input
-        type="email"
-        name="email"
-        autoComplete="email"
-        placeholder={t.email}
-        aria-label={t.email}
-        required
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        className="text-dark focus:border-primary dark:focus:border-primary w-full rounded-2xl border border-black/10 bg-transparent px-5 py-3 text-base transition-colors outline-none dark:border-white/20 dark:text-white"
-      />
+      <div className="flex flex-col gap-2">
+        <label htmlFor="sign-in-email" className="font-medium">
+          {t.email}
+        </label>
+        <input
+          id="sign-in-email"
+          type="email"
+          name="email"
+          autoComplete="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="field"
+        />
+      </div>
       <button
         type="submit"
         disabled={pending}

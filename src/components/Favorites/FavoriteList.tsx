@@ -24,9 +24,12 @@ export default function FavoriteList({
   const results = items.filter((item) => saved.includes(item.id));
   if (results.length === 0) {
     return (
-      <div className="text-center dark:text-white">
-        <p>{empty}</p>
-        <Link href={browseHref} className="text-link underline">
+      <div className="dark:text-white">
+        <p className="mb-6">{empty}</p>
+        <Link
+          href={browseHref}
+          className="button-primary inline-block rounded-full px-6 py-3 font-medium"
+        >
           {browse}
         </Link>
       </div>

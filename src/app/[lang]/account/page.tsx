@@ -76,7 +76,7 @@ export default async function AccountPage({
           ) : (
             <>
               {error && (
-                <p role="alert" className="mb-4 text-center dark:text-white">
+                <p role="alert" className="mb-4 dark:text-white">
                   {t.account.linkError}
                 </p>
               )}
