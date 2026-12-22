@@ -81,14 +81,15 @@ listings with a position appear there, and a note counts the others. Prices that
 would cover each other become one marker, which zooms in when picked. `view=map`
 keeps the map in the address.
 
-A position also centers the map on the listing page, which otherwise searches
-for the address.
+The listing page shows a position on the same kind of map, loaded when the
+visitor scrolls near it. Without a position the page offers a Google map of the
+address, loaded on request. Links open the place in Google Maps and Waze.
 
 The map draws with MapLibre and loads its tiles from
 [OpenFreeMap](https://openfreemap.org), which needs no key and promises no
 uptime. To use another provider, change `styleUrl` in
-[`ListingMap.tsx`](../src/components/Listings/ListingMap.tsx) and the service
-named in `/privacy` and `/cookies`.
+[`useMap.ts`](../src/components/shared/useMap.ts) and the service named in
+`/privacy` and `/cookies`.
 
 ## Photos
 

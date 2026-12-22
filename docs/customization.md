@@ -45,8 +45,9 @@ dictionary, before you publish, and update it when you add a service.
 The privacy page names the registered company, or the company name when that
 detail is blank. The site links to a complaints book; it does not provide one.
 
-A listing page loads Google Maps, and the results load OpenFreeMap, only when
-the visitor asks for the map. The template needs no cookie banner.
+Maps come from OpenFreeMap, which sets no cookies. A listing without a position
+offers Google Maps, which does, so it loads only when the visitor asks for it.
+The template needs no cookie banner.
 
 ## Content
 
