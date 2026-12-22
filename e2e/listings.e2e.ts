@@ -232,6 +232,19 @@ test("a visitor looks through every photo with the keyboard", async ({
   await expect(thirdPhoto).toBeFocused();
 });
 
+test("the search on the home page opens the matching results", async ({
+  page,
+}) => {
+  await page.goto(path(""));
+  await page.getByText(t.home.heroOperation.rent, { exact: true }).click();
+  await page.getByLabel(t.home.heroWhere).fill("Miraflores");
+  await page.getByRole("button", { name: t.home.heroSearch }).click();
+  await expect(page).toHaveURL(/properties\?operation=rent&q=Miraflores$/);
+  await expect(page.getByLabel(t.search.label, { exact: true })).toHaveValue(
+    "Miraflores",
+  );
+});
+
 test("a visitor's enquiry about a listing reaches the dashboard", async ({
   page,
   browser,
