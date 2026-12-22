@@ -1,10 +1,28 @@
 # Customization
 
-Start with [`src/site.config.ts`](../src/site.config.ts):
+## Company details
+
+The first admin fills in the company at `/setup`, which opens at the first
+sign-in. The dashboard stays closed to them until it is saved. Later changes go
+through **Company** in the dashboard, for admins only.
+
+| Detail                      | Where it shows                                           |
+| --------------------------- | -------------------------------------------------------- |
+| Name, phone, email, address | Public pages, emails, share images, and search results.  |
+| WhatsApp                    | Used when a listing's agent has no number.               |
+| Logos                       | Header and sign-in. Without one, the name shows instead. |
+| Legal details               | Footer and privacy page. A blank detail is not shown.    |
+| Social networks             | Footer. Only the networks with a link are shown.         |
+
+The details live in the `company` table. Until the first save, public pages show
+`sampleCompany` from `site.config.ts`.
+
+## Site settings
+
+[`src/site.config.ts`](../src/site.config.ts) holds what a build needs:
 
 ```ts
 export const site = {
-  name: "Homely",
   url: "https://your-domain.com",
   locales: ["es", "en"],
   currency: "USD",
@@ -14,14 +32,9 @@ export const site = {
 
 | Setting                  | Effect                                           |
 | ------------------------ | ------------------------------------------------ |
-| `name`, `phone`, `email` | Shown across the site.                           |
-| `address`                | Shown with the contact details.                  |
-| `whatsapp`               | Used when a listing's agent has no number.       |
 | `url`                    | Public address in the sitemap and link previews. |
 | `locales`                | Enabled languages, the default first.            |
 | `intlLocale`, `currency` | Number, date, and price formats.                 |
-| `socials`                | Only the networks with a URL are shown.          |
-| `legal`                  | Company identity in the footer and legal pages.  |
 
 ## Legal pages
 
@@ -29,9 +42,8 @@ export const site = {
 Have a lawyer review their text, the `privacy` and `cookies` keys of each
 dictionary, before you publish, and update it when you add a service.
 
-`legal` in `site.config.ts` holds the owner's name, tax ID, agent registration
-number and complaints book address. A blank value is not shown. A blank `owner`
-means `name`. The site links to a complaints book; it does not provide one.
+The privacy page names the registered company, or the company name when that
+detail is blank. The site links to a complaints book; it does not provide one.
 
 A listing page loads Google Maps, and the results load OpenFreeMap, only when
 the visitor asks for the map. The template needs no cookie banner.
@@ -45,7 +57,6 @@ the visitor asks for the map. The template needs no cookie banner.
 | Page text    | [`src/i18n/es.ts`](../src/i18n/es.ts), [`en.ts`](../src/i18n/en.ts) |
 | Blog posts   | `markdown/blogs/es/`, `markdown/blogs/en/`                          |
 | Images       | `public/images/`                                                    |
-| Logo         | `public/images/header/logo.svg` and `dark-logo.svg`                 |
 | Brand colour | `--color-primary` in [`globals.css`](../src/app/globals.css)        |
 
 `--color-primary` fills buttons, with dark text on them. Links and prices use

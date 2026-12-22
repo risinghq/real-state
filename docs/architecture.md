@@ -63,23 +63,24 @@ that image's address. Raise `CARD_DESIGN` there when you change the design in
 
 Protected routes and operations require the data-access layer or Better Auth.
 
-| Route or operation     | Implementation                                                     | Access check                                  |
-| ---------------------- | ------------------------------------------------------------------ | --------------------------------------------- |
-| `/dashboard`           | `dashboard/page.tsx` and `layout.tsx`                              | `requireStaff()`                              |
-| `/dashboard/listings`  | `dashboard/listings/`                                              | `requireStaff()`                              |
-| Listing changes        | `dashboard/listings/actions.ts`, `src/lib/listing-commands.ts`     | `requireStaff()`, `requireAdmin()` to delete  |
-| `/dashboard/agents`    | `dashboard/agents/`, `src/lib/agent-commands.ts`                   | `requireAdmin()`                              |
-| `/api/photos`          | `src/app/api/photos/route.ts`                                      | `requireStaff()`                              |
-| `/dashboard/enquiries` | `dashboard/enquiries/`                                             | `requireStaff()`, `requireAdmin()` to delete  |
-| Sending an enquiry     | `src/components/Contact/actions.ts`, `src/lib/enquiry-commands.ts` | Public, limited per address                   |
-| `/dashboard/staff`     | `dashboard/staff/page.tsx`                                         | `requireAdmin()`                              |
-| Staff changes          | `dashboard/staff/actions.ts`, `src/lib/staff-commands.ts`          | `requireAdmin()`, then Better Auth            |
-| `/change-password`     | `change-password/page.tsx`                                         | `requireStaff({ allowPasswordChange: true })` |
-| `/api/auth/*`          | `src/app/api/auth/[...all]/route.ts`                               | Better Auth                                   |
-| Saved searches         | `src/components/Account/actions.ts`, `src/lib/saved-searches.ts`   | Signed-in user                                |
-| Favorites sync         | `src/components/Favorites/actions.ts`, `src/lib/favorites.ts`      | Signed-in user                                |
-| `/api/alerts/send`     | `src/lib/alerts.ts`                                                | `CRON_SECRET` bearer token                    |
-| Unsubscribe            | `/api/alerts/unsubscribe`, `/unsubscribe`                          | Signed link                                   |
+| Route or operation             | Implementation                                                     | Access check                                  |
+| ------------------------------ | ------------------------------------------------------------------ | --------------------------------------------- |
+| `/dashboard`                   | `dashboard/page.tsx` and `layout.tsx`                              | `requireStaff()`                              |
+| `/dashboard/listings`          | `dashboard/listings/`                                              | `requireStaff()`                              |
+| Listing changes                | `dashboard/listings/actions.ts`, `src/lib/listing-commands.ts`     | `requireStaff()`, `requireAdmin()` to delete  |
+| `/dashboard/agents`            | `dashboard/agents/`, `src/lib/agent-commands.ts`                   | `requireAdmin()`                              |
+| `/dashboard/company`, `/setup` | `dashboard/company/`, `setup/`, `src/lib/company-commands.ts`      | `requireAdmin()`                              |
+| `/api/photos`                  | `src/app/api/photos/route.ts`                                      | `requireStaff()`                              |
+| `/dashboard/enquiries`         | `dashboard/enquiries/`                                             | `requireStaff()`, `requireAdmin()` to delete  |
+| Sending an enquiry             | `src/components/Contact/actions.ts`, `src/lib/enquiry-commands.ts` | Public, limited per address                   |
+| `/dashboard/staff`             | `dashboard/staff/page.tsx`                                         | `requireAdmin()`                              |
+| Staff changes                  | `dashboard/staff/actions.ts`, `src/lib/staff-commands.ts`          | `requireAdmin()`, then Better Auth            |
+| `/change-password`             | `change-password/page.tsx`                                         | `requireStaff({ allowPasswordChange: true })` |
+| `/api/auth/*`                  | `src/app/api/auth/[...all]/route.ts`                               | Better Auth                                   |
+| Saved searches                 | `src/components/Account/actions.ts`, `src/lib/saved-searches.ts`   | Signed-in user                                |
+| Favorites sync                 | `src/components/Favorites/actions.ts`, `src/lib/favorites.ts`      | Signed-in user                                |
+| `/api/alerts/send`             | `src/lib/alerts.ts`                                                | `CRON_SECRET` bearer token                    |
+| Unsubscribe                    | `/api/alerts/unsubscribe`, `/unsubscribe`                          | Signed link                                   |
 
 ## Authentication boundary
 
@@ -104,27 +105,29 @@ the database boundary. [Customization](customization.md) lists them.
 
 ## Module map
 
-| Area                                     | Responsibility                                              |
-| ---------------------------------------- | ----------------------------------------------------------- |
-| `src/app`                                | Routes, layouts, pages, server actions, and the auth route  |
-| `src/components`                         | Rendered page and UI components                             |
-| `src/i18n`                               | Languages, dictionaries, and formats                        |
-| `src/content`                            | Testimonials                                                |
-| `src/lib/listings.ts`                    | The read of listings                                        |
-| `src/lib/listing-search.ts`              | The visitor's search filters, run in the browser            |
-| `src/lib/map-groups.ts`                  | Joining map markers that would cover each other             |
-| `src/lib/listing-commands.ts`            | Validated listing writes called by server actions           |
-| `src/lib/agents.ts`                      | The read of agents                                          |
-| `src/lib/agent-commands.ts`              | Validated agent writes called by server actions             |
-| `src/lib/enquiries.ts`                   | The read of enquiries                                       |
-| `src/lib/enquiry-commands.ts`            | Validated, rate-limited enquiry writes                      |
-| `src/lib/auth.ts`                        | Better Auth configuration and hooks                         |
-| `src/lib/access.ts` and `src/lib/dal.ts` | Access decisions, session reads, and redirects              |
-| `src/lib/staff-commands.ts`              | Validated staff operations called by server actions         |
-| `src/lib/saved-searches.ts`              | A visitor's saved searches                                  |
-| `src/lib/favorites.ts`                   | A signed-in visitor's favorites                             |
-| `src/lib/alerts.ts`                      | The daily alert emails and unsubscribe links                |
-| `src/lib/mail.ts`                        | Sending through Resend                                      |
-| `src/db`                                 | Drizzle connection and database schema                      |
-| `scripts`                                | Explicit migration and first-admin commands                 |
-| `test`                                   | Authentication, access, action, seed, and environment tests |
+| Area                                     | Responsibility                                               |
+| ---------------------------------------- | ------------------------------------------------------------ |
+| `src/app`                                | Routes, layouts, pages, server actions, and the auth route   |
+| `src/components`                         | Rendered page and UI components                              |
+| `src/i18n`                               | Languages, dictionaries, and formats                         |
+| `src/content`                            | Testimonials                                                 |
+| `src/lib/listings.ts`                    | The read of listings                                         |
+| `src/lib/listing-search.ts`              | The visitor's search filters, run in the browser             |
+| `src/lib/map-groups.ts`                  | Joining map markers that would cover each other              |
+| `src/lib/listing-commands.ts`            | Validated listing writes called by server actions            |
+| `src/lib/agents.ts`                      | The read of agents                                           |
+| `src/lib/agent-commands.ts`              | Validated agent writes called by server actions              |
+| `src/lib/company.ts`                     | The read of the company details, with the sample as fallback |
+| `src/lib/company-commands.ts`            | Validated company writes called by server actions            |
+| `src/lib/enquiries.ts`                   | The read of enquiries                                        |
+| `src/lib/enquiry-commands.ts`            | Validated, rate-limited enquiry writes                       |
+| `src/lib/auth.ts`                        | Better Auth configuration and hooks                          |
+| `src/lib/access.ts` and `src/lib/dal.ts` | Access decisions, session reads, and redirects               |
+| `src/lib/staff-commands.ts`              | Validated staff operations called by server actions          |
+| `src/lib/saved-searches.ts`              | A visitor's saved searches                                   |
+| `src/lib/favorites.ts`                   | A signed-in visitor's favorites                              |
+| `src/lib/alerts.ts`                      | The daily alert emails and unsubscribe links                 |
+| `src/lib/mail.ts`                        | Sending through Resend                                       |
+| `src/db`                                 | Drizzle connection and database schema                       |
+| `scripts`                                | Explicit migration and first-admin commands                  |
+| `test`                                   | Authentication, access, action, seed, and environment tests  |

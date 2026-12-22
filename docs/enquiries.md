@@ -18,6 +18,7 @@ that fills it is dropped.
 
 ## WhatsApp
 
-Set `whatsapp` in [`site.config.ts`](../src/site.config.ts) to show a WhatsApp
-button on every listing page. It opens a chat with a message that names the
-listing and its reference. A blank value hides the button.
+A listing page shows a WhatsApp button that opens a chat with a message naming
+the listing and its reference. It uses the agent's number, or the one in the
+[company details](customization.md#company-details). With neither, the button is
+hidden.

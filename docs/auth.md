@@ -76,4 +76,5 @@ bun run db:seed
 
 The command creates an admin only when no admin exists. It validates the email
 and password, and it returns an error when an admin is already present. The
-seeded admin is not marked for a forced password change.
+seeded admin is not marked for a forced password change. Their first sign-in
+opens the [company details](customization.md#company-details).
