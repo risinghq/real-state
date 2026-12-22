@@ -25,7 +25,7 @@ export default function NavLink({
         aria-current={active ? "page" : undefined}
         onClick={onClick}
         className={clsx(
-          "group-hover:text-primary rounded-full py-3 text-3xl font-medium sm:text-5xl",
+          "group-hover:text-primary rounded-full py-3 text-3xl font-medium sm:text-4xl",
           active ? "text-primary" : "text-white/60",
         )}
       >

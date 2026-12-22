@@ -68,7 +68,8 @@ const en = {
     menu: "Menu",
     openMenu: "Open menu",
     closeMenu: "Close menu",
-    toggleTheme: "Switch between light and dark theme",
+    lightTheme: "Light theme",
+    darkTheme: "Dark theme",
     language: "Language",
     contact: "Contact",
   },
@@ -151,6 +152,10 @@ const en = {
   },
   home: {
     heroTitle: "Find a home you love",
+    heroOperation: { sale: "Buy", rent: "Rent" },
+    heroWhere: "Where?",
+    heroSearch: "Search",
+    heroSell: "Want to sell? Ask for a free valuation",
     categoriesBadge: "Categories",
     categoriesTitle: "Explore the best properties with expert help.",
     categoriesText:
@@ -328,8 +333,9 @@ const en = {
   contact: {
     title: "Have questions? We are ready to help.",
     text: "Looking for a home or ready to sell? Our team offers personal advice and knows the market.",
-    infoTitle: "Contact information",
-    infoText: "We are here to help you buy or sell.",
+    directTitle: "Talk to us now",
+    formTitle: "Or write to us",
+    whatsappMessage: "Hello, I would like some information.",
     name: "Name",
     phone: "Phone number",
     email: "Email address (optional)",

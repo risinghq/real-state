@@ -108,7 +108,7 @@ export default async function PropertyPage({ params }: PropertyProps) {
   return (
     <main>
       <JsonLd data={listingJsonLd(locale, t, property, company, agent)} />
-      <section className="pt-44! pb-20">
+      <section className="pt-32! pb-20 md:pt-36!">
         <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
           <div className="grid grid-cols-12 items-end gap-6">
             <div className="col-span-12 lg:col-span-8">
@@ -116,34 +116,114 @@ export default async function PropertyPage({ params }: PropertyProps) {
                 {listingBadge(t, property)} ·{" "}
                 {fill(t.property.reference, { reference })}
               </p>
-              <h1 className="lg:text-52 text-40 text-dark font-semibold text-balance dark:text-white">
+              <h1 className="lg:text-52 text-40 text-dark mb-2 leading-tight font-semibold text-balance dark:text-white">
                 {name}
               </h1>
               <p className="text-muted text-xm flex items-center gap-2.5">
                 <MapPin size={24} aria-hidden="true" />
                 {location}
               </p>
+              <dl className="text-dark mt-5 flex flex-wrap gap-x-8 gap-y-2 dark:text-white">
+                {facts.map(({ label, value }) => (
+                  <div key={label} className="flex items-baseline gap-2">
+                    <dt className="text-muted order-last text-base">{label}</dt>
+                    <dd className="text-xm font-medium tabular-nums">
+                      {value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
               <EnergyRating
                 listing={property}
                 t={t.property}
                 className="text-dark/70 mt-2 text-base dark:text-white/70"
               />
             </div>
-            <dl className="col-span-12 flex divide-x divide-black/10 lg:col-span-4 lg:justify-end dark:divide-white/20">
-              {facts.map(({ label, value }) => (
-                <div
-                  key={label}
-                  className="mobile:px-8 flex flex-col-reverse px-3 text-black first:pl-0 dark:text-white"
-                >
-                  <dt className="text-muted text-sm">{label}</dt>
-                  <dd className="text-xm tabular-nums">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="col-span-12 lg:col-span-4 lg:text-end">
+              <p className="text-dark text-4xl font-semibold tabular-nums dark:text-white">
+                {listingPrice(locale, t, property)}
+              </p>
+              <p className="text-muted mt-1 text-base">
+                {[t.property.priceLabel[operation], perArea]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+              {property.fees && (
+                <p className="text-dark mt-1 text-base tabular-nums dark:text-white">
+                  {fill(t.property.fees, {
+                    price: formatPrice(
+                      locale,
+                      property.fees,
+                      property.currency ?? undefined,
+                    ),
+                  })}
+                </p>
+              )}
+            </div>
           </div>
           <PhotoGallery images={images} name={name} t={t.property.gallery} />
           <div className="mt-10 grid grid-cols-12 gap-y-8 lg:gap-x-8">
-            <div className="col-span-12 lg:col-span-8">
+            <div className="col-span-12 lg:sticky lg:top-28 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:self-start">
+              <div className="bg-primary/10 flex flex-col gap-3 rounded-2xl p-6">
+                {agent && (
+                  <div className="mb-3 flex items-center gap-4">
+                    <AgentPhoto agent={agent} size={64} className="size-16" />
+                    <div className="min-w-0">
+                      <p className="text-muted text-sm">{t.agent.contact}</p>
+                      <Link
+                        href={localePath(locale, agentPath(agent))}
+                        className="text-dark text-lg font-medium underline-offset-4 hover:underline dark:text-white"
+                      >
+                        {agent.name}
+                      </Link>
+                      <a
+                        href={`tel:${agent.phone}`}
+                        className="text-dark block text-base tabular-nums underline-offset-4 hover:underline dark:text-white"
+                      >
+                        {agent.phone}
+                      </a>
+                    </div>
+                  </div>
+                )}
+                <a
+                  href="#enquire"
+                  className="button-primary block w-full rounded-full px-8 py-4 text-center text-base"
+                >
+                  {t.common.getInTouch}
+                </a>
+                {number && (
+                  <a
+                    href={whatsappUrl(number, message)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="button-outline dark:bg-dark block w-full rounded-full bg-white px-8 py-4 text-center text-base"
+                  >
+                    {t.property.whatsapp}
+                  </a>
+                )}
+                {property.video && (
+                  <a
+                    {...(media
+                      ? { href: "#video" }
+                      : {
+                          href: property.video,
+                          target: "_blank",
+                          rel: "noopener noreferrer",
+                        })}
+                    className="text-dark flex items-center justify-center gap-2.5 px-8 py-3 text-base underline-offset-4 hover:underline dark:text-white"
+                  >
+                    <Play size={20} aria-hidden="true" />
+                    {t.property.media[media?.kind ?? "video"].link}
+                  </a>
+                )}
+                <FavoriteButton
+                  slug={property.slug}
+                  text={t.favorites.add}
+                  className="text-dark w-full px-8 py-3 text-base dark:text-white"
+                />
+              </div>
+            </div>
+            <div className="col-span-12 lg:col-span-8 lg:row-start-1">
               <h2 className="text-dark text-xl font-medium dark:text-white">
                 {t.property.detailsTitle}
               </h2>
@@ -258,93 +338,6 @@ export default async function PropertyPage({ params }: PropertyProps) {
                   errors={t.errors}
                   reference={reference}
                   visits={property.status !== "closed"}
-                />
-              </div>
-            </div>
-            {/* On a phone the price and contact buttons come first. */}
-            <div className="order-first col-span-12 lg:order-none lg:col-span-4">
-              <div className="bg-primary/10 relative isolate overflow-hidden rounded-2xl p-8">
-                <p className="text-dark text-3xl font-medium tabular-nums dark:text-white">
-                  {listingPrice(locale, t, property)}
-                </p>
-                <p className="text-muted text-sm">
-                  {[t.property.priceLabel[operation], perArea]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-                {property.fees && (
-                  <p className="text-dark mt-2 text-base tabular-nums dark:text-white">
-                    {fill(t.property.fees, {
-                      price: formatPrice(
-                        locale,
-                        property.fees,
-                        property.currency ?? undefined,
-                      ),
-                    })}
-                  </p>
-                )}
-                {agent && (
-                  <div className="mt-8 flex items-center gap-4">
-                    <AgentPhoto agent={agent} size={64} className="size-16" />
-                    <div className="min-w-0">
-                      <p className="text-muted text-sm">{t.agent.contact}</p>
-                      <Link
-                        href={localePath(locale, agentPath(agent))}
-                        className="text-dark text-lg font-medium underline-offset-4 hover:underline dark:text-white"
-                      >
-                        {agent.name}
-                      </Link>
-                      <a
-                        href={`tel:${agent.phone}`}
-                        className="text-dark block text-base tabular-nums underline-offset-4 hover:underline dark:text-white"
-                      >
-                        {agent.phone}
-                      </a>
-                    </div>
-                  </div>
-                )}
-                <a
-                  href="#enquire"
-                  className="button-primary mt-8 block w-full rounded-full px-8 py-4 text-center text-base"
-                >
-                  {t.common.getInTouch}
-                </a>
-                {number && (
-                  <a
-                    href={whatsappUrl(number, message)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="button-outline dark:bg-dark mt-4 block w-full rounded-full bg-white px-8 py-4 text-center text-base"
-                  >
-                    {t.property.whatsapp}
-                  </a>
-                )}
-                {property.video && (
-                  <a
-                    {...(media
-                      ? { href: "#video" }
-                      : {
-                          href: property.video,
-                          target: "_blank",
-                          rel: "noopener noreferrer",
-                        })}
-                    className="text-dark mt-4 flex items-center justify-center gap-2.5 px-8 py-3 text-base underline-offset-4 hover:underline dark:text-white"
-                  >
-                    <Play size={20} aria-hidden="true" />
-                    {t.property.media[media?.kind ?? "video"].link}
-                  </a>
-                )}
-                <FavoriteButton
-                  slug={property.slug}
-                  text={t.favorites.add}
-                  className="text-dark mt-4 w-full px-8 py-3 text-base dark:text-white"
-                />
-                <Image
-                  src="/images/properties/vector.svg"
-                  width={200}
-                  height={200}
-                  alt=""
-                  className="absolute top-4 right-0 -z-10 h-auto"
                 />
               </div>
             </div>

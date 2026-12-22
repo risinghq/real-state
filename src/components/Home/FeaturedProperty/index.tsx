@@ -82,10 +82,10 @@ export default async function FeaturedProperty() {
           </ul>
           <div className="flex flex-wrap items-center gap-10">
             <Link
-              href={localePath(locale, "/contactus")}
+              href={localePath(locale, `/properties/${property.slug}`)}
               className="button-primary rounded-full px-8 py-4"
             >
-              {t.common.getInTouch}
+              {t.common.viewDetails}
             </Link>
             <div>
               <p className="text-dark text-3xl font-medium tabular-nums dark:text-white">

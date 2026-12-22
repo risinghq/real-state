@@ -63,7 +63,8 @@ const es: Dictionary = {
     menu: "Menú",
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
-    toggleTheme: "Cambiar entre tema claro y oscuro",
+    lightTheme: "Tema claro",
+    darkTheme: "Tema oscuro",
     language: "Idioma",
     contact: "Contacto",
   },
@@ -146,6 +147,10 @@ const es: Dictionary = {
   },
   home: {
     heroTitle: "Encuentra la casa que te encanta",
+    heroOperation: { sale: "Comprar", rent: "Alquilar" },
+    heroWhere: "¿Dónde?",
+    heroSearch: "Buscar",
+    heroSell: "¿Quieres vender? Pide una valoración gratis",
     categoriesBadge: "Categorías",
     categoriesTitle: "Explora las mejores propiedades con ayuda experta.",
     categoriesText:
@@ -324,8 +329,9 @@ const es: Dictionary = {
   contact: {
     title: "¿Tienes preguntas? Queremos ayudarte.",
     text: "¿Buscas casa o quieres vender? Nuestro equipo te asesora y conoce el mercado.",
-    infoTitle: "Datos de contacto",
-    infoText: "Estamos para ayudarte a comprar o vender.",
+    directTitle: "Habla con nosotros",
+    formTitle: "O déjanos un mensaje",
+    whatsappMessage: "Hola, quisiera más información.",
     name: "Nombre",
     phone: "Teléfono",
     email: "Correo electrónico (opcional)",

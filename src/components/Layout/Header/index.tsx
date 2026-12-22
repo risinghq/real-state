@@ -47,13 +47,20 @@ export default function Header({
   const onHero = pathname === home && !sticky;
   const closeMenu = () => menu.current?.close();
 
-  const items = [
-    { href: home, label: nav.home },
+  const isActive = (href: string) =>
+    href === home ? pathname === home : pathname.startsWith(href);
+
+  // What a visitor comes for. A wide screen shows these without the menu.
+  const main = [
     { href: localePath(locale, "/properties"), label: nav.properties },
     { href: localePath(locale, "/sell"), label: nav.sell },
+    { href: localePath(locale, "/contactus"), label: nav.contact },
+  ];
+  const items = [
+    { href: home, label: nav.home },
+    ...main,
     { href: localePath(locale, "/favorites"), label: nav.favorites },
     { href: localePath(locale, "/blogs"), label: nav.blog },
-    { href: localePath(locale, "/contactus"), label: nav.contact },
     ...(accounts
       ? [{ href: localePath(locale, "/account"), label: nav.account }]
       : []),
@@ -69,8 +76,23 @@ export default function Header({
         <Link href={home}>
           <BrandLogo brand={company} alwaysLight={onHero} />
         </Link>
+        <ul
+          className={`flex items-center gap-8 not-lg:hidden ${onHero ? "text-dark" : "text-dark dark:text-white"}`}
+        >
+          {main.map(({ href, label }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={isActive(href) ? "page" : undefined}
+                className="decoration-primary flex min-h-11 items-center font-medium decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <div
-          className={`flex items-center gap-1 sm:gap-4 ${onHero ? "text-dark" : "text-dark dark:text-white"}`}
+          className={`flex items-center gap-1 sm:gap-2 ${onHero ? "text-dark" : "text-dark dark:text-white"}`}
         >
           {locales
             .filter((other) => other !== locale)
@@ -105,20 +127,9 @@ export default function Header({
               <User aria-hidden className="size-6" />
             </Link>
           )}
-          <button
-            type="button"
-            aria-label={t.toggleTheme}
-            className="hover:text-primary flex size-11 cursor-pointer items-center justify-center"
-            onClick={() =>
-              setTheme(resolvedTheme === "dark" ? "light" : "dark")
-            }
-          >
-            <Sun aria-hidden className="size-7 dark:hidden" />
-            <Moon aria-hidden className="hidden size-7 dark:block" />
-          </button>
           <a
             href={`tel:${company.phone}`}
-            className="hover:text-primary flex min-h-11 items-center gap-2 border-r border-current pr-4 not-lg:hidden"
+            className="hover:text-primary flex min-h-11 items-center gap-2 font-medium not-xl:hidden"
           >
             <Phone aria-hidden className="size-5" />
             {company.phone}
@@ -128,11 +139,7 @@ export default function Header({
             aria-label={t.openMenu}
             aria-haspopup="dialog"
             onClick={() => menu.current?.showModal()}
-            className={`flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-3 rounded-full border font-semibold transition-colors sm:px-5 sm:py-3 ${
-              onHero
-                ? "bg-dark border-dark hover:text-dark text-white hover:bg-transparent"
-                : "bg-dark border-dark hover:text-dark dark:text-dark text-white hover:bg-transparent dark:border-white dark:bg-white dark:hover:bg-transparent dark:hover:text-white"
-            }`}
+            className="hover:bg-dark hover:border-dark dark:hover:text-dark flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-current/30 font-medium transition-[color,background-color,scale] duration-150 hover:text-white active:scale-[0.97] sm:ml-2 sm:px-4 dark:hover:bg-white"
           >
             <Menu aria-hidden className="size-5" />
             <span className="not-sm:hidden">{t.menu}</span>
@@ -165,27 +172,15 @@ export default function Header({
                   <NavLink
                     key={item.href}
                     {...item}
-                    active={
-                      item.href === home
-                        ? pathname === home
-                        : pathname.startsWith(item.href)
-                    }
+                    active={isActive(item.href)}
                     onClick={closeMenu}
                   />
                 ))}
               </ul>
-              <Link
-                href={localePath(locale, "/dashboard")}
-                prefetch={false}
-                onClick={closeMenu}
-                className="bg-primary border-primary text-dark hover:text-primary mt-3 rounded-full border px-8 py-4 font-semibold transition-colors hover:bg-transparent"
-              >
-                {nav.staffArea}
-              </Link>
             </nav>
           </div>
 
-          <div className="my-16 flex flex-col items-start gap-1 text-white">
+          <div className="mt-12 mb-8 flex flex-col items-start gap-1 text-white">
             <p className="sm:text-xm text-white/60">{t.contact}</p>
             <a
               href={`mailto:${company.email}`}
@@ -199,6 +194,28 @@ export default function Header({
             >
               {company.phone}
             </a>
+            <div className="mt-6 flex w-full flex-wrap items-center justify-between gap-x-6 border-t border-white/15 pt-4 text-white/70">
+              <button
+                type="button"
+                className="hover:text-primary flex min-h-11 cursor-pointer items-center gap-2"
+                onClick={() =>
+                  setTheme(resolvedTheme === "dark" ? "light" : "dark")
+                }
+              >
+                <Moon aria-hidden className="size-5 dark:hidden" />
+                <Sun aria-hidden className="hidden size-5 dark:block" />
+                <span className="dark:hidden">{t.darkTheme}</span>
+                <span className="hidden dark:inline">{t.lightTheme}</span>
+              </button>
+              <Link
+                href={localePath(locale, "/dashboard")}
+                prefetch={false}
+                onClick={closeMenu}
+                className="hover:text-primary flex min-h-11 items-center"
+              >
+                {nav.staffArea}
+              </Link>
+            </div>
           </div>
         </div>
       </dialog>
