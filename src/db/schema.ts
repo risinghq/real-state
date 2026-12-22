@@ -1,10 +1,11 @@
-import { relations } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import {
   pgTable,
   text,
   bigint,
   timestamp,
   boolean,
+  check,
   date,
   integer,
   point,
@@ -23,6 +24,41 @@ import type {
   ListingStatus,
   Operation,
 } from "@/lib/listing";
+import type { Network } from "@/lib/networks";
+
+// What the public pages say about the agency. The table holds at most one row,
+// which the first admin fills in.
+export const company = pgTable(
+  "company",
+  {
+    id: integer("id").primaryKey().default(1),
+    name: text("name").notNull(),
+    // URLs of the logo for light and for dark pages. Without one, the name.
+    logo: text("logo"),
+    logoDark: text("logo_dark"),
+    phone: text("phone").notNull(),
+    email: text("email").notNull(),
+    // Digits only, with the country code. For listings whose agent has none.
+    whatsapp: text("whatsapp"),
+    address: text("address").notNull(),
+    // The registered name. Without one, `name`.
+    owner: text("owner"),
+    taxId: text("tax_id"),
+    agentRegistration: text("agent_registration"),
+    complaintsBookUrl: text("complaints_book_url"),
+    socials: jsonb("socials")
+      .$type<Partial<Record<Network, string>>>()
+      .default({})
+      .notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (table) => [check("company_single_row", sql`${table.id} = 1`)],
+);
+
+export type Company = Omit<typeof company.$inferSelect, "id" | "updatedAt">;
 
 // The person a client contacts about a listing. It is a public profile, not a
 // sign-in account: `user` holds those.
@@ -35,7 +71,7 @@ export const agent = pgTable("agent", {
   // A path or URL. Without one, the site shows the initials.
   photo: text("photo"),
   phone: text("phone").notNull(),
-  // Digits only, with the country code. Without one, site.whatsapp.
+  // Digits only, with the country code. Without one, the company's.
   whatsapp: text("whatsapp"),
   description: jsonb("description")
     .$type<Partial<Record<Locale, string>>>()

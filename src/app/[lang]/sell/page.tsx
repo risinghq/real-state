@@ -20,7 +20,7 @@ export default async function SellPage() {
   const { locale, t } = await getI18n();
 
   return (
-    <>
+    <main>
       <HeroSub
         title={t.valuation.title}
         description={t.valuation.text}
@@ -48,6 +48,6 @@ export default async function SellPage() {
           />
         </div>
       </div>
-    </>
+    </main>
   );
 }

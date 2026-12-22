@@ -3,10 +3,10 @@
 import { defaultLocale, fill, isTranslated } from "@/i18n/config";
 import en from "@/i18n/en";
 import es from "@/i18n/es";
+import { getCompany } from "@/lib/company";
 import { mailSender } from "@/lib/mail";
 import { isRole } from "@/lib/roles";
 import { isRecord } from "@/lib/validation";
-import { site } from "@/site.config";
 
 export const LINK_MINUTES = 15;
 
@@ -21,7 +21,8 @@ export async function sendSignInLink(
 
   const t = { en, es }[isTranslated(link.locale) ? link.locale : defaultLocale]
     .mail;
-  const values = { name: site.name, url: link.url, minutes: LINK_MINUTES };
+  const { name } = await getCompany();
+  const values = { name, url: link.url, minutes: LINK_MINUTES };
   await send({
     to: link.email,
     subject: fill(t.signInSubject, values),

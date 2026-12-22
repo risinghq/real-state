@@ -1,24 +1,26 @@
-// What a company edits to make this template its own.
+// Settings that need a deploy to change. An admin edits the company at
+// /dashboard/company.
 
-type Legal = Record<
-  "owner" | "taxId" | "agentRegistration" | "complaintsBookUrl",
-  string
->;
+import type { Company } from "@/db/schema";
 
-// The footer and the privacy notice show these. A blank value is left out.
-const legal: Legal = {
-  // Company or person responsible. Blank means `name`.
-  owner: "",
-  taxId: "",
-  // Number in the official registry of real estate agents, where one exists.
-  agentRegistration: "",
-  // Address of the company's complaints book, where the law asks for one.
-  complaintsBookUrl: "",
+// Shown until an admin saves the company at /setup.
+const sampleCompany: Company = {
+  name: "Homely",
+  logo: "/images/header/dark-logo.svg",
+  logoDark: "/images/header/logo.svg",
+  phone: "+1-212-456-7890",
+  email: "hello@homely.com",
+  whatsapp: "12124567890",
+  address: "20 S Aurora Ave, Miami",
+  owner: null,
+  taxId: null,
+  agentRegistration: null,
+  complaintsBookUrl: null,
+  socials: {},
 };
 
 export const site = {
-  legal,
-  name: "Homely",
+  sampleCompany,
   // Public address, used in the sitemap, link previews and structured data.
   url: "https://tucasapropia-hazel.vercel.app",
   // The first language is the default. With only one, URLs have no prefix.
@@ -26,15 +28,4 @@ export const site = {
   // Number and date formatting for each language.
   intlLocale: { es: "es-US", en: "en-US" },
   currency: "USD",
-  phone: "+1-212-456-7890",
-  email: "hello@homely.com",
-  // Country code and number, digits only. Blank hides the WhatsApp button.
-  whatsapp: "12124567890",
-  address: "20 S Aurora Ave, Miami",
-  // Only the networks with a URL are shown.
-  socials: {
-    Facebook: "",
-    Instagram: "",
-    X: "",
-  },
 } as const;

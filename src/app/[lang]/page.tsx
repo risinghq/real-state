@@ -10,15 +10,16 @@ import Testimonial from "@/components/Home/Testimonial";
 import BlogSmall from "@/components/shared/Blog";
 import { fill } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
+import { getCompany } from "@/lib/company";
 import { pageMetadata } from "@/lib/metadata";
-import { site } from "@/site.config";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
+  const { name } = await getCompany();
   return pageMetadata({
     locale,
     path: "/",
-    title: fill(t.meta.title, { name: site.name }),
+    title: fill(t.meta.title, { name }),
   });
 }
 

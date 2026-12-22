@@ -1,5 +1,6 @@
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getCompany } from "@/lib/company";
 import { listingCard } from "@/lib/listing-share";
 import { getListing, getListings } from "@/lib/listings";
 import { shareImage } from "@/lib/share-image";
@@ -22,5 +23,7 @@ export async function GET(
     ? await getListing(file.slice(0, -".jpg".length))
     : undefined;
   if (!isLocale(lang) || !listing) return new Response(null, { status: 404 });
-  return shareImage(listingCard(lang, getDictionary(lang), listing));
+  return shareImage(
+    listingCard(lang, getDictionary(lang), listing, await getCompany()),
+  );
 }

@@ -1,7 +1,7 @@
 // How a listing is described outside the site.
 import { createHash } from "node:crypto";
 
-import type { Agent, Listing } from "@/db/schema";
+import type { Agent, Company, Listing } from "@/db/schema";
 import { fill, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { agentJsonLd } from "@/lib/agent-share";
@@ -10,9 +10,10 @@ import { pageUrl } from "@/lib/metadata";
 import { site } from "@/site.config";
 
 // Raise it when the design of the share image changes.
-const CARD_DESIGN = 1;
+const CARD_DESIGN = 2;
 
 export type ShareCard = {
+  brand: string;
   photo?: string;
   label: string;
   heading: string;
@@ -25,8 +26,10 @@ export function listingCard(
   locale: Locale,
   t: Dictionary,
   listing: Listing,
+  company: Company,
 ): ShareCard {
   return {
+    brand: company.name,
     photo: listing.images[0],
     label: listingBadge(t, listing),
     heading: listingPrice(locale, t, listing),
@@ -46,9 +49,11 @@ export function listingImageUrl(
   locale: Locale,
   t: Dictionary,
   listing: Listing,
+  company: Company,
 ): string {
+  const card = listingCard(locale, t, listing, company);
   const version = createHash("sha256")
-    .update(JSON.stringify([CARD_DESIGN, listingCard(locale, t, listing)]))
+    .update(JSON.stringify([CARD_DESIGN, card]))
     .digest("hex")
     .slice(0, 8);
   return `/share/${locale}/listings/${listing.slug}.jpg?v=${version}`;
@@ -88,6 +93,7 @@ export function listingJsonLd(
   locale: Locale,
   t: Dictionary,
   listing: Listing,
+  company: Company,
   agent?: Agent,
 ) {
   const { price, operation, status } = listing;
@@ -130,7 +136,7 @@ export function listingJsonLd(
       priceCurrency,
       availability: availability[status],
       businessFunction: businessFunction[operation],
-      ...(agent && { offeredBy: agentJsonLd(locale, agent) }),
+      ...(agent && { offeredBy: agentJsonLd(locale, agent, company) }),
       ...(operation === "rent" && {
         priceSpecification: {
           "@type": "UnitPriceSpecification",

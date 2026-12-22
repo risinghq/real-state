@@ -7,7 +7,6 @@ import sharp from "sharp";
 
 import type { ShareCard } from "@/lib/listing-share";
 import { SHARE_IMAGE_SIZE } from "@/lib/metadata";
-import { site } from "@/site.config";
 
 const PHOTO = { width: 660, height: SHARE_IMAGE_SIZE.height };
 
@@ -73,7 +72,7 @@ function Card({ card, photo }: { card: ShareCard; photo?: string }) {
         }}
       >
         <div style={{ display: "flex", fontSize: 32, fontWeight: 600 }}>
-          {site.name}
+          {card.brand}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           {card.label && (

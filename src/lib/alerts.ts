@@ -5,10 +5,11 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { eq, inArray, sql } from "drizzle-orm";
 
 import { db } from "@/db";
-import { savedSearch, user, type Listing } from "@/db/schema";
+import { savedSearch, user, type Company, type Listing } from "@/db/schema";
 import { defaultLocale, fill, isLocale, localePath } from "@/i18n/config";
 import en from "@/i18n/en";
 import es from "@/i18n/es";
+import { getCompany } from "@/lib/company";
 import { readAuthSecret, type Env } from "@/lib/env";
 import { listingPrice } from "@/lib/listing";
 import { filterListings, parseSearch, searchFacts } from "@/lib/listing-search";
@@ -64,7 +65,12 @@ function newMatches(searches: SavedSearch[], listings: Listing[]): Match[] {
   });
 }
 
-function alertMail(to: string, userId: string, matches: Match[]) {
+function alertMail(
+  to: string,
+  userId: string,
+  matches: Match[],
+  company: Company,
+) {
   const saved = matches[0]?.search.locale;
   const locale = isLocale(saved) ? saved : defaultLocale;
   const t = dictionaries[locale];
@@ -84,7 +90,7 @@ function alertMail(to: string, userId: string, matches: Match[]) {
 
   return {
     to,
-    subject: fill(t.mail.alertSubject, { name: site.name }),
+    subject: fill(t.mail.alertSubject, { name: company.name }),
     text: fill(t.mail.alertText, {
       matches: blocks.join("\n\n"),
       unsubscribe: url(`/unsubscribe?token=${token}`),
@@ -108,7 +114,7 @@ export async function sendAlerts(
     .innerJoin(user, eq(user.id, savedSearch.userId))
     .where(sql`${user.banned} is not true`)
     .orderBy(savedSearch.createdAt, savedSearch.id);
-  const listings = await getListings();
+  const [listings, company] = await Promise.all([getListings(), getCompany()]);
   const byUser = Map.groupBy(rows, (row) => row.search.userId);
   const result = { sent: 0, failed: 0 };
 
@@ -122,7 +128,7 @@ export async function sendAlerts(
     try {
       // One at a time: the mail provider limits requests per second.
       // oxlint-disable-next-line no-await-in-loop
-      await send(alertMail(owned[0].email, userId, matches));
+      await send(alertMail(owned[0].email, userId, matches, company));
     } catch (error) {
       console.error("Alert email failed", error);
       result.failed += 1;

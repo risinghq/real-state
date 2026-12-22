@@ -6,8 +6,8 @@ import ContactForm from "@/components/Contact/ContactForm";
 import HeroSub from "@/components/shared/HeroSub";
 import { localePath } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
+import { getCompany } from "@/lib/company";
 import { pageMetadata } from "@/lib/metadata";
-import { site } from "@/site.config";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
@@ -21,9 +21,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ContactPage() {
   const { locale, t } = await getI18n();
+  const company = await getCompany();
 
   return (
-    <>
+    <main>
       <HeroSub
         title={t.contact.title}
         description={t.contact.text}
@@ -53,22 +54,22 @@ export default async function ContactPage() {
                 </div>
                 <address className="xs:text-base flex flex-col gap-4 text-sm not-italic">
                   <a
-                    href={`tel:${site.phone}`}
+                    href={`tel:${company.phone}`}
                     className="hover:text-primary flex w-fit items-center gap-4"
                   >
                     <Phone aria-hidden className="size-6" />
-                    {site.phone}
+                    {company.phone}
                   </a>
                   <a
-                    href={`mailto:${site.email}`}
+                    href={`mailto:${company.email}`}
                     className="hover:text-primary flex w-fit items-center gap-4"
                   >
                     <Mail aria-hidden className="size-6" />
-                    {site.email}
+                    {company.email}
                   </a>
                   <p className="flex items-center gap-4">
                     <MapPin aria-hidden className="size-6" />
-                    {site.address}
+                    {company.address}
                   </p>
                 </address>
               </div>
@@ -83,6 +84,6 @@ export default async function ContactPage() {
           </div>
         </div>
       </div>
-    </>
+    </main>
   );
 }

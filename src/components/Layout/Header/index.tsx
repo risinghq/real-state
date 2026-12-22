@@ -1,15 +1,14 @@
 "use client";
 import { Heart, Menu, Moon, Phone, Sun, User, X } from "lucide-react";
 import { useTheme } from "next-themes";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { locales, localePath, stripLocale, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { site } from "@/site.config";
 
+import BrandLogo, { type Brand } from "../BrandLogo";
 import NavLink from "./Navigation/NavLink";
 
 type Props = {
@@ -19,6 +18,7 @@ type Props = {
   t: Dictionary["header"];
   // Whether visitors can have an account here.
   accounts: boolean;
+  company: Brand & { phone: string; email: string };
 };
 
 export default function Header({
@@ -27,6 +27,7 @@ export default function Header({
   nav,
   t,
   accounts,
+  company,
 }: Props) {
   const [sticky, setSticky] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
@@ -60,26 +61,13 @@ export default function Header({
 
   return (
     <header
-      className={`fixed z-50 h-24 w-full px-5 py-1 transition-[top] duration-300 2xl:px-0${sticky ? "top-3" : "top-0"}`}
+      className={`fixed z-50 h-24 w-full px-5 py-1 transition-[top] duration-300 2xl:px-0 ${sticky ? "top-3" : "top-0"}`}
     >
       <nav
         className={`max-w-8xl container mx-auto flex items-center justify-between gap-2 py-4 transition-[background-color,box-shadow] duration-300 ${sticky ? "dark:bg-dark rounded-full bg-white px-4 shadow-lg" : ""}`}
       >
         <Link href={home}>
-          <Image
-            src="/images/header/dark-logo.svg"
-            alt={site.name}
-            width={140}
-            height={40}
-            className={onHero ? "block" : "dark:hidden"}
-          />
-          <Image
-            src="/images/header/logo.svg"
-            alt={site.name}
-            width={140}
-            height={40}
-            className={onHero ? "hidden" : "hidden dark:block"}
-          />
+          <BrandLogo brand={company} alwaysLight={onHero} />
         </Link>
         <div
           className={`flex items-center gap-1 sm:gap-4 ${onHero ? "text-dark" : "text-dark dark:text-white"}`}
@@ -129,11 +117,11 @@ export default function Header({
             <Moon aria-hidden className="hidden size-7 dark:block" />
           </button>
           <a
-            href={`tel:${site.phone}`}
+            href={`tel:${company.phone}`}
             className="hover:text-primary flex min-h-11 items-center gap-2 border-r border-current pr-4 not-lg:hidden"
           >
             <Phone aria-hidden className="size-5" />
-            {site.phone}
+            {company.phone}
           </a>
           <button
             type="button"
@@ -200,16 +188,16 @@ export default function Header({
           <div className="my-16 flex flex-col items-start gap-1 text-white">
             <p className="sm:text-xm text-white/60">{t.contact}</p>
             <a
-              href={`mailto:${site.email}`}
+              href={`mailto:${company.email}`}
               className="sm:text-xm hover:text-primary font-medium"
             >
-              {site.email}
+              {company.email}
             </a>
             <a
-              href={`tel:${site.phone}`}
+              href={`tel:${company.phone}`}
               className="sm:text-xm hover:text-primary font-medium"
             >
-              {site.phone}
+              {company.phone}
             </a>
           </div>
         </div>

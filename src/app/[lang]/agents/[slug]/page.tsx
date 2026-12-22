@@ -8,6 +8,7 @@ import { fill } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 import { agentDescription, agentJsonLd, agentPath } from "@/lib/agent-share";
 import { getAgent, getAgents } from "@/lib/agents";
+import { getCompany } from "@/lib/company";
 import { whatsappUrl } from "@/lib/contact";
 import { getListings } from "@/lib/listings";
 import { pageMetadata } from "@/lib/metadata";
@@ -28,7 +29,7 @@ export async function generateMetadata({
     locale,
     path: agentPath(agent),
     title: agent.name,
-    description: agentDescription(locale, t, agent),
+    description: agentDescription(locale, t, agent, await getCompany()),
   });
 }
 
@@ -40,10 +41,9 @@ export default async function AgentPage({ params }: AgentProps) {
   const listings = (await getListings()).filter(
     ({ agentId }) => agentId === agent.id,
   );
-  const whatsapp = whatsappUrl(
-    agent.whatsapp,
-    fill(t.agent.whatsappMessage, { name: agent.name }),
-  );
+  const company = await getCompany();
+  const number = agent.whatsapp ?? company.whatsapp;
+  const message = fill(t.agent.whatsappMessage, { name: agent.name });
 
   return (
     <main>
@@ -51,7 +51,7 @@ export default async function AgentPage({ params }: AgentProps) {
         data={{
           "@context": "https://schema.org",
           "@type": "ProfilePage",
-          mainEntity: agentJsonLd(locale, agent),
+          mainEntity: agentJsonLd(locale, agent, company),
         }}
       />
       <section className="pt-44! pb-20!">
@@ -67,7 +67,7 @@ export default async function AgentPage({ params }: AgentProps) {
                 {agent.name}
               </h1>
               <p className="text-muted mt-4 max-w-2xl text-lg whitespace-pre-line">
-                {agentDescription(locale, t, agent)}
+                {agentDescription(locale, t, agent, company)}
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
@@ -76,9 +76,9 @@ export default async function AgentPage({ params }: AgentProps) {
                 >
                   {agent.phone}
                 </a>
-                {whatsapp && (
+                {number && (
                   <a
-                    href={whatsapp}
+                    href={whatsappUrl(number, message)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="button-outline rounded-full px-8 py-4 text-base"

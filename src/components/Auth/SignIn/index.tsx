@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
 
-import Logo from "@/components/Layout/Header/BrandLogo/Logo";
+import BrandLogo, { type Brand } from "@/components/Layout/BrandLogo";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { authClient } from "@/lib/auth-client";
@@ -14,9 +14,11 @@ const inputClass =
 export default function Signin({
   locale,
   t,
+  brand,
 }: {
   locale: Locale;
   t: Dictionary["signIn"];
+  brand: Brand;
 }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -43,7 +45,7 @@ export default function Signin({
     <>
       <h1 className="sr-only">{t.title}</h1>
       <div className="mb-10 flex justify-center text-center">
-        <Logo />
+        <BrandLogo brand={brand} />
       </div>
 
       <form onSubmit={handleSubmit}>

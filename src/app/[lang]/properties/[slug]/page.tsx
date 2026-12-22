@@ -28,6 +28,7 @@ import { formatPrice } from "@/i18n/format";
 import { getI18n } from "@/i18n/server";
 import { agentPath } from "@/lib/agent-share";
 import { getAgentById } from "@/lib/agents";
+import { getCompany } from "@/lib/company";
 import { whatsappUrl } from "@/lib/contact";
 import {
   listingBadge,
@@ -73,7 +74,7 @@ export async function generateMetadata({
     title: property.name,
     description: listingDescription(locale, t, property),
     image: {
-      url: listingImageUrl(locale, t, property),
+      url: listingImageUrl(locale, t, property, await getCompany()),
       alt: `${property.name}, ${listingLocation(property)}`,
     },
   });
@@ -87,10 +88,9 @@ export default async function PropertyPage({ params }: PropertyProps) {
   const { name, beds, baths, area, images, operation, reference } = property;
   const location = listingLocation(property);
   const agent = await getAgentById(property.agentId);
-  const whatsapp = whatsappUrl(
-    agent?.whatsapp,
-    fill(t.property.whatsappMessage, { name, reference }),
-  );
+  const company = await getCompany();
+  const number = agent?.whatsapp ?? company.whatsapp;
+  const message = fill(t.property.whatsappMessage, { name, reference });
   const description = listingDescription(locale, t, property);
   const perArea = pricePerArea(locale, t, property);
   const similar = similarListings(property, await getListings());
@@ -102,7 +102,7 @@ export default async function PropertyPage({ params }: PropertyProps) {
 
   return (
     <main>
-      <JsonLd data={listingJsonLd(locale, t, property, agent)} />
+      <JsonLd data={listingJsonLd(locale, t, property, company, agent)} />
       <section className="pt-44! pb-20">
         <div className="max-w-8xl container mx-auto px-5 2xl:px-0">
           <div className="grid grid-cols-12 items-end gap-6">
@@ -263,9 +263,9 @@ export default async function PropertyPage({ params }: PropertyProps) {
                 >
                   {t.common.getInTouch}
                 </a>
-                {whatsapp && (
+                {number && (
                   <a
-                    href={whatsapp}
+                    href={whatsappUrl(number, message)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="button-outline dark:bg-dark mt-4 block w-full rounded-full bg-white px-8 py-4 text-center text-base"

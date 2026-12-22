@@ -1,4 +1,9 @@
-import type { AgentInput, EnquiryInput, ListingInput } from "@/db/schema";
+import type {
+  AgentInput,
+  Company,
+  EnquiryInput,
+  ListingInput,
+} from "@/db/schema";
 import { isTranslated } from "@/i18n/config";
 import { PROPERTY_TYPES } from "@/lib/enquiry";
 import type { ErrorCode } from "@/lib/errors";
@@ -11,6 +16,7 @@ import {
   OPERATIONS,
   STATUSES,
 } from "@/lib/listing";
+import { networks } from "@/lib/networks";
 import { PHOTO_HOST } from "@/lib/photo";
 import {
   isRole,
@@ -253,6 +259,10 @@ export function parseListing(input: unknown): Parsed<ListingInput> {
 const PHONE = /^\+?[\d\s().-]{6,30}$/;
 // The digits of an international number, as wa.me wants them.
 const WHATSAPP = /^[1-9]\d{7,14}$/;
+function whatsappNumber(value: string) {
+  const digits = value.replace(/[\s().+-]/g, "");
+  return WHATSAPP.test(digits) ? digits : undefined;
+}
 
 export function parseAgent(input: unknown): Parsed<AgentInput> {
   const data = record(input);
@@ -265,14 +275,84 @@ export function parseAgent(input: unknown): Parsed<AgentInput> {
   if (!name) return fail("invalidName");
   const phone = text(data.phone, 30);
   if (!phone || !PHONE.test(phone)) return fail("invalidPhone");
-  const whatsapp = data.whatsapp.replace(/[\s().+-]/g, "") || null;
-  if (whatsapp && !WHATSAPP.test(whatsapp)) return fail("invalidWhatsapp");
+  const whatsapp = optional(data.whatsapp, whatsappNumber);
+  if (whatsapp === undefined) return fail("invalidWhatsapp");
   const photo = data.photo.trim() || null;
   if (photo && !isPhotoAddress(photo)) return fail("invalidPhoto");
   const description = descriptions(data.description);
   if (!description) return fail("invalidDescription");
 
   return { ok: true, value: { name, phone, whatsapp, photo, description } };
+}
+
+const photoAddress = (value: string) =>
+  isPhotoAddress(value) ? value : undefined;
+const shortText = (value: string) => (value.length <= 200 ? value : undefined);
+
+// Blank links are left out.
+function socialLinks(value: unknown): Company["socials"] | null {
+  const data = record(value);
+  if (!data) return null;
+  const links: Company["socials"] = {};
+  for (const network of networks) {
+    const link = optional(data[network] ?? "", webAddress);
+    if (link === undefined) return null;
+    if (link) links[network] = link;
+  }
+  return links;
+}
+
+export function parseCompany(input: unknown): Parsed<Company> {
+  const data = record(input);
+  if (!data) return fail("invalidInput");
+
+  const name = text(data.name, 100);
+  if (!name) return fail("invalidName");
+  const phone = text(data.phone, 30);
+  if (!phone || !PHONE.test(phone)) return fail("invalidPhone");
+  const email = text(data.email, 254);
+  if (!email || !isValidEmail(email)) return fail("invalidEmail");
+  const whatsapp = optional(data.whatsapp, whatsappNumber);
+  if (whatsapp === undefined) return fail("invalidWhatsapp");
+  const address = text(data.address, 200);
+  if (!address) return fail("invalidOffice");
+
+  const logo = optional(data.logo, photoAddress);
+  const logoDark = optional(data.logoDark, photoAddress);
+  if (logo === undefined || logoDark === undefined) return fail("invalidPhoto");
+
+  const owner = optional(data.owner, shortText);
+  const taxId = optional(data.taxId, shortText);
+  const agentRegistration = optional(data.agentRegistration, shortText);
+  if (
+    owner === undefined ||
+    taxId === undefined ||
+    agentRegistration === undefined
+  ) {
+    return fail("invalidInput");
+  }
+
+  const complaintsBookUrl = optional(data.complaintsBookUrl, webAddress);
+  const socials = socialLinks(data.socials);
+  if (complaintsBookUrl === undefined || !socials) return fail("invalidLink");
+
+  return {
+    ok: true,
+    value: {
+      name,
+      phone,
+      email,
+      whatsapp,
+      address,
+      logo,
+      logoDark,
+      owner,
+      taxId,
+      agentRegistration,
+      complaintsBookUrl,
+      socials,
+    },
+  };
 }
 
 export function parseEnquiry(input: unknown): Parsed<EnquiryInput> {

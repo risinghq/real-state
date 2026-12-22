@@ -24,6 +24,8 @@ export type ErrorCode =
   | "invalidPhone"
   | "invalidWhatsapp"
   | "invalidPhoto"
+  | "invalidOffice"
+  | "invalidLink"
   | "invalidFees"
   | "invalidPosition"
   | "invalidVideo"

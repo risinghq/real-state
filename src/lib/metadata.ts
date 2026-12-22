@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 
 import { defaultLocale, localePath, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getCompany } from "@/lib/company";
 import { site } from "@/site.config";
 
 export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
@@ -43,14 +44,16 @@ type Page = {
 
 // Next replaces the whole `openGraph` object of a layout with the page's, so
 // each public page builds all of it here.
-export function pageMetadata({
+export async function pageMetadata({
   locale,
   path,
   title,
   description = getDictionary(locale).meta.description,
-  image = { url: `/share/${locale}/home.jpg`, alt: site.name },
+  image,
   article,
-}: Page): Metadata {
+}: Page): Promise<Metadata> {
+  const { name } = await getCompany();
+  const shared = image ?? { url: `/share/${locale}/home.jpg`, alt: name };
   const summary = clip(description);
   return {
     title,
@@ -63,9 +66,9 @@ export function pageMetadata({
       title,
       description: summary,
       url: pageUrl(locale, path),
-      siteName: site.name,
+      siteName: name,
       locale: site.intlLocale[locale].replace("-", "_"),
-      images: [{ ...image, ...SHARE_IMAGE_SIZE }],
+      images: [{ ...shared, ...SHARE_IMAGE_SIZE }],
       ...(article ? { type: "article", ...article } : { type: "website" }),
     },
     twitter: { card: "summary_large_image" },

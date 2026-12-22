@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import SignOutButton from "@/components/Auth/SignOutButton";
 import Toaster from "@/components/shared/Toaster";
 import { localePath } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
+import { getSavedCompany } from "@/lib/company";
 import { requireStaff } from "@/lib/dal";
 
 export const metadata: Metadata = { robots: { index: false } };
@@ -18,9 +20,12 @@ export default async function DashboardLayout({
 }) {
   const session = await requireStaff();
   const { locale, t } = await getI18n();
+  if (session.user.role === "admin" && !(await getSavedCompany())) {
+    redirect(localePath(locale, "/setup"));
+  }
 
   return (
-    <section className="pt-44 pb-20">
+    <main className="pt-44 pb-20">
       <div className="max-w-8xl container mx-auto px-4">
         <nav className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-black/10 pb-4 dark:border-white/20">
           <Link href={localePath(locale, "/dashboard")} className={linkClass}>
@@ -52,6 +57,12 @@ export default async function DashboardLayout({
               >
                 {t.dashboard.staff}
               </Link>
+              <Link
+                href={localePath(locale, "/dashboard/company")}
+                className={linkClass}
+              >
+                {t.dashboard.company}
+              </Link>
             </>
           )}
           <SignOutButton
@@ -63,6 +74,6 @@ export default async function DashboardLayout({
         {children}
       </div>
       <Toaster />
-    </section>
+    </main>
   );
 }

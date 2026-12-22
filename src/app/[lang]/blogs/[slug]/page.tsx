@@ -32,7 +32,7 @@ export async function generateMetadata({
   const post = getPost(locale, (await params).slug);
   if (!post) return {};
   return {
-    ...pageMetadata({
+    ...(await pageMetadata({
       locale,
       path: `/blogs/${post.slug}`,
       title: post.title,
@@ -41,7 +41,7 @@ export async function generateMetadata({
         publishedTime: post.date.toISOString(),
         authors: [post.author],
       },
-    }),
+    })),
     authors: [{ name: post.author }],
   };
 }

@@ -2,10 +2,11 @@ import Link from "next/link";
 
 import { fill, localePath } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
-import { site } from "@/site.config";
+import { getCompany } from "@/lib/company";
 
 export default async function Footer() {
   const { locale, t } = await getI18n();
+  const company = await getCompany();
   const columns = [
     [
       { path: "/residential-homes", label: t.nav.residential },
@@ -20,8 +21,7 @@ export default async function Footer() {
       { path: "/contactus", label: t.nav.contact },
     ],
   ];
-  const socials = Object.entries(site.socials).filter(([, url]) => url);
-  const { owner, taxId, agentRegistration, complaintsBookUrl } = site.legal;
+  const { owner, taxId, agentRegistration, complaintsBookUrl } = company;
   const legalDetails = [
     owner,
     taxId && fill(t.footer.taxId, { value: taxId }),
@@ -70,7 +70,7 @@ export default async function Footer() {
           <p className="text-sm text-white/60">
             {fill(t.footer.rights, {
               year: new Date().getFullYear(),
-              name: site.name,
+              name: company.name,
             })}
             {legalDetails && ` · ${legalDetails}`}
           </p>
@@ -96,7 +96,7 @@ export default async function Footer() {
               {t.footer.complaintsBook}
             </a>
           )}
-          {socials.map(([name, url]) => (
+          {Object.entries(company.socials).map(([name, url]) => (
             <a
               key={name}
               href={url}

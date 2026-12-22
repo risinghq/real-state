@@ -17,7 +17,7 @@ export default async function ChangePasswordPage() {
   const { locale, t } = await getI18n();
 
   return (
-    <section className="px-4 pt-44">
+    <main className="px-4 pt-44 pb-24">
       <div className="shadow-auth dark:shadow-dark-auth container mx-auto max-w-540 rounded-2xl p-8 sm:px-16">
         <h1 className="text-dark mb-2 text-center text-3xl font-semibold dark:text-white">
           {t.changePassword.title}
@@ -39,6 +39,6 @@ export default async function ChangePasswordPage() {
         />
       </div>
       <Toaster />
-    </section>
+    </main>
   );
 }

@@ -11,6 +11,7 @@ import Header from "@/components/Layout/Header";
 import { fill, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getI18n } from "@/i18n/server";
+import { getCompany } from "@/lib/company";
 import { accountsEnabled } from "@/lib/mail";
 import { site } from "@/site.config";
 
@@ -24,11 +25,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
+  const { name } = await getCompany();
   return {
     metadataBase: new URL(site.url),
     title: {
-      default: fill(t.meta.title, { name: site.name }),
-      template: `%s | ${site.name}`,
+      default: fill(t.meta.title, { name }),
+      template: `%s | ${name}`,
     },
     description: t.meta.description,
   };
@@ -38,6 +40,7 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const { locale, t } = await getI18n();
+  const { name, logo, logoDark, phone, email } = await getCompany();
 
   return (
     <html
@@ -59,6 +62,7 @@ export default async function RootLayout({
             nav={t.nav}
             t={t.header}
             accounts={accountsEnabled()}
+            company={{ name, logo, logoDark, phone, email }}
           />
           {children}
           <Footer />
