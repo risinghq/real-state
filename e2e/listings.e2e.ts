@@ -81,16 +81,25 @@ test.describe("signed in as an admin", () => {
       page.getByRole("img", { name: fill(t.property.floorPlanAlt, { name }) }),
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: t.property.video }),
+      page.getByRole("link", { name: t.property.media.video.link }),
     ).toHaveAttribute("href", "https://video.example/1");
 
     await page.goto(path("/dashboard/listings"));
     await page.getByRole("link", { name: `${t.editor.edit} E2E-001` }).click();
     await field(t.editor.price).fill("125000");
+    await field(t.editor.video).fill("https://youtu.be/aqz-KE_bpKQ");
     await save.click();
     await expect(page).toHaveURL(/\/dashboard\/listings$/);
     await page.goto(publicPath);
     await expect(price(125_000)).toBeVisible();
+    await page.route("https://www.youtube-nocookie.com/**", (route) =>
+      route.fulfill({ contentType: "text/html", body: "<p>Player</p>" }),
+    );
+    const { title, show } = t.property.media.video;
+    await expect(page.getByRole("heading", { name: title })).toBeVisible();
+    await expect(page.locator("iframe")).toHaveCount(0);
+    await page.getByRole("button", { name: show }).click();
+    await expect(page.frameLocator("iframe").getByText("Player")).toBeVisible();
     // The price is drawn on the image, so chat apps need a new address too.
     const secondImage = await shareImage(page);
     expect(secondImage.url).not.toBe(firstImage.url);
