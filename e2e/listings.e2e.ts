@@ -325,6 +325,22 @@ test("a visitor's filters narrow the list and stay in the address", async ({
     cards.filter({ hasText: t.property.operation.sale }),
   ).toHaveCount(0);
 
+  // The price can be filtered once the operation settles its currency, and the
+  // button counts what the closed panel hides.
+  const more = page.getByRole("button", {
+    name: new RegExp(`^${t.search.more}`),
+  });
+  const priceFrom = page.getByRole("spinbutton", {
+    name: fill(t.search.minPrice, { currency: "PEN" }),
+  });
+  await expect(priceFrom).toBeHidden();
+  await more.click();
+  await priceFrom.fill("1");
+  await more.click();
+  await expect(priceFrom).toBeHidden();
+  await expect(more).toHaveText(fill(t.search.moreSet, { count: "1" }));
+  await page.goto(path("/properties?operation=rent"));
+
   // An order is kept in the address and is not a filter to clear.
   const sort = page.getByRole("combobox", { name: t.search.sort });
   const first = cards.first();
