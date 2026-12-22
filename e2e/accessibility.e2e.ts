@@ -40,17 +40,12 @@ async function violations(page: Page, theme: string): Promise<string[]> {
   );
 }
 
-test("public pages meet WCAG AA in both themes", async ({ browser }) => {
-  const found = await Promise.all(
-    paths.map(async (path) => {
-      const context = await browser.newContext({ reducedMotion: "reduce" });
-      const page = await context.newPage();
-      await page.goto(path);
-      const light = await violations(page, "light");
-      const dark = await violations(page, "dark");
-      await context.close();
-      return light.concat(dark);
-    }),
-  );
-  expect(found.flat()).toEqual([]);
-});
+for (const path of paths) {
+  test(`${path} meets WCAG AA in both themes`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(path);
+    const light = await violations(page, "light");
+    const dark = await violations(page, "dark");
+    expect(light.concat(dark)).toEqual([]);
+  });
+}

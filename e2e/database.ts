@@ -11,6 +11,13 @@ export const admin = {
   email: "admin@example.invalid",
   password: "correct-horse-battery",
 };
+// What the setup test saves on the first sign-in.
+export const company = {
+  name: "Inmobiliaria Prueba",
+  phone: "+51 1 555 0100",
+  email: "contacto@example.invalid",
+  address: "Av. Larco 100, Miraflores, Lima",
+};
 export const adminState = "test-results/admin.json";
 
 export const STAFF = 120;
@@ -24,6 +31,7 @@ export async function resetDatabase() {
   try {
     await client.query("DELETE FROM listing WHERE id NOT LIKE 'sample-%'");
     await client.query("DELETE FROM agent WHERE id NOT LIKE 'sample-%'");
+    await client.query("TRUNCATE company");
     // Also clears the hourly limit on enquiries.
     await client.query("TRUNCATE enquiry");
     await client.query(

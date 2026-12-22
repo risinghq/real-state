@@ -49,6 +49,9 @@ await mock.module("next/cache", () => ({
 const photos = await import("@/app/api/photos/route");
 const listingActions = await import("@/app/[lang]/dashboard/listings/actions");
 const agentActions = await import("@/app/[lang]/dashboard/agents/actions");
+const { saveCompanyAction } =
+  await import("@/app/[lang]/dashboard/company/actions");
+const { getCompany } = await import("@/lib/company");
 const { sendEnquiryAction } = await import("@/components/Contact/actions");
 const { deleteEnquiryAction } =
   await import("@/app/[lang]/dashboard/enquiries/actions");
@@ -365,6 +368,59 @@ test("only an admin changes who represents the site", async () => {
   as((await signedInAs("agent")).cookie);
   await refusedTo("/dashboard");
   expect(await agents()).toEqual(before);
+});
+
+describe("company details", () => {
+  const details = {
+    name: "Inmobiliaria Prueba",
+    phone: "+51 1 555 0100",
+    email: "contacto@example.invalid",
+    whatsapp: "+51 999 111 222",
+    address: "Av. Larco 100, Miraflores",
+    logo: "",
+    logoDark: "",
+    owner: "",
+    taxId: "20123456789",
+    agentRegistration: "",
+    complaintsBookUrl: "",
+    socials: { Facebook: "https://facebook.com/prueba", Instagram: "" },
+  };
+  afterAll(() => database.delete(schema.company));
+
+  test("only an admin saves them", async () => {
+    as(null);
+    expect(await refusal(() => saveCompanyAction(details))).toBe("/signin");
+    as((await signedInAs("agent")).cookie);
+    expect(await refusal(() => saveCompanyAction(details))).toBe("/dashboard");
+    expect(await database.select().from(schema.company)).toEqual([]);
+  });
+
+  test("a second save replaces the first", async () => {
+    as((await signedInAs("admin")).cookie);
+    expect(await saveCompanyAction(details)).toEqual({ ok: true });
+    const renamed = { ...details, name: "Nuevo Nombre", taxId: "" };
+    expect(await saveCompanyAction(renamed)).toEqual({ ok: true });
+
+    expect(await getCompany()).toMatchObject({
+      name: "Nuevo Nombre",
+      whatsapp: "51999111222",
+      logo: null,
+      taxId: null,
+      socials: { Facebook: "https://facebook.com/prueba" },
+    });
+  });
+
+  test("a link that is not https is refused", async () => {
+    as((await signedInAs("admin")).cookie);
+    const link = "javascript:alert(1)";
+    const refused = { ok: false, error: "invalidLink" } as const;
+    expect(
+      await saveCompanyAction({ ...details, complaintsBookUrl: link }),
+    ).toEqual(refused);
+    expect(
+      await saveCompanyAction({ ...details, socials: { Facebook: link } }),
+    ).toEqual(refused);
+  });
 });
 
 const ENQUIRY = {
