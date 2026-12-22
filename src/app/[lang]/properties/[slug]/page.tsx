@@ -2,6 +2,7 @@ import {
   AirVent,
   ArrowUpDown,
   Car,
+  ExternalLink,
   MapPin,
   Play,
   ShieldCheck,
@@ -18,6 +19,7 @@ import { notFound } from "next/navigation";
 import AgentPhoto from "@/components/Agents/AgentPhoto";
 import ContactForm from "@/components/Contact/ContactForm";
 import FavoriteButton from "@/components/Favorites/FavoriteButton";
+import LazyPlaceMap from "@/components/Listings/LazyPlaceMap";
 import PhotoGallery from "@/components/Listings/PhotoGallery";
 import EnergyRating from "@/components/shared/EnergyRating";
 import JsonLd from "@/components/shared/JsonLd";
@@ -43,6 +45,7 @@ import {
   listingJsonLd,
 } from "@/lib/listing-share";
 import { getListing, getListings } from "@/lib/listings";
+import { mapLinks } from "@/lib/map-links";
 import { pageMetadata } from "@/lib/metadata";
 
 type PropertyProps = { params: Promise<{ slug: string }> };
@@ -192,16 +195,40 @@ export default async function PropertyPage({ params }: PropertyProps) {
                   </a>
                 </div>
               )}
-              <MapEmbed
-                location={
-                  property.position
-                    ? `${property.position.y},${property.position.x}`
-                    : location
-                }
-                title={fill(t.property.map, { address: location })}
-                show={t.property.showMap}
-                notice={t.property.mapNotice}
-              />
+              <h2 className="text-dark text-xl font-medium dark:text-white">
+                {t.property.locationTitle}
+              </h2>
+              <p className="text-muted mt-2 mb-5 text-base">{location}</p>
+              {property.position ? (
+                <LazyPlaceMap
+                  position={property.position}
+                  title={fill(t.property.map, { address: location })}
+                  failed={t.property.mapFailed}
+                  t={t.map}
+                />
+              ) : (
+                <MapEmbed
+                  location={location}
+                  title={fill(t.property.map, { address: location })}
+                  show={t.property.showMap}
+                  notice={t.property.mapNotice}
+                />
+              )}
+              <ul className="mt-4 flex flex-wrap gap-x-6">
+                {mapLinks(location, property.position).map((link) => (
+                  <li key={link.name}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-dark flex items-center gap-2 py-3 text-base underline-offset-4 hover:underline dark:text-white"
+                    >
+                      <ExternalLink size={18} aria-hidden="true" />
+                      {fill(t.property.openMap, { name: link.name })}
+                    </a>
+                  </li>
+                ))}
+              </ul>
               <div id="enquire" className="mt-10 scroll-mt-32">
                 <h2 className="text-dark mb-6 text-xl font-medium dark:text-white">
                   {t.property.enquireTitle}

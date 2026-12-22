@@ -100,7 +100,7 @@ const es: Dictionary = {
       },
       sharing: {
         heading: "Quién más los trata",
-        text: "Nuestros proveedores de alojamiento, base de datos y correo los tratan por encargo nuestro. Si nos escribes por WhatsApp o cargas un mapa, Meta, Google u OpenFreeMap tratan tus datos según sus propias condiciones.",
+        text: "Nuestros proveedores de alojamiento, base de datos y correo los tratan por encargo nuestro. Si nos escribes por WhatsApp o ves un mapa, Meta, Google u OpenFreeMap tratan tus datos según sus propias condiciones.",
       },
       rights: {
         heading: "Tus derechos",
@@ -133,7 +133,7 @@ const es: Dictionary = {
     },
     map: {
       heading: "Mapas",
-      text: "La página de una propiedad muestra un mapa de Google solo cuando lo pides. En ese momento Google guarda sus propias cookies. El mapa de los resultados de búsqueda viene de OpenFreeMap, que no guarda ninguna.",
+      text: "Nuestros mapas vienen de OpenFreeMap, que no guarda cookies. Cuando solo conocemos la dirección de una propiedad, su página ofrece un mapa de Google. Se carga si lo pides, y en ese momento Google guarda sus propias cookies.",
     },
   },
   common: {
@@ -235,13 +235,15 @@ const es: Dictionary = {
       group: "{count} propiedades",
       unplaced: "Resultados sin ubicación en el mapa: {count}",
       failed: "El mapa no cargó. La lista muestra todos los resultados.",
-      zoomIn: "Acercar",
-      zoomOut: "Alejar",
-      attribution: "Mostrar las fuentes del mapa",
-      scroll: "Usa Ctrl + la rueda para acercar el mapa",
-      scrollMac: "Usa ⌘ + la rueda para acercar el mapa",
-      touch: "Usa dos dedos para mover el mapa",
     },
+  },
+  map: {
+    zoomIn: "Acercar",
+    zoomOut: "Alejar",
+    attribution: "Mostrar las fuentes del mapa",
+    scroll: "Usa Ctrl + la rueda para acercar el mapa",
+    scrollMac: "Usa ⌘ + la rueda para acercar el mapa",
+    touch: "Usa dos dedos para mover el mapa",
   },
   favorites: {
     save: "Guardar {name} en favoritos",
@@ -272,7 +274,10 @@ const es: Dictionary = {
       furnished: "Amoblado",
       airConditioning: "Aire acondicionado",
     },
+    locationTitle: "Ubicación",
     map: "Mapa de {address}",
+    mapFailed: "El mapa no cargó. Abre la dirección en tu aplicación de mapas.",
+    openMap: "Abrir en {name}",
     showMap: "Ver mapa",
     mapNotice: "Google Maps guarda sus propias cookies.",
     energyConsumption: "Consumo de energía {rating}",

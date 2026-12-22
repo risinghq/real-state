@@ -1,16 +1,9 @@
 "use client";
 
-import {
-  LngLatBounds,
-  Map as MapLibre,
-  Marker,
-  NavigationControl,
-  setWorkerUrl,
-} from "maplibre-gl";
-import { useTheme } from "next-themes";
+import { LngLatBounds, Marker } from "maplibre-gl";
 import { Fragment, useEffect, useRef, useState } from "react";
 
-import "maplibre-gl/dist/maplibre-gl.css";
+import { useMap } from "@/components/shared/useMap";
 import { fill } from "@/i18n/config";
 import { groupByPixel } from "@/lib/map-groups";
 
@@ -20,25 +13,16 @@ export type PlacedItem = SearchItem & {
   place: NonNullable<SearchItem["place"]>;
 };
 
-setWorkerUrl(
-  new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).href,
-);
-
-const styleUrl = (theme: string | undefined) =>
-  `https://tiles.openfreemap.org/styles/${theme === "dark" ? "dark" : "positron"}`;
-
 // The room a price needs, in pixels.
 const MARKER = { width: 104, height: 44 };
 const CLOSEST = 17;
+const FIT = { padding: 64, maxZoom: 14 };
 
 const boundsOf = (items: PlacedItem[]) => {
   const bounds = new LngLatBounds();
   for (const { place } of items) bounds.extend([place.x, place.y]);
   return bounds;
 };
-
-const hasWebGL2 = () =>
-  document.createElement("canvas").getContext("webgl2") !== null;
 
 const markerClass =
   "text-dark border-dark/20 aria-pressed:bg-primary hover:bg-primary focus-visible:outline-link cursor-pointer rounded-full border bg-white px-3 py-1.5 text-sm font-medium shadow-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2";
@@ -54,75 +38,28 @@ const press = (marker: HTMLElement, chosen: string[]) => {
 export default function ListingMap({
   items,
   t,
+  controls,
 }: {
   items: PlacedItem[];
   t: SearchLabels["map"];
+  controls: SearchLabels["controls"];
 }) {
   const container = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const [map, setMap] = useState<MapLibre>();
-  const [failed, setFailed] = useState(() => !hasWebGL2());
+  const { map, failed } = useMap(
+    container,
+    { bounds: boundsOf(items), fitBoundsOptions: FIT },
+    t.title,
+    controls,
+  );
   const [chosen, setChosen] = useState<string[]>([]);
   const chosenNow = useRef(chosen);
-  const { resolvedTheme } = useTheme();
-  const style = styleUrl(resolvedTheme);
-  // What the map starts with. Later values reach it through the effects below.
-  const start = useRef({ items, style, t });
-
-  useEffect(() => {
-    if (!container.current) return undefined;
-    const { items: first, style: firstStyle, t: labels } = start.current;
-    const created = new MapLibre({
-      container: container.current,
-      style: firstStyle,
-      bounds: boundsOf(first),
-      fitBoundsOptions: { padding: 64, maxZoom: 14 },
-      maxZoom: 18,
-      // The page scrolls past the map unless the visitor means to move it.
-      cooperativeGestures: true,
-      dragRotate: false,
-      pitchWithRotate: false,
-      touchPitch: false,
-      locale: {
-        "Map.Title": labels.title,
-        "NavigationControl.ZoomIn": labels.zoomIn,
-        "NavigationControl.ZoomOut": labels.zoomOut,
-        "AttributionControl.ToggleAttribution": labels.attribution,
-        "CooperativeGesturesHandler.WindowsHelpText": labels.scroll,
-        "CooperativeGesturesHandler.MacHelpText": labels.scrollMac,
-        "CooperativeGesturesHandler.MobileHelpText": labels.touch,
-      },
-    });
-    created.touchZoomRotate.disableRotation();
-    created.keyboard.disableRotation();
-    created.addControl(new NavigationControl({ showCompass: false }));
-    // One missing tile leaves a usable map. A missing style leaves none.
-    let styled = false;
-    created.on("style.load", () => {
-      styled = true;
-    });
-    created.on("error", () => {
-      if (!styled) setFailed(true);
-    });
-    setMap(created);
-    return () => {
-      created.remove();
-      setMap(undefined);
-    };
-  }, []);
-
-  const shownStyle = useRef(style);
-  useEffect(() => {
-    if (!map || shownStyle.current === style) return;
-    shownStyle.current = style;
-    map.setStyle(style);
-  }, [map, style]);
 
   const shownItems = useRef(items);
   useEffect(() => {
     if (!map || shownItems.current === items) return;
     shownItems.current = items;
-    map.fitBounds(boundsOf(items), { padding: 64, maxZoom: 14 });
+    map.fitBounds(boundsOf(items), FIT);
   }, [map, items]);
 
   useEffect(() => {

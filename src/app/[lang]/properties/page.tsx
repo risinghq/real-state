@@ -51,6 +51,7 @@ export default async function PropertiesPage() {
   }));
   const labels = {
     ...t.search,
+    controls: t.map,
     operations: t.property.operation,
     categories: categoryLabels(t),
   };

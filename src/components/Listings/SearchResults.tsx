@@ -29,6 +29,7 @@ export type SearchItem = {
 };
 
 export type SearchLabels = Dictionary["search"] & {
+  controls: Dictionary["map"];
   operations: Dictionary["property"]["operation"];
   categories: Record<(typeof CATEGORIES)[number], string>;
 };
@@ -304,7 +305,9 @@ export default function SearchResults({
         <p className="text-center dark:text-white">{t.none}</p>
       ) : mapped ? (
         <>
-          {placed.length > 0 && <ListingMap items={placed} t={t.map} />}
+          {placed.length > 0 && (
+            <ListingMap items={placed} t={t.map} controls={t.controls} />
+          )}
           {unplaced > 0 && (
             <p className="text-muted mt-6">
               {fill(t.map.unplaced, { count: unplaced })}

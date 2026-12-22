@@ -105,7 +105,7 @@ const en = {
       },
       sharing: {
         heading: "Who else handles it",
-        text: "Our hosting, database and email providers handle it on our behalf. If you write to us on WhatsApp, or load a map, Meta, Google or OpenFreeMap handle your data under their own terms.",
+        text: "Our hosting, database and email providers handle it on our behalf. If you write to us on WhatsApp or see a map, Meta, Google or OpenFreeMap handle your data under their own terms.",
       },
       rights: {
         heading: "Your rights",
@@ -138,7 +138,7 @@ const en = {
     },
     map: {
       heading: "Maps",
-      text: "A property page shows a Google map only when you ask for it. Google then saves its own cookies. The map of the search results comes from OpenFreeMap, which saves none.",
+      text: "Our maps come from OpenFreeMap, which saves no cookies. When we only know the address of a property, its page offers a Google map instead. It loads if you ask for it, and Google then saves its own cookies.",
     },
   },
   common: {
@@ -240,13 +240,15 @@ const en = {
       group: "{count} properties",
       unplaced: "Results without a place on the map: {count}",
       failed: "The map did not load. The list still shows every result.",
-      zoomIn: "Zoom in",
-      zoomOut: "Zoom out",
-      attribution: "Show the sources of the map",
-      scroll: "Use Ctrl + scroll to zoom the map",
-      scrollMac: "Use ⌘ + scroll to zoom the map",
-      touch: "Use two fingers to move the map",
     },
+  },
+  map: {
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    attribution: "Show the sources of the map",
+    scroll: "Use Ctrl + scroll to zoom the map",
+    scrollMac: "Use ⌘ + scroll to zoom the map",
+    touch: "Use two fingers to move the map",
   },
   favorites: {
     save: "Save {name} to favorites",
@@ -277,7 +279,10 @@ const en = {
       furnished: "Furnished",
       airConditioning: "Air conditioning",
     },
+    locationTitle: "Location",
     map: "Map of {address}",
+    mapFailed: "The map did not load. Open the address in your map app.",
+    openMap: "Open in {name}",
     showMap: "Show map",
     mapNotice: "Google Maps saves its own cookies.",
     energyConsumption: "Energy consumption {rating}",
