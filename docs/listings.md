@@ -74,6 +74,9 @@ district, city and reference, ignoring accents. The list sorts by date, price or
 area. Filtering and sorting by price need an operation whose listings share one
 currency.
 
+Text, operation and type are always in view. The others are behind "More
+filters", which counts the ones in use.
+
 The filters and the order are kept in the address, so a link such as
 `/en/properties?operation=rent&sort=price` opens the same list. Filtering runs
 in the browser over the prerendered listings, in
@@ -81,14 +84,16 @@ in the browser over the prerendered listings, in
 
 ## Map
 
-"Show map" places the results on a map, and picking a price shows its card. Only
-listings with a position appear there, and a note counts the others. Prices that
-would cover each other become one marker, which zooms in when picked. `view=map`
-keeps the map in the address.
+"Show map" fills the page with a map of the results, and picking a price shows
+its card over it. The wheel zooms this map, since it is what the visitor came to
+use. Only listings with a position appear there, and a note counts the others.
+Prices that would cover each other become one marker, which zooms in when
+picked. `view=map` keeps the map in the address.
 
 The listing page shows a position on the same kind of map, loaded when the
-visitor scrolls near it. Without a position the page offers a Google map of the
-address, loaded on request. Links open the place in Google Maps and Waze.
+visitor scrolls near it. There the wheel scrolls the page until the visitor
+presses the map. Without a position the page offers a Google map of the address,
+loaded on request. Links open the place in Google Maps and Waze.
 
 The map draws with MapLibre and loads its tiles from
 [OpenFreeMap](https://openfreemap.org), which needs no key and promises no
